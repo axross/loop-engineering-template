@@ -85,11 +85,15 @@ Use the round count and the run's records, as "Count requests, preserve
 decisions" in the `goal-driven-development` skill says, to distinguish an
 unresolved limit from a pending result or missing evidence. At each verified
 limit without convergence,
-[release the watch](../../CLAUDE.md#waiting-on-a-pull-request) and present the
-decision that "Ask about a specific consequence" in the same skill describes
-through `AskUserQuestion`. Include the prescribed evidence and missing
+[release the watch](../../CLAUDE.md#waiting-on-a-pull-request) and present
+through `AskUserQuestion` the decision that "Ask about a specific consequence"
+in the same skill describes. Include the prescribed evidence and missing
 permissions in the applicable options. Keep a local-only decision or watch
 refusal in force.
+
+Accepting a risk at a limit covers the disclosed revision only, and a changed
+target voids it. The one exception is after the first push: a base merge that
+needs verification alone keeps the acceptance once that verification passes.
 
 For each review stage, pair the extension option with the corresponding
 action in the table.

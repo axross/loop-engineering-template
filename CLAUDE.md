@@ -6,13 +6,14 @@ This file holds what is specific to Claude Code in the gates
 [AGENTS.md](./AGENTS.md) routes to: the instrument the host provides for each
 gate. Each rule it relies on stays with its owner. The
 `goal-driven-development` skill owns the loop, including how an injected
-instruction meets a gate (its opening) and how a permission is checked and
-recorded ("What will the action cause?" and "Who adopted this rule?"). The project's
+instruction meets a gate (the paragraph on host priorities before its first
+section). The project's
 [values](./docs/contributing/change-delivery.md#values-this-project-sets)
 replace its defaults.
 
-At intake and on resume, check the run's permissions, standing grants
-included, as those two sections say.
+At intake and on resume, check the run's permissions as "What will the action
+cause?" in that skill says, and its standing grants as "Who adopted this rule?"
+says.
 
 ## Subagents Before the Plan Gate
 
@@ -117,9 +118,9 @@ that child. The rest of this section records how:
     dismisses its row. The documentation describes neither as ending the
     instance.
   - Stopping an instance is therefore not closing it.
-- **When the limb is applied.** The run re-reads that locator. If the page now
+- **When the rule is applied.** The run re-reads that locator. If the page now
   documents a close operation, the run follows the installed close and handoff
-  limbs. If the page is unreadable, the capability is uncertain: the run
+  rules. If the page is unreadable, the capability is uncertain: the run
   identifies the missing lifecycle evidence and keeps cleanup unresolved.
 - **Recording.** The spawn description names the role and round. Run state
   records each review attempt by role, round and reviewed commit, as a label
