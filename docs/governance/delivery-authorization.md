@@ -9,21 +9,23 @@ description: Who can authorize delivery and which targets, effects and limits an
 Read the policy on the default branch to determine who may authorize delivery
 and which actions the grant covers. To use an authorized effect, follow the [change delivery procedure](../contributing/change-delivery.md).
 
-<!-- INIT: if the maintainer adopts the grant, fill both placeholders and remove this comment and the inert-template notice. If the maintainer declines, replace the grant text with the requirement to obtain explicit authorization for each delivery effect. Keep the page so delivery procedures still point to the authority. -->
+<!-- INIT: if the maintainer adopts the grant, fill both placeholders and remove this comment and the inert-template notice. If the maintainer declines, replace the grant text with the requirement to obtain explicit authorization for each delivery effect. Keep the page so delivery procedures still point to the authority, and keep "Ready needs no grant" as it is. -->
 
 **Template status.** This grant is inert. Until the maintainer adopts it on
 the default branch, a run must obtain specific authorization before performing
 a delivery effect.
 
-Marking the run's own pull request ready needs no grant, adopted or not. The
-satisfied [ready gate](../contributing/change-delivery.md#wait-for-review-and-mark-ready)
-is its only warrant. A draft that lacked pre-push review is the exception: only
-the maintainer marks it ready.
-
 Once adopted, this is the standing delivery authorization that
 `@<maintainer>` grants to agent runs in this repository. The maintainer's
 merge of `<adopting pull request>` is the evidence of adoption. Read the
 version on the default branch when determining the scope of a run's grant.
+
+## Ready needs no grant
+
+Marking the run's own pull request ready needs no grant, adopted or not. The
+satisfied [ready gate](../contributing/change-delivery.md#wait-for-review-and-mark-ready)
+is its only warrant. A draft that lacked pre-push review is the exception: only
+the maintainer marks it ready.
 
 ## Targets
 

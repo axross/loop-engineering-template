@@ -825,6 +825,7 @@ human authorization, and an agent never grants it to itself.
   takes effect only when the maintainer merges the pull request that carries it.
 - **No** — replace the skeleton and its placeholders with the project's
   answer: each run must obtain specific authorization for its delivery effects.
+  Keep the section "Ready needs no grant", which applies either way.
   Keep the policy page and its incoming links so a reader starting from the
   review procedure can still find out who may authorize delivery.
 

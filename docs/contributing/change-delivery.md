@@ -41,6 +41,7 @@ does not change how a change is planned, reviewed and delivered:
 | Merge of the base branch that is clean or only regenerates files | Needs verification, not another review round. |
 | Warrant for Ready | The satisfied [ready gate](#wait-for-review-and-mark-ready) alone. Only the maintainer marks ready a draft that [lacked pre-push review](#when-pre-push-review-cannot-run). |
 | Plan approval at the review limit | Approving the exact plan with its listed risks settles plan approval, in one decision. |
+| Risk accepted at a review limit | Covers the disclosed revision only, and a changed target voids it. The one exception is after the first push: a base merge that needs verification alone keeps the acceptance once that verification passes. |
 | Bare continuation, such as "continue" | Approves the plan only at a recorded wait for plan approval, and not right after an interruption. |
 | Wait for a result with no declared timeout | 2 hours. |
 | Reset of a wait, with or without a declared timeout | When a new result arrives, or when a new push starts fresh checks. |
@@ -90,10 +91,6 @@ through `AskUserQuestion` the decision that "Ask about a specific consequence"
 in the same skill describes. Include the prescribed evidence and missing
 permissions in the applicable options. Keep a local-only decision or watch
 refusal in force.
-
-Accepting a risk at a limit covers the disclosed revision only, and a changed
-target voids it. The one exception is after the first push: a base merge that
-needs verification alone keeps the acceptance once that verification passes.
 
 For each review stage, pair the extension option with the corresponding
 action in the table.
