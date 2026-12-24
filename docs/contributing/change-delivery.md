@@ -27,8 +27,7 @@ from an earlier one. They differ in what they check and when:
 
 ## Values this project sets
 
-MUST read this table before planning, assigning or resuming a change. Where the
-change-loop skill has a different default, the value here applies:
+The project sets these values:
 
 | Subject | Value |
 | --- | --- |

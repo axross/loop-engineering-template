@@ -12,6 +12,11 @@ so a reader or a release tool can tell what a change delivers from its first
 line. These rules are this project's own and come before the defaults of an
 installed skill.
 
+Pull request and issue bodies are out of scope. For a pull request body, fill in
+the [pull request template](../../.github/pull_request_template.md). Writing a
+message needs no setup. The [check](#check-a-message) needs Node.js and a POSIX
+shell.
+
 ## Write the header
 
 The first line has this form:

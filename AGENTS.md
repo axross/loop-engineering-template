@@ -77,7 +77,7 @@ work:
 - MUST load [Software Development](./.claude/skills/software-development/SKILL.md) when a task touches the project.
 - MUST load [Code Maintainability](./.claude/skills/code-maintainability/SKILL.md) before a comment or a doc-comment is written or kept.
 - For code or document changes, MUST load [Loop Engineering](./.claude/skills/loop-engineering/SKILL.md) before planning or making changes and follow its change gates. Read-only work stays outside the change loop.
-- MUST read [Deliver a change](./docs/contributing/change-delivery.md) from its opening through the [values this project sets](./docs/contributing/change-delivery.md#values-this-project-sets) before planning, assigning or resuming a change. Those values replace the change-loop skill's defaults.
+- MUST read [Deliver a change](./docs/contributing/change-delivery.md) from its opening through the [values this project sets](./docs/contributing/change-delivery.md#values-this-project-sets) before planning, assigning or resuming a change.
 - MUST read [Commit messages and titles](./docs/contributing/commit-messages.md) before writing a commit message or a pull request title.
 - MUST read [README.md](./README.md) and any setup guide it links before running project commands. Software Development owns the procedure when a command is undocumented.
 - MUST read [docs/index.md](./docs/index.md) when a task depends on project terminology, behavior, conventions, or past decisions, then follow only the relevant routes.
