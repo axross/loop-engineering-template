@@ -1,7 +1,6 @@
 name: Branch Governance Audit
 
-# server-side floor for the loop-engineering change loop
-# (.claude/skills/loop-engineering/SKILL.md). it surfaces one failure
+# server-side floor for the project's change loop. it surfaces one failure
 # signature: an agent branch (claude/*) pushed to origin with commits ahead of
 # the default branch and no open pull request at all — work delivered outside
 # the loop, and so never given a post-push review.

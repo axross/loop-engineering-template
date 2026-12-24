@@ -12,7 +12,7 @@ collision with an installed rule. A gap records an uncovered concern the
 project has encountered. A departure that no Active entry lists is a review
 finding.
 
-[Agent Skill Management](../../.claude/skills/agent-skill-management/SKILL.md)
+The `agent-skill-management` skill
 owns verification against the installed text and the process for proposing an
 upstream correction. Publishing a proposal requires the human's go-ahead.
 
@@ -367,10 +367,9 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 ### Gap — `application-security` is silent on authentication lockout and session-cookie ownership
 
 - **Uncovered concern:** `application-security` presents itself as an OWASP Top
-  10:2025 lens, and that list's A07 is Authentication Failures, to which the
-  installed coverage table routes no reference. At 3eac48d its references cover
-  secrets, input validation, injection, SSRF, privacy and exposure, and supply
-  chain, but not authentication itself. Two rule
+  10:2025 lens, and that list's A07 is Authentication Failures, which the
+  installed coverage section does not mention. Checked at 1d021a2, no topic of
+  the skill covers authentication itself. Two rule
   classes any project with a login needs have no home in the installed set:
   - **Lockout thresholds.** A lockout duration below 5 minutes, a max-attempt
     count above 5, or the removal of the lockout configuration block entirely.
@@ -384,9 +383,9 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
     that system's internal details, so a second reader desyncs silently whenever
     it changes them.
 - **Adjacent coverage:** none of the installed skills states either rule.
-  `next-app-development` covers session-cookie attributes and that a cookie's
-  presence is not proof of authentication, but this project does not
-  necessarily install it, and the rules apply to any project with a login.
+  `declarative-component-ui`, which the template does not install, says that a
+  cookie's presence is not proof of access. It sets no lockout threshold and no
+  owner for the session cookie.
 - **Scope:** a project with authentication. Until the gap closes, such a project
   states these thresholds in its own `docs/conventions/security.md` and reviews
   against them there.
