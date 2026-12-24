@@ -343,8 +343,8 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 - **What this project does instead:** a project document, inside `docs/` or
   outside it, links to another file of this repository with a relative path.
 - **Why:** people copy this repository, and a relative link follows the copy.
-  CI fails on a broken link to a Markdown file anywhere, and on any broken link
-  or heading in `docs/`. In a document outside `docs/`, CI does not check a
+  CI fails on a broken inline link to a Markdown file anywhere, and on any broken
+  link or heading in `docs/`. In a document outside `docs/`, CI does not check a
   link's heading or a link to another kind of file.
 - **Scope:** links to files of the same repository that leave `docs/`, and those
   in a document outside it, such as `AGENTS.md` or `REVIEW.md`. Links between

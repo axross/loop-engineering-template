@@ -193,7 +193,8 @@ PY
       echo "  SKIPPED — npm not found. docs/ was NOT checked."
     else
       docs_tmp="$(mktemp -d)"
-      # npm ci fails under a symlinked path, which macOS's temp directory is.
+      # recent npm releases fail npm ci under a symlinked path, which macOS's
+      # temp directory is.
       docs_tmp="$(cd "$docs_tmp" && pwd -P)"
       if ! cp -R .claude/skills/technical-writing/scripts "$docs_tmp/scripts" 2>/dev/null; then
         echo "  SKIPPED — could not copy the installed checker scripts from .claude/skills/technical-writing/scripts. docs/ was NOT checked."

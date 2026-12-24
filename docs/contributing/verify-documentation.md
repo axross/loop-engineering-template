@@ -10,7 +10,8 @@ Run these checks from the repository root after changing a page, a bookmark
 or a file the documentation cites. For Open Knowledge Format (OKF) v0.3,
 run the commands under "Prepare the installed skill" in the `technical-writing`
 skill for the Python environment and the pinned validator. For the parsers, use
-the next section instead of the skill's own Node steps, which fail on macOS.
+the next section instead of the skill's own Node steps, which fail on macOS
+with recent npm releases.
 The examples below use the activated environment, the pinned validator and the
 temporary copy of the scripts that the next section prepares.
 
@@ -32,8 +33,9 @@ validator_tmp=$(mktemp -d /tmp/technical-writing.XXXXXXXX) &&
   npm ci --prefix "$scripts_dir" --ignore-scripts
 ```
 
-The `pwd -P` step resolves symbolic links, because `npm ci` fails under a
-symlinked path and `/tmp` is one on macOS. Keep the temporary directory through
+The `pwd -P` step resolves symbolic links, because `npm ci` in recent npm
+releases, such as 11.21.3, fails under a symlinked path and `/tmp` is one on
+macOS. Keep the temporary directory through
 the last checkout or export check, then remove it with
 `rm -rf "$validator_tmp"`.
 

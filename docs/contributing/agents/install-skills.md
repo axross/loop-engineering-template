@@ -79,9 +79,15 @@ its lockfile entry is removed as well.
 
 The removal command names no agent, because naming one can report success and
 leave the directory and the lockfile entry behind. Without an agent it can also
-delete copies kept for other agents, such as those in `.agents/skills/`, or in a
-`skills/` directory. Before running it, look for `<old-name>` in those
-directories and settle what should happen to each copy.
+delete copies kept for any other agent, such as those in `.agents/skills/`, or
+in a `skills/` directory, even one you wrote yourself. Before running it, list
+every copy and settle what should happen to each:
+
+```text
+find . -type d -name <old-name> -path '*skills/*' -not -path '*/node_modules/*'
+```
+
+Then install and remove:
 
 ```text
 npx --yes skills@1.9.1 add axross/skills --agent claude-code --yes --copy --skill <surviving-skill> --skill <new-name>

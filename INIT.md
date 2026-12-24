@@ -64,7 +64,8 @@ working setup for one concrete project.
 >   Python environment and the validator, run the commands under "Prepare the
 >   installed skill" in the `technical-writing` skill. For the parsers, follow
 >   [Prepare the Node checks](./docs/contributing/verify-documentation.md#prepare-the-node-checks)
->   instead of the skill's own Node steps, which fail on macOS.
+>   instead of the skill's own Node steps, which fail on macOS with recent npm
+>   releases.
 >   Keep that Python environment active when running `./init.sh check`. The
 >   check uses `$VIRTUAL_ENV/validate-okf-v0.3.py` by default or the path you
 >   set in `OKF_VALIDATOR`, and installs the parsers beside a temporary copy of
