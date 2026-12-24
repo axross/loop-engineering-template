@@ -814,8 +814,9 @@ contains the **Standing Delivery Grant** skeleton. In the template it grants
 nothing: it is inert until the maintainer merges a change that fills it in. Ask
 the maintainer whether runs in this project should perform the delivery effects
 it lists — the tracking issue, append-only pushes of the working branch, the
-draft pull request, post-push review requests, review-thread replies, and the
-ready transition — without asking each time. This is a MUST-ask: the grant is
+draft pull request, post-push review requests, and review-thread replies —
+without asking each time. Marking a pull request ready is not one of them,
+because the ready gate alone warrants it. This is a MUST-ask: the grant is
 human authorization, and an agent never grants it to itself.
 
 - **Yes** — fill in the `<maintainer>` and adopting-pull-request placeholders,

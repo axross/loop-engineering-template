@@ -166,8 +166,8 @@ subscription is the route:
   each stop the project's values name: Ready, a review limit, the end of the
   wait, or the end of a run that cannot reach Ready, as
   [Deliver a change](./docs/contributing/change-delivery.md#wait-for-review-and-mark-ready)
-  states. A result that arrives while another is pending, such as a CI result
-  before the posted review, is not a stop: keep the subscription.
+  states. A result is not itself a stop: keep the subscription until one of
+  those four, for example when a CI result arrives before the posted review.
 
 The waiting rule's ban on scheduled check-ins covers these tools, with only the
 exception the values state:

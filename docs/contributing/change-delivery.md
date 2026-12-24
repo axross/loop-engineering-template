@@ -100,7 +100,7 @@ action in the table.
 
 | Stage | Action for this project |
 | --- | --- |
-| Plan review | Approving the exact issue plan with its listed risks, unreviewed fixes included, settles the approval question at the Claude Code gate. This replaces the separate question about risk in that section. Ask only for the other remaining decisions. |
+| Plan review | Approving the exact issue plan with its listed risks, unreviewed fixes included, settles the approval question at the Claude Code gate. This replaces the separate question about risk under "Ask about a specific consequence". Ask only for the other remaining decisions. |
 | Pre-push review | For draft delivery, identify the branch and obtain acceptance of unreviewed fixes and [named deferrals](#handle-a-pre-push-finding). |
 | Post-push review | Apply the [ready gate](#wait-for-review-and-mark-ready) to the draft. The authorized-draft exception still reserves this transition for the maintainer. |
 

@@ -15,6 +15,11 @@ and which actions the grant covers. To use an authorized effect, follow the [cha
 the default branch, a run must obtain specific authorization before performing
 a delivery effect.
 
+Marking the run's own pull request ready needs no grant, adopted or not. The
+satisfied [ready gate](../contributing/change-delivery.md#wait-for-review-and-mark-ready)
+is its only warrant. A draft that lacked pre-push review is the exception: only
+the maintainer marks it ready.
+
 Once adopted, this is the standing delivery authorization that
 `@<maintainer>` grants to agent runs in this repository. The maintainer's
 merge of `<adopting pull request>` is the evidence of adoption. Read the
@@ -43,7 +48,7 @@ The adopted grant authorizes these actions on its named targets:
 - maintaining the pull request description
 - requesting the post-push review once per round, up to the initial four rounds
 - replying to and resolving that pull request's review threads
-- converting the pull request back to draft, and to ready after the ready gate
+- converting the pull request back to draft
 - subscribing to the pull request's activity, once the operator has confirmed
   watching for the run in the subscribing session's own conversation, and
   unsubscribing from it
