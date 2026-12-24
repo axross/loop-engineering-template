@@ -368,9 +368,8 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 
 - **Uncovered concern:** `application-security` presents itself as an OWASP Top
   10:2025 lens, and that list's A07 is Authentication Failures, which the
-  installed coverage section does not mention. Checked at 1d021a2, the skill
-  covers input validation, injection, SSRF, CSRF, access control and exposure,
-  secrets, and supply chain, but not authentication itself. Two rule
+  installed coverage section does not mention. Checked at 1d021a2, no topic of
+  the skill covers authentication itself. Two rule
   classes any project with a login needs have no home in the installed set:
   - **Lockout thresholds.** A lockout duration below 5 minutes, a max-attempt
     count above 5, or the removal of the lockout configuration block entirely.

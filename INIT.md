@@ -296,7 +296,8 @@ and conventions). Ask each area that applies:
 
     Because the guidance now lives in installed skills rather than in template
     files, skipping a capability no longer means editing prose out of a dozen
-    places. It means deleting a README row, and that is the whole of it.
+    places. It means deleting its marked section or README row, its row in
+    `tokens.json` and any stray mention.
 
 ### 1e — Agent (fixed: Claude Code)
 
@@ -475,13 +476,17 @@ The stack-specific layers to consider, per the Stack Decision Record:
 | The project builds a declarative web or native UI, such as with React or React Native | `declarative-component-ui` |
 | The project designs its own screens or flows | `interface-design` |
 
-The library has no skill for a test runner, an app framework, a server-cache
-library or a vendor's SDK. The core skills cover the parts that do not depend on
-the product: `unit-testing` and `end-to-end-testing` for tests,
-`application-security` for validating input against a schema, and
-`software-instrumentation` for error tracking and product analytics. For the
-rest, use the product's own documentation, and record the project's choices in
-`docs/`.
+The library has no skill for a specific product, such as a test runner, an app
+framework or a vendor's SDK. The core skills cover the parts that do not depend
+on the product:
+
+- **Tests:** `unit-testing` and `end-to-end-testing`.
+- **Validating input against a schema:** `application-security`.
+- **Error tracking and product analytics:** `software-instrumentation`.
+
+For the rest, use the product's own documentation. Record the project's choices
+in `docs/`, where the [placement convention](./docs/contributing/documentation.md#choose-a-subject)
+says which page holds them.
 
 Three rules about the CLI, each of which fails quietly rather than loudly:
 
@@ -698,8 +703,7 @@ here so the kept rules are not aspirational:
 
 - **Unit tests** → install the runner, add a `test:unit` run-script, fill
   `{{UNIT_TEST_FRAMEWORK}}` / `{{UNIT_TEST_CMD}}`, create a first example test,
-  and record the runner's conventions in the Testing section of
-  `README.template.md`.
+  and record the runner's conventions in `docs/` (§4a).
 - **E2E tests** → install the runner, add a `test:e2e` script, fill
   `{{E2E_TEST_FRAMEWORK}}` / `{{E2E_TEST_CMD}}`. The `end-to-end-testing` skill
   ships a scenario-catalog example under its own `assets/`; use it if the

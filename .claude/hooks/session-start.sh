@@ -57,6 +57,6 @@ fi
 # the skills it routes to, so this reminder never needs editing when they evolve.
 #
 # it makes no claim about how the project's rules relate to the instructions a
-# runtime injects: the installed change-loop skill owns that rule, CLAUDE.md
-# states it for Claude Code, and a startup echo is not the place to restate it.
+# runtime injects: the installed change-loop skill owns that rule, and a startup
+# echo is not the place to restate it.
 echo "REMINDER: read this checkout's AGENTS.md and follow its Response Approach. Before planning, delegating, or editing a change, load its prerequisites and the change-loop skill it names."
