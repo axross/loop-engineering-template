@@ -60,10 +60,11 @@ working setup for one concrete project.
 > - The repository-wide link check covers Markdown under `.claude/` as well
 >   as contributor guides. The whole-root documentation check validates types,
 >   navigation, and source links under `docs/`. Its prerequisites include Node,
->   npm, Python 3 with PyYAML, and the pinned OKF validator. The
->   `technical-writing` skill sets up both: "Prepare the installed skill" covers
->   the Python environment and pinned validator, and "Set up the Node checks"
->   covers the parsers, with `skill_dir=.claude/skills/technical-writing`.
+>   npm, Python 3 with PyYAML, and the pinned OKF validator. For the
+>   Python environment and the validator, run the commands under "Prepare the
+>   installed skill" in the `technical-writing` skill. For the parsers, follow
+>   [Prepare the Node checks](./docs/contributing/verify-documentation.md#prepare-the-node-checks)
+>   instead of the skill's own Node steps, which fail on macOS.
 >   Keep that Python environment active when running `./init.sh check`. The
 >   check uses `$VIRTUAL_ENV/validate-okf-v0.3.py` by default or the path you
 >   set in `OKF_VALIDATOR`, and installs the parsers beside a temporary copy of
@@ -501,8 +502,12 @@ when an installed rule conflicts with the adopted working agreement. If an entry
 does not apply after adaptation, remove it and the corresponding compatibility
 link in `docs/operations/agent-skills.md`. Update any other readers of that entry.
 For the [relative-link entry](./docs/governance/skill-departures.md#deviation--links-between-repository-files-stay-relative),
-have your maintainer decide: replace its adoption with their own, or remove the
-entry and turn those links into fixed URLs of your repository.
+have your maintainer decide: replace its adoption with their own, or decline it.
+To decline, remove the entry and its index line, change the relative-link rule in
+the [placement guide](./docs/contributing/documentation.md#connect-the-page-to-its-readers),
+and turn the links that leave `docs/`, or that start in a document outside it,
+into fixed URLs of your repository. Links between pages in `docs/` stay relative
+either way.
 
 ### 4b — Resolve the remaining optional sections
 
@@ -849,8 +854,8 @@ human authorization, and an agent never grants it to itself.
   an ongoing gate into `merge-checks.yaml`: the relative-link check, and the
   whole-root documentation check. Copy the setup steps with each job you
   keep. If you adapt the documentation job to a different CI runner, follow
-  "Prepare the installed skill" and "Set up the Node checks" in the
-  `technical-writing` skill.
+  "Prepare the installed skill" in the `technical-writing` skill and
+  [Prepare the Node checks](./docs/contributing/verify-documentation.md#prepare-the-node-checks).
 - Check which published routes the project supports. The two records in
   `docs/decisions/` lead to the original skill decisions.
   `docs/conventions/documentation.md`, `docs/operations/agent-sessions.md`,

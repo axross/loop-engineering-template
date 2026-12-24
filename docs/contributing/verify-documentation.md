@@ -8,9 +8,9 @@ description: Check a documentation change in the repository and trace the same a
 
 Run these checks from the repository root after changing a page, a bookmark
 or a file the documentation cites. For Open Knowledge Format (OKF) v0.3,
-follow "Prepare the installed skill" in the `technical-writing` skill for the
-Python environment and the pinned validator, and its "Set up the Node checks"
-for the parsers, with `skill_dir=.claude/skills/technical-writing`.
+run the commands under "Prepare the installed skill" in the `technical-writing`
+skill for the Python environment and the pinned validator. For the parsers, use
+the next section instead of the skill's own Node steps, which fail on macOS.
 The examples below use the activated environment, the pinned validator and the
 temporary copy of the scripts that the next section prepares.
 

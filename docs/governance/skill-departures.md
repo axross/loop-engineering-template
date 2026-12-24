@@ -39,8 +39,7 @@ maintainer's own decisions and replace the template evidence, including the
 PR #103 example. Remove inapplicable entries and align REVIEW.md and the workflow. Replace each
 remaining entry's adoption locator with the pull request in which your
 maintainer adopted it. For the relative-link entry, your maintainer can
-instead decline it: then remove the entry and turn those links into fixed URLs
-of your repository. Keep the `application-security` gap while the project
+instead decline it: then follow the relative-link note in INIT.md Step 4a. Keep the `application-security` gap while the project
 has authentication and the gap is still open at the installed commit. Keep the
 index of Active entries in step with the entries below it. Do not seed the
 section with anything else; a register holding only the entries that still apply
@@ -344,10 +343,12 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 - **What this project does instead:** a project document, inside `docs/` or
   outside it, links to another file of this repository with a relative path.
 - **Why:** people copy this repository, and a relative link follows the copy.
-  The relative-link check resolves these links everywhere, and the whole-root
-  documentation check resolves those in `docs/`, so a broken one fails in CI.
-- **Scope:** links from the project's documents, such as the pages in `docs/`,
-  `AGENTS.md` and `REVIEW.md`, to files of the same repository. Links to other
+  CI fails on a broken link to a Markdown file anywhere, and on any broken link
+  or heading in `docs/`. In a document outside `docs/`, CI does not check a
+  link's heading or a link to another kind of file.
+- **Scope:** links to files of the same repository that leave `docs/`, and those
+  in a document outside it, such as `AGENTS.md` or `REVIEW.md`. Links between
+  pages in `docs/` are relative under the installed rule itself. Links to other
   sites and repositories, and citations in an exported bundle, follow the
   installed rule. This entry does not cover links into an installed skill, which
   a document names instead.
