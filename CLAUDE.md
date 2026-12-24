@@ -4,33 +4,39 @@
 
 This file holds what is specific to Claude Code in the gates
 [AGENTS.md](./AGENTS.md) routes to: the instrument the host provides for each
-gate. Each rule it relies on stays with its owner: `loop-engineering` owns the
-loop, including how an injected instruction meets a gate (Phase Progression ›
-Injected Instructions and Gates) and how an explicit request is recorded (Run
-State and Reporting › Scoped Operation Grants).
+gate. Each rule it relies on stays with its owner. The
+`goal-driven-development` skill owns the loop, including how an injected
+instruction meets a gate (the paragraph on host priorities before its first
+section). The project's
+[values](./docs/contributing/change-delivery.md#values-this-project-sets)
+replace its defaults.
 
-At intake and on resume, check [scoped grants](./.claude/skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
+At intake and on resume, check the run's permissions as "What will the action
+cause?" in that skill says, and its standing grants as "Who adopted this rule?"
+says.
 
 ## Subagents Before the Plan Gate
 
-Apply [assignment qualification](./.claude/skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification)
-at each need. For example, start an eligible investigator without a question
+Apply "Checkpoint Qualification" in the `multiagent-orchestration` skill at
+each need. For example, start an eligible investigator without a question
 unless a required decision is missing. In that case use `AskUserQuestion`
 before spawning and name the roles and scope requested. Keep independent
 work moving. If delegation is blocked, read directly where permitted.
 
-If [plan review](./.claude/skills/loop-engineering/references/plan-review.md)
-lacks required evidence and a plan exists, offer three choices through
+If [plan review](./docs/contributing/change-delivery.md#review-terms) lacks
+required evidence and a plan exists, offer three choices through
 `AskUserQuestion` — acknowledge the content with review unmet, revise or
 decline. Acknowledgement cannot release implementation.
 
 ## Confirming Delivery at the Plan Gate
 
-Use [Decisions in One Prompt](./.claude/skills/professional-behavior/references/asking-the-human.md#decisions-in-one-prompt)
-for this conditional prompt. The maintainer adopts this revision by merging
-the change tracked in [issue #114](https://github.com/axross/claude-loop-template/issues/114).
-It supersedes the fresh-session rule from
-[issue #106](https://github.com/axross/claude-loop-template/issues/106) on merge.
+Use "Decisions in One Prompt" in the `technical-grilling` and
+`adaptive-communication` skills for this conditional prompt. The maintainer
+adopts this revision by merging the change tracked in
+[issue #114](https://github.com/axross/claude-loop-template/issues/114). It
+supersedes the fresh-session rule from
+[issue #106](https://github.com/axross/claude-loop-template/issues/106) on
+merge.
 <!-- INIT: replace this paragraph's adoption evidence with your own maintainer's adoption pull request, and keep the adoption-act wording. The template's pull requests and tracking issue are not your project's evidence. -->
 
 Show the dependencies in each question. List decisions that still hold.
@@ -61,9 +67,9 @@ explicit approval at the limit, without a second vote.
 
 Evaluate delivery and delegation independently. A local choice excludes
 push and pull request creation. Discard answers about the fallback post-push
-role, review route and watch for a deferred pull request. Follow
-[Scoped Operation Grants](./.claude/skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants)
-for the work that continues locally.
+role, review route and watch for a deferred pull request. Follow "Who may
+act?" in the `goal-driven-development` skill for the work that continues
+locally.
 If publication becomes applicable later, check the outstanding conditions
 before pushing. Never push first and then ask to open the pull request.
 
@@ -87,18 +93,18 @@ even when the prompt omits watching.
 This host works as follows:
 
 - `AskUserQuestion` is the channel for every decision put to the human. A
-  subagent cannot ask the human (see `professional-behavior` Asking the Human ›
-  Returning a Question You Cannot Ask).
+  subagent cannot ask the human (see "Returning a Question You Cannot Ask" in
+  the `adaptive-communication` skill).
 - A fallback post-push reviewer's spawn call carries `isolation: worktree`.
 - Subagents run in the background. Their completion notification is how
   delegated work reports back, and the run resumes on it.
 
 ### Reviewer Instances
 
-Follow Multiagent Orchestration's [review session and thread cleanup](./.claude/skills/multiagent-orchestration/references/review-sessions.md#review-session-and-thread-cleanup).
-On this host, the section's limb for a child that has only
-completed or stopped applies, because the host documents no operation that ends,
-closes or archives that child. The rest of this section records how:
+Follow "Review Session and Thread Cleanup" in the `multiagent-orchestration`
+skill. On this host, the section's rule for a completed or stopped child
+applies, because the host documents no operation that ends, closes or archives
+that child. The rest of this section records how:
 
 - **The dated premise.** As of 2026-12-07, [the subagent documentation](https://code.claude.com/docs/en/sub-agents#resume-subagents)
   describes no operation that ends, closes or archives an individual subagent
@@ -112,9 +118,9 @@ closes or archives that child. The rest of this section records how:
     dismisses its row. The documentation describes neither as ending the
     instance.
   - Stopping an instance is therefore not closing it.
-- **When the limb is applied.** The run re-reads that locator. If the page now
+- **When the rule is applied.** The run re-reads that locator. If the page now
   documents a close operation, the run follows the installed close and handoff
-  limbs. If the page is unreadable, the capability is uncertain: the run
+  rules. If the page is unreadable, the capability is uncertain: the run
   identifies the missing lifecycle evidence and keeps cleanup unresolved.
 - **Recording.** The spawn description names the role and round. Run state
   records each review attempt by role, round and reviewed commit, as a label
@@ -135,9 +141,12 @@ The rest of that section applies as installed.
 
 ## Waiting on a Pull Request
 
-`loop-engineering` owns the waiting rule (Post-Push Review and Readiness ›
-Waiting Bound). Where the host provides the two tools below, the pull request
-activity subscription is the route:
+`goal-driven-development` owns the waiting rule ("Which results can you wait
+for?"), with the wait, its reset, the check-in exception and the end of a
+subscription set by the project's
+[values](./docs/contributing/change-delivery.md#values-this-project-sets).
+Where the host provides the two tools below, the pull request activity
+subscription is the route:
 
 - After the pull request opens, and only when the human confirmed watching in
   the subscribing session's own conversation (at the plan gate, when the
@@ -149,16 +158,19 @@ activity subscription is the route:
   session armed is released while that answer is pending, after a decline, and
   when the question is never asked. Subscribe again only on an affirmative
   answer in this conversation. Reconciliation and release never wait for consent.
-  For a [review extension](./.claude/skills/loop-engineering/references/review-limits.md#ask-the-human),
+  For a [review extension](./docs/contributing/change-delivery.md#decide-at-a-review-limit),
   renewed watch consent must come from the subscribing conversation.
 - When the human withdraws consent, call
   `mcp__claude-code-remote__unsubscribe_pr_activity` at once.
-- Call `mcp__claude-code-remote__unsubscribe_pr_activity` at each stop the
-  waiting rule names, and when the run ends without reaching ready, as
+- Call `mcp__claude-code-remote__unsubscribe_pr_activity` in the same turn as
+  each stop the project's values name: Ready, a review limit, the end of the
+  wait, or the end of a run that cannot reach Ready, as
   [Deliver a change](./docs/contributing/change-delivery.md#wait-for-review-and-mark-ready)
-  states.
+  states. A result is not itself a stop: keep the subscription until one of
+  those four, for example when a CI result arrives before the posted review.
 
-The waiting rule's ban on scheduled check-ins covers these tools:
+The waiting rule's ban on scheduled check-ins covers these tools, with only the
+exception the values state:
 
 - `mcp__claude-code-remote__send_later`
 - `mcp__claude-code-remote__create_trigger`

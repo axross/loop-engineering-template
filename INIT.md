@@ -36,7 +36,7 @@ working setup for one concrete project.
 
 > **Fixed vs. configured — do not ask about these.** This template targets
 > **Claude Code specifically**: there is no "which agent?" choice. The change
-> loop (`loop-engineering`), delegation (`multiagent-orchestration`) and the **post-push review channel** it drives
+> loop (`goal-driven-development`), delegation (`multiagent-orchestration`) and the **post-push review channel** it drives
 > (`REVIEW.md`, the `.github/workflows/`, the `.github/scripts/` that guard the
 > CI reviewer, and the `github-operation` skill) are
 > **fixed infrastructure** — as are the workflow lockfile, its check and the
@@ -274,7 +274,7 @@ and conventions). Ask each area that applies:
       surface (a library, a CLI).
 
     **Not on this list — fixed, do not ask:** GitHub operations
-    (`github-operation`), the change loop (`loop-engineering`),
+    (`github-operation`), the change loop (`goal-driven-development`),
     delegation (`multiagent-orchestration`), and the
     post-push review channel (`REVIEW.md`, the `.github/workflows/` and the
     `.github/scripts/`), and the workflow lockfile with its check and weekly relock
@@ -531,7 +531,7 @@ grep -rn 'INIT:OPTIONAL' .claude .github AGENTS.md REVIEW.md README.template.md
 
 **The loop machinery is fixed — never deleted here.** `REVIEW.md`, the
 `.github/workflows/`, `.github/scripts/`, and the `github-operation`,
-`multiagent-orchestration` and `loop-engineering` skills are permanent (see the "Fixed vs. configured" note at
+`multiagent-orchestration` and `goal-driven-development` skills are permanent (see the "Fixed vs. configured" note at
 the top of this file): resolve their markers as "keep + adapt", never as a
 deletion.
 
@@ -814,8 +814,9 @@ contains the **Standing Delivery Grant** skeleton. In the template it grants
 nothing: it is inert until the maintainer merges a change that fills it in. Ask
 the maintainer whether runs in this project should perform the delivery effects
 it lists — the tracking issue, append-only pushes of the working branch, the
-draft pull request, post-push review requests, review-thread replies, and the
-ready transition — without asking each time. This is a MUST-ask: the grant is
+draft pull request, post-push review requests, and review-thread replies —
+without asking each time. Marking a pull request ready is not one of them,
+because the ready gate alone warrants it. This is a MUST-ask: the grant is
 human authorization, and an agent never grants it to itself.
 
 - **Yes** — fill in the `<maintainer>` and adopting-pull-request placeholders,
@@ -824,6 +825,7 @@ human authorization, and an agent never grants it to itself.
   takes effect only when the maintainer merges the pull request that carries it.
 - **No** — replace the skeleton and its placeholders with the project's
   answer: each run must obtain specific authorization for its delivery effects.
+  Keep the section "Ready needs no grant", which applies either way.
   Keep the policy page and its incoming links so a reader starting from the
   review procedure can still find out who may authorize delivery.
 

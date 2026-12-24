@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { readWorkflow } from "../workflow-reader.mjs";
 
@@ -115,12 +115,15 @@ describe("Review target verification", () => {
     const origin = mkdtempSync(join(tmpdir(), "review-origin-"));
     t.after(() => rmSync(origin, { recursive: true, force: true }));
     git(origin, "init", "-q", "-b", "trunk");
-    for (const skill of ["professional-behavior", "software-development", "github-operation", "code-review"]) {
-      const dir = join(origin, ".claude/skills", skill);
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, "SKILL.md"), "trusted");
+    const required = [
+      "AGENTS.md", "CLAUDE.md", "REVIEW.md",
+      ...["technical-grilling", "adaptive-communication", "software-development", "github-operation", "code-review"]
+        .map((skill) => `.claude/skills/${skill}/SKILL.md`),
+    ];
+    for (const file of required) {
+      mkdirSync(dirname(join(origin, file)), { recursive: true });
+      writeFileSync(join(origin, file), "trusted");
     }
-    for (const file of ["AGENTS.md", "CLAUDE.md"]) writeFileSync(join(origin, file), "trusted");
     const fixture = (name) => {
       writeFileSync(join(origin, "REVIEW.md"), name);
       git(origin, "add", ".");
@@ -133,9 +136,9 @@ describe("Review target verification", () => {
     const proposed = fixture("proposed");
     const base = { sha: revision, ref: "trunk", repo: { full_name: repository } };
     const pull = { number: 7, state: "open", base, head: { sha: proposed } };
-    for (const [condition, response] of [
+    for (const [condition, response, missing] of [
       ["missing credentials", pull],
-      ["missing policy", pull],
+      ...required.map((file) => [`missing ${file}`, pull, file]),
       ["empty policy", pull],
       ["directory in place of policy", pull],
       ["malformed response", null],
@@ -152,7 +155,7 @@ describe("Review target verification", () => {
         git(cwd, "clone", "-q", "--depth=1", pathToFileURL(origin).href, ".");
         git(cwd, "checkout", "-q", "--detach");
         const policy = join(cwd, "REVIEW.md");
-        if (condition === "missing policy") rmSync(policy);
+        if (missing) rmSync(join(cwd, missing));
         if (condition === "empty policy") writeFileSync(policy, "");
         if (condition === "directory in place of policy") {
           rmSync(policy);
