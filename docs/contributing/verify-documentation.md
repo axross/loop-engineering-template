@@ -26,12 +26,14 @@ or checking.
 skill_dir=.claude/skills/technical-writing
 rm -rf "$skill_dir/scripts/node_modules"
 validator_tmp=$(mktemp -d /tmp/technical-writing.XXXXXXXX) &&
+  validator_tmp=$(cd "$validator_tmp" && pwd -P) &&
   cp -R "$skill_dir/scripts" "$validator_tmp/" &&
   scripts_dir="$validator_tmp/scripts" &&
   npm ci --prefix "$scripts_dir" --ignore-scripts
 ```
 
-Keep the temporary directory through the last checkout or export check, then
+The second line resolves the path because `npm ci` fails under a symlinked one,
+which `/tmp` is on macOS. Keep the temporary directory through the last checkout or export check, then
 remove it with `rm -rf "$validator_tmp"`.
 
 ## Check the checkout
