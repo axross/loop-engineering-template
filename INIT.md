@@ -504,11 +504,15 @@ does not apply after adaptation, remove it and the corresponding compatibility
 link in `docs/operations/agent-skills.md`. Update any other readers of that entry.
 For the [relative-link entry](./docs/governance/skill-departures.md#deviation--links-between-repository-files-stay-relative),
 have your maintainer decide: replace its adoption with their own, or decline it.
-To decline, remove the entry and its index line, change the relative-link rule in
-the [placement guide](./docs/contributing/documentation.md#connect-the-page-to-its-readers),
-and turn the links that leave `docs/`, or that start in a document outside it,
-into fixed URLs of your repository. Links between pages in `docs/` stay relative
-either way.
+To decline:
+
+1. Remove the entry and its index line.
+2. Change the relative-link rule in the
+   [placement guide](./docs/contributing/documentation.md#connect-the-page-to-its-readers).
+3. Turn each link that leaves `docs/`, or that starts in a document outside it,
+   into a fixed URL of your repository.
+
+Links between pages in `docs/` stay relative either way.
 
 ### 4b — Resolve the remaining optional sections
 

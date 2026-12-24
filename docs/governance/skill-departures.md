@@ -345,7 +345,9 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 - **Why:** people copy this repository, and a relative link follows the copy.
   CI fails on a broken inline link to a Markdown file anywhere, and on any broken
   link or heading in `docs/`. In a document outside `docs/`, CI does not check a
-  link's heading or a link to another kind of file.
+  link's heading or a link to another kind of file. Both checks run in
+  `template-checks.yaml`, which adaptation deletes. An adopted project keeps
+  them only if it copies both jobs into its own workflow.
 - **Scope:** links to files of the same repository that leave `docs/`, and those
   in a document outside it, such as `AGENTS.md` or `REVIEW.md`. Links between
   pages in `docs/` are relative under the installed rule itself. Links to other
@@ -356,8 +358,10 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
   [issue #123 plan](https://github.com/axross/loop-engineering-template/issues/123)
   (revision `c308a4b8390e`). It takes effect on the default branch when the
   maintainer merges the implementing change.
-- **Reassess when:** the installed rule changes, `docs/` is distributed apart
-  from the repository, or a check stops resolving these links.
+- **Reassess when:**
+  - the installed rule changes;
+  - `docs/` is distributed apart from the repository;
+  - a check stops resolving these links.
 - **Status:** Active.
 
 ### Gap — `application-security` is silent on authentication lockout and session-cookie ownership
