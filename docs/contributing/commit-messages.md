@@ -6,8 +6,8 @@ description: The form of a commit message, a pull request title and an issue tit
 
 # Commit messages and titles
 
-Use this page before writing a commit message or a pull request title. Both
-follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/),
+Use this page before writing a commit message, a pull request title or an issue
+title. The first two follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/),
 so a reader or a release tool can tell what a change delivers from its first
 line. These rules are this project's own and come before the defaults of an
 installed skill.
@@ -85,10 +85,10 @@ BREAKING CHANGE: config.local.json is no longer read. Move its settings
 to config.json.
 ```
 
-A release MUST treat either mark as MAJOR, whatever the type: after `0.4.2`, the
-next release is `1.0.0`. A project MAY decide that a breaking change before 1.0 is
-MINOR, which gives `0.5.0` instead. It MUST state that decision, because a `0.x`
-version alone does not imply it.
+A release MUST treat either mark as MAJOR, whatever the type, unless the project
+has stated that a breaking change before 1.0 is MINOR. After `0.4.2`, the next
+release is `1.0.0`, or `0.5.0` in a project that has stated so. A `0.x` version
+alone does not imply that decision.
 
 ## Add a body and footers
 
@@ -122,8 +122,8 @@ this way:
 - MUST keep body text and footers out of the title. They belong in the pull request description.
 - MUST title an issue in plain prose that states the problem or the deliverable, without a type.
 
-If the title could become the whole commit message, make the title itself mark a
-breaking change and say how to migrate: `refactor(config)!: drop config.local.json, move settings to config.json`.
+When a change breaks something and its title could become the whole commit message,
+make the title itself mark the break and say how to migrate: `refactor(config)!: drop config.local.json, move settings to config.json`.
 
 ## Check a message
 
@@ -181,6 +181,7 @@ console.log("The checked parts of the message are valid.");
 
 To check a title or a header alone, pipe it in with
 `printf '%s\n' '<header>' |` before `node`, and leave out `message.txt`.
+If the header holds an apostrophe, save it to a file instead.
 
 The exit status says what to do next:
 
@@ -199,4 +200,5 @@ The command cannot judge these points, so you MUST check them yourself:
 - Each footer has the right place, separator and value.
 - A breaking change is marked, and its migration is explained.
 
-After amending or rewriting commits, MUST check every rewritten message again.
+After amending or rewriting commits, MUST check every rewritten message again,
+including whether each breaking change still carries its mark.

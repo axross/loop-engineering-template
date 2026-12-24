@@ -1,7 +1,7 @@
 ---
 type: Procedure
 title: Deliver a change
-description: Take an approved change from its working branch through review to a ready pull request, including the authorized-draft exception.
+description: Take an approved change from its working branch through review to a ready pull request, with the review terms, the change-loop values this project sets and the authorized-draft exception.
 ---
 
 # Deliver a change
@@ -36,7 +36,7 @@ change-loop skill has a different default, the value here applies:
 | Minor or Nit fix when pre-push review is at its limit | Once the fix is verified and recorded, the review finishes without another round. |
 | Dismissing a pre-push finding | The agent driving the change may dismiss a Minor or Nit finding with a recorded reason. A human decides for a Critical or Major one. |
 | Dismissing a posted finding | A human decides, whatever its severity. |
-| Rejecting a finding as false | Counts as dismissing it, so the same people decide. |
+| Rejecting a pre-push or posted finding as false | Counts as dismissing it, so the same people decide. |
 | Deferred pre-push finding | The full record goes on the tracking issue, and the pull request says only that a record exists. The finding holds back Ready only when the posted review raises it. |
 | Merge of the base branch that is clean or only regenerates files | Needs verification, not another review round. |
 | Warrant for Ready | The satisfied [ready gate](#wait-for-review-and-mark-ready) alone. Only the maintainer marks ready a draft that [lacked pre-push review](#when-pre-push-review-cannot-run). |
