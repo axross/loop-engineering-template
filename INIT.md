@@ -282,23 +282,21 @@ and conventions). Ask each area that applies:
     INIT configures and adapts them but never offers them up for deletion;
     record them as kept, and resolve their markers as "keep + adapt" in Step 4.
 
-    Each answer above also decides whether a stack-specific **skill** gets
-    installed in Step 4a — the runner skill for a named test framework, the
-    vendor skill for a named error tracker, and so on. Record the tool name for
-    that reason too, not only for the token.
+    The library has no skill for a test runner or a vendor's SDK, so these
+    answers install none. Record the tool name for the token and the project's
+    own documents. The answers about the stack and the UI decide which
+    stack-specific **skills** Step 4a installs.
 
     Record each of the eight capabilities above as **have → _tool_**, **add →
-    _tool_**, or **skip**. This single answer drives three things: which
-    stack-specific skills get installed (Step 4a), the token fill (Step 3), and
-    the keep-or-delete decision for each remaining `<!-- INIT:OPTIONAL -->`
+    _tool_**, or **skip**. This single answer drives two things: the token fill
+    (Step 3), and the keep-or-delete decision for each remaining `<!-- INIT:OPTIONAL -->`
     section (Step 4b). **have** and **add** keep the section and fill its token;
     **add** also scaffolds the tool for real in Step 5. **skip** deletes the
     section and its row in `tokens.json`.
 
     Because the guidance now lives in installed skills rather than in template
     files, skipping a capability no longer means editing prose out of a dozen
-    places — it means not installing that skill and deleting a README row. That
-    is the whole of it.
+    places. It means deleting a README row, and that is the whole of it.
 
 ### 1e — Agent (fixed: Claude Code)
 
@@ -405,9 +403,9 @@ fill the token.
 | `{{HOSTING_PLATFORM}}` | Hosting / deploy platform | `Vercel` · `AWS` · `Fly.io` · `Cloudflare` · `self-hosted` | delete the hosting row of `README.template.md` |
 
 An error tracker and a structured logger no longer have tokens of their own:
-`software-instrumentation` names roles rather than products, and the vendor
-skill installed beside it in Step 4a supplies the mechanics. Record the tools in
-the Stack Decision Record and the README, not in a token.
+the `software-instrumentation` skill covers what to record and how to report it,
+and the vendor's own documentation covers its SDK. Record the tools in the Stack
+Decision Record and the README, not in a token.
 
 ### Commands
 
@@ -474,19 +472,22 @@ The stack-specific layers to consider, per the Stack Decision Record:
 
 | Recorded decision | Skill to consider |
 | ----------------- | ----------------- |
-| Unit test framework is Vitest / Jest | `vitest-testing` / `jest-testing` |
-| App framework is Next.js / Expo | `next-app-development` / `expo-app-development` |
-| The project renders UI | `react-component-development`, `react-component-styling`, `high-fidelity-ui-design`, `wireframe-design` |
-| Server-cache library is TanStack Query | `tanstack-query-development` |
-| Validation library is Zod | `zod-schema` |
-| Error tracker is Sentry | `sentry-instrumentation` |
-| Product analytics is Amplitude | `amplitude-instrumentation` |
+| The project builds a declarative web or native UI, such as with React or React Native | `declarative-component-ui` |
+| The project designs its own screens or flows | `interface-design` |
+
+The library has no skill for a test runner, an app framework, a server-cache
+library or a vendor's SDK. The core skills cover the parts that do not depend on
+the product: `unit-testing` and `end-to-end-testing` for tests,
+`application-security` for validating input against a schema, and
+`software-instrumentation` for error tracking and product analytics. For the
+rest, use the product's own documentation, and record the project's choices in
+`docs/`.
 
 Three rules about the CLI, each of which fails quietly rather than loudly:
 
 - **Never `--skill '*'` against an external source.** It installs the library's
-  entire catalogue rather than the subset you chose, adopting framework and
-  vendor layers this project has not picked.
+  entire catalogue rather than the subset you chose, adopting capabilities
+  this project has not picked.
 - **One skill per `--skill` flag.** A comma-separated value matches nothing,
   installs nothing, writes no lockfile, and prints an available-skill list that
   reads like ordinary help rather than a failure.
@@ -697,13 +698,14 @@ here so the kept rules are not aspirational:
 
 - **Unit tests** → install the runner, add a `test:unit` run-script, fill
   `{{UNIT_TEST_FRAMEWORK}}` / `{{UNIT_TEST_CMD}}`, create a first example test,
-  and install the matching runner skill (§4a).
+  and record the runner's conventions in the Testing section of
+  `README.template.md`.
 - **E2E tests** → install the runner, add a `test:e2e` script, fill
   `{{E2E_TEST_FRAMEWORK}}` / `{{E2E_TEST_CMD}}`. The `end-to-end-testing` skill
   ships a scenario-catalog example under its own `assets/`; use it if the
   project adopts scenario coverage.
-- **Error tracker / logger** → add the dependency and its init, and install the
-  vendor skill (§4a) beside `software-instrumentation`.
+- **Error tracker / logger** → add the dependency and its init, following the
+  vendor's documentation and the `software-instrumentation` skill.
 - **Per-PR preview environments** → **the one capability the installed library
   does not cover.** Author `docs/operations/preview-deployment.md` yourself and
   build the pipeline it describes: for a web project, a workflow that

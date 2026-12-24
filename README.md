@@ -55,8 +55,8 @@ The template installs the core set that applies to any project whatever its
 stack — conduct, delegation, the change loop, baseline development, commits, GitHub operation,
 review, QA, maintainability, security, instrumentation, unit and e2e testing,
 requirements, technical writing, the docs tree, and skill authoring and
-management. The stack-specific rest of the library — framework, UI, vendor, and
-runner layers — is chosen during adaptation, in INIT Step 4.
+management. The stack-specific rest of the library, such as its UI skills, is
+chosen during adaptation, in INIT Step 4.
 
 Reading the installed skills works from a fresh checkout. Installing or
 refreshing them with `npx --yes skills@1.9.1` requires Node and network access. The documentation
