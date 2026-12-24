@@ -52,7 +52,7 @@ reader can act.
 
 Link to another file of this repository with a relative path, even from a page
 in `docs/` to a file outside it. The
-[relative-link departure](../governance/skill-departures.md#deviation--links-from-docs-to-other-repository-files-stay-relative)
+[relative-link departure](../governance/skill-departures.md#deviation--links-between-repository-files-stay-relative)
 explains why. Name an installed skill and its topic instead of linking into
 its files, because a refresh can move them. A path that a command runs stays a
 path.

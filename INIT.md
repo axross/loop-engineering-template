@@ -500,7 +500,7 @@ for refreshes. Review the [departures register](./docs/governance/skill-departur
 when an installed rule conflicts with the adopted working agreement. If an entry
 does not apply after adaptation, remove it and the corresponding compatibility
 link in `docs/operations/agent-skills.md`. Update any other readers of that entry.
-For the [relative-link entry](./docs/governance/skill-departures.md#deviation--links-from-docs-to-other-repository-files-stay-relative),
+For the [relative-link entry](./docs/governance/skill-departures.md#deviation--links-between-repository-files-stay-relative),
 have your maintainer decide: replace its adoption with their own, or remove the
 entry and turn those links into fixed URLs of your repository.
 
