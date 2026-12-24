@@ -11,7 +11,7 @@ Claude Code. Before publishing, check which effects the run's
 [delivery authorization](../governance/delivery-authorization.md) covers.
 Independent reviewers apply [the repository's review policy](../../REVIEW.md).
 
-This page is not a change loop of its own. The installed `loop-engineering`
+This page is not a change loop of its own. The installed `goal-driven-development`
 skill stays in force and owns the stages. Only the
 [values below](#values-this-project-sets) replace its defaults.
 
@@ -44,12 +44,12 @@ does not change how a change is planned, reviewed and delivered:
 | Bare continuation, such as "continue" | Approves the plan only at a recorded wait for plan approval, and not right after an interruption. |
 | Wait for a result with no declared timeout | 2 hours. |
 | Reset of that wait | When a new result arrives, or when a new push starts fresh checks. |
-| Scheduled check-in | Only when no event route exists for the result and an explicit grant permits it. |
+| Scheduled check-in | Only when no event route exists for the result and an explicit grant permits it for that target. It stays within the wait and is cancelled at every stop that ends a subscription. |
 | End of a pull request subscription | At Ready, at a review limit, at the end of the wait, or at the end of a run that cannot reach Ready. |
 | Tracking issue | Exists before planning or editing and holds the plan. A private plan file does not count. |
 | Plan format | The section order below, the designation `(verified out of tree: <where the evidence will be published>)` appended to a criterion that the diff cannot show, and an identity taken from the first section through Open questions. |
 | Visual options | 2 to 4 in each round, with a low-fidelity round before a high-fidelity one. |
-| Release of a run's branch, working copy, processes and installs | Only after a human message or a fresh session shows that the change is merged or closed. It needs no separate permission. |
+| Release of a run's branch, working copy, processes, port forwards and installs | Only after a human message or a fresh session shows that the change is merged or closed. It needs no separate permission, but it does not cover writing to the merged or closed pull request. |
 
 A plan has these sections in this order:
 
@@ -66,14 +66,14 @@ A plan has these sections in this order:
 ## Start a change
 
 Describe the change to Claude Code to start the loop. Record the plan on the
-tracking issue. Obtain qualifying [plan review](../../.claude/skills/loop-engineering/references/plan-review.md)
-before seeking ordinary approval of the current plan. At an unresolved
-limit, use the [stage decision](#decide-at-a-review-limit).
-Missing required review evidence still blocks dependent work. Follow the
+tracking issue. Obtain qualifying [plan review](#review-terms) before seeking
+ordinary approval of the current plan. At an unresolved limit, use the
+[stage decision](#decide-at-a-review-limit). Missing required review evidence
+still blocks dependent work. Follow the
 [Claude Code plan gate](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
-for the operator's separate delivery, delegation and watching choices.
-Keeping the branch local leaves approved implementation and corrections due.
-Verify the work and obtain private pre-push review even when publication waits.
+for the operator's separate delivery, delegation and watching choices. Keeping
+the branch local leaves approved implementation and corrections due. Verify the
+work and obtain private pre-push review even when publication waits.
 
 Work on a `claude/`-prefixed branch. Never push to the default branch.
 The [hourly audit](../operations/branch-audit.md) uses the prefix to detect
@@ -81,11 +81,12 @@ a pushed change that has no open pull request.
 
 ## Decide at a review limit
 
-Use the [round count](../../.claude/skills/loop-engineering/references/review-workflow.md#counting-review-rounds)
-and [run state](../../.claude/skills/loop-engineering/references/run-state-and-reporting.md#semantic-run-state)
-to distinguish an unresolved limit from a pending result or missing evidence.
-At each verified limit without convergence, [release the watch](../../CLAUDE.md#waiting-on-a-pull-request)
-and present the [Review Limits decision](../../.claude/skills/loop-engineering/references/review-limits.md)
+Use the round count and the run's records, as "Count requests, preserve
+decisions" in the `goal-driven-development` skill says, to distinguish an
+unresolved limit from a pending result or missing evidence. At each verified
+limit without convergence,
+[release the watch](../../CLAUDE.md#waiting-on-a-pull-request) and present the
+decision that "Ask about a specific consequence" in the same skill describes
 through `AskUserQuestion`. Include the prescribed evidence and missing
 permissions in the applicable options. Keep a local-only decision or watch
 refusal in force.
@@ -95,17 +96,18 @@ action in the table.
 
 | Stage | Action for this project |
 | --- | --- |
-| [Plan review](../../.claude/skills/loop-engineering/references/plan-review.md) | Approval of the exact issue plan settles the approval question at the Claude Code gate. Ask only for remaining decisions. |
-| [Pre-push review](../../.claude/skills/loop-engineering/references/pre-push-review.md#round-cap) | For draft delivery, identify the branch and obtain acceptance of unreviewed fixes and [named deferrals](#handle-a-pre-push-finding). |
-| [Post-push review](../../.claude/skills/loop-engineering/references/post-push-review.md#round-cap) | Apply the [ready gate](#wait-for-review-and-mark-ready) to the draft. The authorized-draft exception still reserves this transition for the maintainer. |
+| Plan review | Approval of the exact issue plan settles the approval question at the Claude Code gate. Ask only for remaining decisions. |
+| Pre-push review | For draft delivery, identify the branch and obtain acceptance of unreviewed fixes and [named deferrals](#handle-a-pre-push-finding). |
+| Post-push review | Apply the [ready gate](#wait-for-review-and-mark-ready) to the draft. The authorized-draft exception still reserves this transition for the maintainer. |
 
 ## When pre-push review cannot run
 
 Pre-push review is required before the first push. Without qualifying
 completion evidence, the gate remains unmet. If the reviewer is unavailable or
-the operator declines the required subagent, use the
-[authorized-draft exception](../../.claude/skills/loop-engineering/references/pre-push-review.md#checkpoint-qualification)
-only if the operator authorized publication at the plan gate. When the exception applies, follow these steps:
+the operator declines the required subagent, a draft with this gap disclosed is
+still possible. This project permits that authorized-draft exception only if the
+operator authorized publication at the plan gate. When the exception applies,
+follow these steps:
 
 1. Record the unmet pre-push gate under risks in the draft pull request.
 2. Request the selected post-push review if available and authorized. The CI
@@ -117,28 +119,32 @@ only if the operator authorized publication at the plan gate. When the exception
 
 ## Handle a pre-push finding
 
-Use the [finding ledger](../../.claude/skills/loop-engineering/references/pre-push-review.md#finding-ledger)
-to determine who can dismiss a finding. Check the [round cap](../../.claude/skills/loop-engineering/references/pre-push-review.md#round-cap)
+Give every finding one outcome before the first push: fixed, dismissed or
+deferred. The [values](#values-this-project-sets) say who can dismiss it and
+how many rounds there are, and only a human at the limit can defer it. Use them
 to decide whether the operator needs to make a [limit decision](#decide-at-a-review-limit).
 
 Explain that deferring a finding records it on the tracking issue.
 If the human chooses deferral and authorizes the issue write, post a comment
 beginning with the project's agent-comment marker. Title it “Deferred pre-push findings” and
-include the fields in the [deferred handoff](../../.claude/skills/loop-engineering/references/pre-push-review.md#deferred-handoff).
+include the fields under "Deferral for draft delivery" in the
+`goal-driven-development` skill.
 
 In the pull request body, state only that a record exists on the tracking
-issue. Omit the link and the contents. If the issue write lacks permission or fails, retain
+issue. Omit the link and the contents, and post the finding nowhere else on the
+pull request. If the issue write lacks permission or fails, retain
 the ledger in the permitted internal handoff and report delivery incomplete.
 
 ## Request post-push review
 
 After opening the authorized draft, check the route selected in
 [AGENTS.md](../../AGENTS.md). The template selects the continuous integration
-(CI) reviewer. If the override is removed, use Loop Engineering's fallback
-reviewer. If the standing grant is inert or excludes the request, obtain
-specific authorization before posting. Check billed use separately.
-A declined or blocked route leaves the draft with post-push review unmet.
-Never switch routes to bypass that decision.
+(CI) reviewer. If the override is removed, use the fallback reviewer: a fresh
+subagent that posts its own review, as "Fallback Child Assignment" in the
+`multiagent-orchestration` skill describes. If the standing grant is inert or
+excludes the request, obtain specific authorization before posting. Check billed
+use separately. A declined or blocked route leaves the draft with post-push
+review unmet. Never switch routes to bypass that decision.
 
 For the CI route, [record the target and criteria](../operations/review-automation.md#verify-a-posted-review)
 before requesting review of an open PR targeting the default branch.
@@ -158,16 +164,17 @@ before counting it as complete. Keep every finding for disposition even if
 the review remains incomplete.
 
 Use [Claude Code's waiting procedure](../../CLAUDE.md#waiting-on-a-pull-request)
-while CI and review are outstanding. The [waiting bound](../../.claude/skills/loop-engineering/references/post-push-review.md#waiting-bound)
-sets the conditions for ending the wait. Apply the [ready gate](../../.claude/skills/loop-engineering/references/post-push-review.md#ready-gate)
-before marking the pull request ready. Require a completed posted review of
-the underlying change. Every finding must be fixed or explicitly dismissed
-by an authorized human. Later fixes need fresh review or explicit acceptance
-at the limit. All other ready conditions still apply, including required
-coverage and verification.
-If pre-push review was unavailable, the
-[authorized-draft exception](#when-pre-push-review-cannot-run) still applies.
-A successful delivery run ends at ready. Only the maintainer merges.
+while CI and review are outstanding. The [values](#values-this-project-sets) say
+how long the wait lasts, what restarts it and when the subscription ends. Apply
+the ready gate, the list under "Is the delivered change ready?" in the
+`goal-driven-development` skill, before marking the pull request ready. Require
+a completed posted review of the underlying change. Every finding must be fixed
+or explicitly dismissed by an authorized human. Later fixes need fresh review or
+explicit acceptance at the limit. All other ready conditions still apply,
+including required coverage and verification. If pre-push review was
+unavailable, the [authorized-draft exception](#when-pre-push-review-cannot-run)
+still applies. A successful delivery run ends at ready. Only the maintainer
+merges.
 
 If the run ends without reaching ready, as under the
 [authorized-draft exception](#when-pre-push-review-cannot-run) or after the
@@ -175,5 +182,5 @@ post-push route was declined, unsubscribe from the pull request's activity in
 the same turn as the report that ends the run, if the run subscribed.
 
 In each phase or completion report, including a stopped or refused path,
-the driver identifies the status and evidence of all three reviews using
-[Phase Reporting](../../.claude/skills/loop-engineering/references/phase-reporting.md).
+the driver identifies the status and evidence of all three reviews as "Phase and
+completion reports" in the `goal-driven-development` skill sets out.

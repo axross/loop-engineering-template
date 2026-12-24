@@ -31,10 +31,10 @@
   `<!-- agent -->` is retired: it is still recognized in history and never
   written.
   <!-- INIT: keep the marker and the retired-marker note, or replace both with the project's own marker and its retired predecessors. -->
-  [GitHub Operation](./.claude/skills/github-operation/references/identity-and-targets.md#attribute-comments-without-inventing-a-bot)
-  owns how an agent comment is marked and recognized.
+  "Attribute Comments Without Inventing a Bot" in the `github-operation` skill
+  says how an agent comment is marked and recognized.
 - The default branch is `main`, which agents never push to
-  ([Delivery Defaults](./.claude/skills/loop-engineering/references/phase-progression.md#delivery-defaults)).
+  ("Who may act?" in the `goal-driven-development` skill).
   Work on a `claude/`-prefixed branch and leave merging to the maintainer,
   `@<maintainer>`.
   <!-- INIT: replace `main` with the project's default branch, and `@<maintainer>` with the connected operator's real handle. -->
@@ -73,20 +73,19 @@ distinguishes, so a session does not have to open the index for one of these.
 Load capabilities by task instead of applying every change gate to read-only
 work:
 
-- MUST load [Professional Behavior](./.claude/skills/professional-behavior/SKILL.md) first in every session, including read-only questions and investigations.
-- MUST load [Software Development](./.claude/skills/software-development/SKILL.md) when a task touches the project.
-- MUST load [Code Maintainability](./.claude/skills/code-maintainability/SKILL.md) before a comment or a doc-comment is written or kept.
-- For code or document changes, MUST load [Loop Engineering](./.claude/skills/loop-engineering/SKILL.md) before planning or making changes and follow its change gates. Read-only work stays outside the change loop.
+- MUST load the `technical-grilling` and `adaptive-communication` skills first in every session, including read-only questions and investigations.
+- MUST load the `software-development` skill when a task touches the project.
+- MUST load the `code-maintainability` skill before a comment or a doc-comment is written or kept.
+- For code or document changes, MUST load the `goal-driven-development` skill before planning, making or resuming a change and follow its change gates. Read-only work stays outside the change loop.
 - MUST read [Deliver a change](./docs/contributing/change-delivery.md) from its opening through the [values this project sets](./docs/contributing/change-delivery.md#values-this-project-sets) before planning, assigning or resuming a change.
 - MUST read [Commit messages and titles](./docs/contributing/commit-messages.md) before writing a commit message or a pull request title.
 - MUST read [README.md](./README.md) and any setup guide it links before running project commands. Software Development owns the procedure when a command is undocumented.
 - MUST read [docs/index.md](./docs/index.md) when a task depends on project terminology, behavior, conventions, or past decisions, then follow only the relevant routes.
 
 This file is the maintainer's standing request that every change run delegate
-as the [Delegation Matrix](./.claude/skills/multiagent-orchestration/references/subagent-delegation.md#delegation-matrix)
-sets out. The matrix grants no authorization. Load
-[Multiagent Orchestration](./.claude/skills/multiagent-orchestration/SKILL.md)
-at Loop Engineering's assignment checkpoints. Use the
+as "Delegation Matrix" in the `multiagent-orchestration` skill sets out. The
+matrix grants no authorization. Load that skill at the investigation,
+implementation and review checkpoints of `goal-driven-development`. Use the
 [project roles](./docs/contributing/agents/subagents.md) where eligible.
 Follow the host's request conditions and its routing for standalone reads.
 
@@ -97,8 +96,7 @@ Choose guidance from the actual session and the changed surface:
 - **Claude Code:** [CLAUDE.md](./CLAUDE.md) is the entry file for how this host
   meets the project's gates, and
   [Session startup](./docs/contributing/agents/session-startup.md) covers bootstrap and telemetry.
-- **GitHub:** load [GitHub Operation](./.claude/skills/github-operation/SKILL.md)
-  for every read and write. Follow
+- **GitHub:** load the `github-operation` skill for every read and write. Follow
   [Deliver a change](./docs/contributing/change-delivery.md) for the branch and
   review procedure. Check [delivery authorization](./docs/governance/delivery-authorization.md) before publishing.
 
@@ -111,10 +109,12 @@ Choose guidance from the actual session and the changed surface:
 ## Code Review Rules
 
 MUST read and apply [REVIEW.md](./REVIEW.md) as this repository's review policy,
-and load [Code Review](./.claude/skills/code-review/SKILL.md) for the review
-methodology. *Deliver a change* defines the [review terms](./docs/contributing/change-delivery.md#review-terms).
-It also says [what to do when pre-push review cannot run](./docs/contributing/change-delivery.md#when-pre-push-review-cannot-run)
-and [how to request post-push review](./docs/contributing/change-delivery.md#request-post-push-review).
+and load the `code-review` skill for the review methodology. *Deliver a change*
+defines the [review terms](./docs/contributing/change-delivery.md#review-terms).
+It also says
+[what to do when pre-push review cannot run](./docs/contributing/change-delivery.md#when-pre-push-review-cannot-run)
+and
+[how to request post-push review](./docs/contributing/change-delivery.md#request-post-push-review).
 
 Changes to the review or CI infrastructure, secret handling, the dependency or
 supply-chain surface, public route or API contracts, the data layer, and large
@@ -123,8 +123,8 @@ review, not a lighter path.
 
 ## Skill maintenance
 
-[Agent Skill Management](./.claude/skills/agent-skill-management/SKILL.md) owns
-the rule against hand-editing an installed skill and the routing of a rule that
-is wrong, outdated, or missing; [skill departures](./docs/governance/skill-departures.md)
-holds this repository's register of departures. Agent Skill Management also
-owns the skill-maintenance completion report.
+The `agent-skill-management` skill owns the rule against hand-editing an
+installed skill and the routing of a rule that is wrong, outdated, or missing;
+[skill departures](./docs/governance/skill-departures.md) holds this
+repository's register of departures. That skill also owns the
+skill-maintenance completion report.

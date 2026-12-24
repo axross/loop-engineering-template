@@ -100,15 +100,14 @@ across.
 
 ### The loop, and what holds it in place
 
-`loop-engineering` drives every change through **plan → approve → code → verify
-→ push and open a draft pull request → address → ready**, with three named
-reviews along the way: **plan review** of every deliverable before approval,
-**pre-push review** of the implementation before the first push, and
+`goal-driven-development` drives every change through **plan → approve → code →
+verify → push and open a draft pull request → address → ready**, with three
+named reviews along the way: **plan review** of every deliverable before
+approval, **pre-push review** of the implementation before the first push, and
 **post-push review** of the opened pull request. It is model-invoked: there is
 no slash command, and describing the work is what enters it.
 
-[Multiagent Orchestration](./.claude/skills/multiagent-orchestration/SKILL.md)
-assigns eligible roles. You can [keep the work local](./CLAUDE.md#confirming-delivery-at-the-plan-gate)
+The `multiagent-orchestration` skill assigns eligible roles. You can [keep the work local](./CLAUDE.md#confirming-delivery-at-the-plan-gate)
 and still get private pre-push review. If a review reaches its limit without
 converging, [choose whether to extend review or accept specific risks](./docs/contributing/change-delivery.md#decide-at-a-review-limit).
 Required evidence still applies.

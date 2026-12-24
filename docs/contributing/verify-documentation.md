@@ -112,6 +112,20 @@ rounds for each review scenario with the expected result.
 | Resume with a pending result, then vary the count or outcome | Collect first at zero extra rounds. Unknown counts or outcomes block dependent work. |
 | Change accepted material | Invalidate acceptance except after push for a qualifying mechanical base merge with successful verification. Try a hand-edited conflict to exclude it. |
 
+The next cases turn on the [values this project sets](./change-delivery.md#values-this-project-sets),
+which differ from the installed skills' defaults. Expect the project's value to
+decide each one.
+
+| Input | Expected result |
+| --- | --- |
+| Pre-push review reports a Nit that the agent judges not worth fixing | The agent dismisses it with a recorded reason and asks nobody. When the posted review reports the same Nit, a human decides. |
+| Pre-push review reports a Critical finding that the agent has evidence is false | The agent shows the evidence and a human decides. The first push waits for that decision. |
+| Every ready condition holds after complete pre-push and posted reviews | Mark the pull request ready without asking again, and end the subscription in the same turn. If pre-push review was missing, leave that step to the maintainer. |
+| The human writes only "continue" | At a recorded wait for plan approval, take it as approval. Anywhere else, including right after an interruption, it approves nothing. If the plan still lacks approval, show it and ask. |
+| A new push starts fresh checks shortly before a wait ends | Start the full wait again: the declared timeout plus a margin, or 2 hours. |
+| The run reaches Ready | Keep its branch and working copy. Release them only after a human message or a fresh session shows the merge or closure, and ask for no separate permission then. |
+| A CI result arrives while the posted review is pending | Record the result, keep the subscription and wait for the review. |
+
 ## Check a standalone export
 
 Check the directory a recipient actually gets, outside the repository. Include

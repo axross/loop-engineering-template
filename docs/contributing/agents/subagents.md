@@ -6,18 +6,18 @@ description: Which Claude Code definitions handle investigation, implementation 
 
 # Subagents
 
-Loop Engineering selects checkpoints and review routes.
-[Multiagent Orchestration](../../../.claude/skills/multiagent-orchestration/SKILL.md)
-qualifies each assignment and defines which work to delegate. Claude Code loads this
-project's definitions from [.claude/agents/](../../../.claude/agents/).
-Keep the definitions portable across adopting repositories by referring to
-the marker in `AGENTS.md`. The skills installer and lockfile cover skills
-only, so an installer refresh does not update these definitions.
+The `goal-driven-development` skill selects checkpoints and review routes. The
+`multiagent-orchestration` skill qualifies each assignment and defines which
+work to delegate. Claude Code loads this project's definitions from
+[.claude/agents/](../../../.claude/agents/). Keep the definitions portable
+across adopting repositories by referring to the marker in `AGENTS.md`. The
+skills installer and lockfile cover skills only, so an installer refresh does
+not update these definitions.
 
 ## Role boundaries
 
-Use the [delegation matrix](../../../.claude/skills/multiagent-orchestration/references/subagent-delegation.md#delegation-matrix)
-and [Claude Code request conditions](../../../CLAUDE.md#subagents-before-the-plan-gate).
+Use "Delegation Matrix" in the `multiagent-orchestration` skill and the
+[Claude Code request conditions](../../../CLAUDE.md#subagents-before-the-plan-gate).
 Match each assignment to its Claude Code definition and check which
 fallback the host permits for the same purpose.
 
@@ -38,7 +38,8 @@ definition.
 
 ## Assigning the reviewer
 
-Follow the [review assignment procedure](../../../.claude/skills/multiagent-orchestration/references/review-sessions.md).
+Follow "Executing a Selected Review Assignment" in the
+`multiagent-orchestration` skill.
 For plan and pre-push reviews, collect the reviewer's report in the main
 session. Before assigning a fallback post-push review, the main agent checks
 the run's [authorization to publish](../../governance/delivery-authorization.md). The main

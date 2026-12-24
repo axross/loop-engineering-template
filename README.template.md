@@ -35,7 +35,7 @@ setup, database or services to start — from the project's actual needs (see
 Development in this repository is agent-assisted via
 [Claude Code](https://claude.com/claude-code). [`CLAUDE.md`](./CLAUDE.md) is its
 entry file: it loads the working agreement in [`AGENTS.md`](./AGENTS.md), which
-routes to the installed skills under [`.claude/skills/`](./.claude/skills) and to
+routes to the installed skills under `.claude/skills/` and to
 this project's own documents under [`docs/`](./docs/index.md). Human and agent
 contributors follow the same loop. When a change affects project documentation,
 use the [documentation convention](./docs/contributing/documentation.md#choose-a-subject) to find
@@ -45,7 +45,7 @@ the owning page and update its reader routes.
 ### The change loop
 
 Every change — code or document, one line or one feature — goes through the
-`loop-engineering` skill: **plan → approve → code → verify → push and open a
+`goal-driven-development` skill: **plan → approve → code → verify → push and open a
 draft pull request → address → ready**, with a review at three points: plan
 review before approval, pre-push review before the first push, and post-push
 review of the opened pull request. You can [defer delivery](./CLAUDE.md#confirming-delivery-at-the-plan-gate)
@@ -66,7 +66,7 @@ session and tell it to.
 2. **Code + verify** — implements the approved plan on an agent-namespaced
    branch (on a separate worktree when it shares your working copy, so it never
    blocks you), runs the checks the changed surface requires, and self-reviews
-   the diff. The [delegation matrix](./.claude/skills/multiagent-orchestration/references/subagent-delegation.md#delegation-matrix)
+   the diff. "Delegation Matrix" in the `multiagent-orchestration` skill
    determines when an eligible implementer takes the work.
 3. **Pre-push and post-push review** — a fresh reviewer reads the finished
    implementation before the first push. If that review is unavailable, publish

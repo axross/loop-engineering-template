@@ -36,7 +36,7 @@ working setup for one concrete project.
 
 > **Fixed vs. configured — do not ask about these.** This template targets
 > **Claude Code specifically**: there is no "which agent?" choice. The change
-> loop (`loop-engineering`), delegation (`multiagent-orchestration`) and the **post-push review channel** it drives
+> loop (`goal-driven-development`), delegation (`multiagent-orchestration`) and the **post-push review channel** it drives
 > (`REVIEW.md`, the `.github/workflows/`, the `.github/scripts/` that guard the
 > CI reviewer, and the `github-operation` skill) are
 > **fixed infrastructure** — as are the workflow lockfile, its check and the
@@ -274,7 +274,7 @@ and conventions). Ask each area that applies:
       surface (a library, a CLI).
 
     **Not on this list — fixed, do not ask:** GitHub operations
-    (`github-operation`), the change loop (`loop-engineering`),
+    (`github-operation`), the change loop (`goal-driven-development`),
     delegation (`multiagent-orchestration`), and the
     post-push review channel (`REVIEW.md`, the `.github/workflows/` and the
     `.github/scripts/`), and the workflow lockfile with its check and weekly relock
@@ -531,7 +531,7 @@ grep -rn 'INIT:OPTIONAL' .claude .github AGENTS.md REVIEW.md README.template.md
 
 **The loop machinery is fixed — never deleted here.** `REVIEW.md`, the
 `.github/workflows/`, `.github/scripts/`, and the `github-operation`,
-`multiagent-orchestration` and `loop-engineering` skills are permanent (see the "Fixed vs. configured" note at
+`multiagent-orchestration` and `goal-driven-development` skills are permanent (see the "Fixed vs. configured" note at
 the top of this file): resolve their markers as "keep + adapt", never as a
 deletion.
 

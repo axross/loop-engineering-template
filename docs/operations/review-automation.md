@@ -87,7 +87,8 @@ prove hosted authentication, plugin behavior or what Claude actually read.
 
 ## Verify a posted review
 
-Before sending a request, apply [Counting Review Rounds](../../.claude/skills/loop-engineering/references/review-workflow.md#counting-review-rounds).
+Before sending a request, record and count it as "When can review end?" in the
+`goal-driven-development` skill says.
 Match the request, revisions and posted result before marking review complete.
 
 1. Before requesting review, record the PR URL, body criteria and revisions
