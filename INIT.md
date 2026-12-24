@@ -328,11 +328,9 @@ capability setup) all consume it. `Source` is one of `answered`, `delegated
 If the project already has a manifest/lockfile/config, you SHOULD read it to
 confirm the answers instead of relying solely on the user — confirmation
 supplements the interview; it never replaces asking. **Prefer adding a missing
-capability over silently dropping it** — deleting a whole testing or
-observability skill should be a deliberate choice the user made, not a default.
-(`loop-engineering`, `multiagent-orchestration`, `REVIEW.md`, the CI workflows, and `github-operation`
-are the exception — they are fixed and never dropped; see the
-"Fixed vs. configured" note.)
+capability over silently dropping it.** Skipping testing or observability
+should be a deliberate choice the user made, not a default. No answer removes an
+installed core skill or a fixed file; see the "Fixed vs. configured" note.
 
 ---
 
@@ -478,9 +476,8 @@ The stack-specific layers to consider, per the Stack Decision Record:
 | The project builds a declarative web or native UI, such as with React or React Native | `declarative-component-ui` |
 | The project designs its own screens or flows | `interface-design` |
 
-The library has no skill for a specific product, such as a test runner, an app
-framework or a vendor's SDK. The core skills cover the parts that do not depend
-on the product:
+The library has no skill for a test runner, an app framework or a vendor's SDK.
+The core skills cover the parts that do not depend on the product:
 
 - **Tests:** `unit-testing` and `end-to-end-testing`.
 - **Validating input against a schema:** `application-security`.
