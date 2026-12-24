@@ -26,8 +26,8 @@ independently.
 Create a subject when no existing page owns the new question. For example,
 an adopter's first product guarantee can be a Specification under that
 product's own subject. Add a glossary when readers actually use competing
-names for a concept. The installed [Living Project Documentation skill](../../.claude/skills/living-project-documentation/SKILL.md)
-defines the format and migration rules.
+names for a concept. The installed `technical-writing` skill defines the
+format and migration rules.
 
 ## Maintain the decision with its subject
 
@@ -49,6 +49,13 @@ For a new change surface, the same change MUST also add its owner to the
 [agent routing table](../../AGENTS.md#routing-a-change), so a session working
 on that surface can discover the local rule. Link to the passage where a
 reader can act.
+
+Link to another file of this repository with a relative path, even from a page
+in `docs/` to a file outside it. The
+[relative-link departure](../governance/skill-departures.md#deviation--links-from-docs-to-other-repository-files-stay-relative)
+explains why. Name an installed skill and its topic instead of linking into
+its files, because a refresh can move them. A path that a command runs stays a
+path.
 
 A rename or removal MUST update the index and any affected routing row in
 the same change. Redirect editable callers to the new owner. Keep a short

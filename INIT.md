@@ -60,11 +60,10 @@ working setup for one concrete project.
 > - The repository-wide link check covers Markdown under `.claude/` as well
 >   as contributor guides. The whole-root documentation check validates types,
 >   navigation, and source links under `docs/`. Its prerequisites include Node,
->   npm, Python 3 with PyYAML, and the pinned OKF validator. Follow the
->   [validator setup](./.claude/skills/living-project-documentation/references/validators.md#prepare-the-installed-skill)
->   for the Python environment and pinned validator, and the
->   [Node check setup](./.claude/skills/living-project-documentation/references/validators.md#set-up-the-node-checks)
->   for the parsers, with `skill_dir=.claude/skills/living-project-documentation`.
+>   npm, Python 3 with PyYAML, and the pinned OKF validator. The
+>   `technical-writing` skill sets up both: "Prepare the installed skill" covers
+>   the Python environment and pinned validator, and "Set up the Node checks"
+>   covers the parsers, with `skill_dir=.claude/skills/technical-writing`.
 >   Keep that Python environment active when running `./init.sh check`. The
 >   check uses `$VIRTUAL_ENV/validate-okf-v0.3.py` by default or the path you
 >   set in `OKF_VALIDATOR`, and installs the parsers beside a temporary copy of
@@ -501,6 +500,9 @@ for refreshes. Review the [departures register](./docs/governance/skill-departur
 when an installed rule conflicts with the adopted working agreement. If an entry
 does not apply after adaptation, remove it and the corresponding compatibility
 link in `docs/operations/agent-skills.md`. Update any other readers of that entry.
+For the [relative-link entry](./docs/governance/skill-departures.md#deviation--links-from-docs-to-other-repository-files-stay-relative),
+have your maintainer decide: replace its adoption with their own, or remove the
+entry and turn those links into fixed URLs of your repository.
 
 ### 4b — Resolve the remaining optional sections
 
@@ -610,9 +612,8 @@ Use the existing documentation as the starting point for the adopted project’s
 
 ### What ships, and what you add
 
-Start at [the documentation index](./docs/index.md). Read the installed
-[Living Project Documentation skill](./.claude/skills/living-project-documentation/SKILL.md)
-and the project's [documentation convention](./docs/contributing/documentation.md#choose-a-subject)
+Start at [the documentation index](./docs/index.md). Read "Maintain
+collections" in the installed `technical-writing` skill and the project's [documentation convention](./docs/contributing/documentation.md#choose-a-subject)
 before adding or moving pages. In `docs/index.md`, describe the project's
 own scope and replace the link to this adaptation guide with a permanent
 setup guide. Walk the three subject indexes with their intended readers:
@@ -666,7 +667,7 @@ page there so contributors can find it.
 Give each concept one primary `type`, a title, and a discovery description.
 Distinguish adopted targets from implemented behavior. Add a glossary when
 readers need a route from the terms they know to the governing concepts.
-The [worked bundle](./.claude/skills/living-project-documentation/assets/docs-example/index.md)
+The example bundle that the `technical-writing` skill ships in its assets
 shows how these pages fit together.
 
 ### Then update the routing table
@@ -848,8 +849,8 @@ human authorization, and an agent never grants it to itself.
   an ongoing gate into `merge-checks.yaml`: the relative-link check, and the
   whole-root documentation check. Copy the setup steps with each job you
   keep. If you adapt the documentation job to a different CI runner, follow
-  the [validator setup](./.claude/skills/living-project-documentation/references/validators.md#prepare-the-installed-skill)
-  and the [Node check setup](./.claude/skills/living-project-documentation/references/validators.md#set-up-the-node-checks).
+  "Prepare the installed skill" and "Set up the Node checks" in the
+  `technical-writing` skill.
 - Check which published routes the project supports. The two records in
   `docs/decisions/` lead to the original skill decisions.
   `docs/conventions/documentation.md`, `docs/operations/agent-sessions.md`,

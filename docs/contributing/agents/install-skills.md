@@ -38,7 +38,7 @@ was written with, currently 1.9.1; bump it in every command together, never to
 `latest`.
 
 Before the refresh, delete any in-place `scripts/node_modules` in the
-`living-project-documentation` skill, as
+`technical-writing` skill, as
 [Prepare the Node checks](../verify-documentation.md#prepare-the-node-checks)
 says. The skills CLI hashes it and would report the skill as modified.
 
@@ -51,7 +51,7 @@ After the refresh finishes:
 5. Start a fresh Claude Code session and check `/context` to confirm that Claude Code discovered the skills.
 
 Each directory under `.claude/skills/` MUST be treated as a generated artifact. A refresh overwrites hand-edits. Follow
-[Changes to installed rules](../../../.claude/skills/agent-skill-management/references/installed-rule-changes.md)
+"Changes to installed rules" in the `agent-skill-management` skill
 to verify and route a suspected defect.
 
 ### Versions
@@ -73,13 +73,18 @@ revision of each selected skill and updates its recorded commit in
 ### When Upstream Renames a Skill
 
 The refresh command derives its selection from the lockfile, so an upstream
-rename leaves it requesting a missing name. Install all surviving skills and
-the new name explicitly, then remove the stale name with the CLI so its
-lockfile entry is removed as well:
+rename or retirement leaves it requesting a missing name. Install all surviving
+skills and any successor explicitly, then remove the stale name with the CLI so
+its lockfile entry is removed as well.
+
+The removal command names no agent, because naming one can report success and
+leave the directory and the lockfile entry behind. Without an agent it can also
+delete copies kept for other agents or in a `skills/` directory. Before running
+it, look for `<old-name>` there and settle what should happen to each copy.
 
 ```text
 npx --yes skills@1.9.1 add axross/skills --agent claude-code --yes --copy --skill <surviving-skill> --skill <new-name>
-npx --yes skills@1.9.1 remove <old-name> --agent claude-code --yes
+npx --yes skills@1.9.1 remove <old-name> --yes
 ```
 
 After the removal, check that `.claude/skills/<old-name>` and its entry in

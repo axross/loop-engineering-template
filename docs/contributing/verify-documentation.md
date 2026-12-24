@@ -8,10 +8,9 @@ description: Check a documentation change in the repository and trace the same a
 
 Run these checks from the repository root after changing a page, a bookmark
 or a file the documentation cites. For Open Knowledge Format (OKF) v0.3,
-follow the installed skill's [validator setup](../../.claude/skills/living-project-documentation/references/validators.md#prepare-the-installed-skill)
-for the Python environment and the pinned validator, and its
-[Node check setup](../../.claude/skills/living-project-documentation/references/validators.md#set-up-the-node-checks)
-for the parsers, with `skill_dir=.claude/skills/living-project-documentation`.
+follow "Prepare the installed skill" in the `technical-writing` skill for the
+Python environment and the pinned validator, and its "Set up the Node checks"
+for the parsers, with `skill_dir=.claude/skills/technical-writing`.
 The examples below use the activated environment, the pinned validator and the
 temporary copy of the scripts that the next section prepares.
 
@@ -24,9 +23,9 @@ any in-place `scripts/node_modules` left by an earlier setup before refreshing
 or checking.
 
 ```bash
-skill_dir=.claude/skills/living-project-documentation
+skill_dir=.claude/skills/technical-writing
 rm -rf "$skill_dir/scripts/node_modules"
-validator_tmp=$(mktemp -d /tmp/living-project-documentation.XXXXXXXX) &&
+validator_tmp=$(mktemp -d /tmp/technical-writing.XXXXXXXX) &&
   cp -R "$skill_dir/scripts" "$validator_tmp/" &&
   scripts_dir="$validator_tmp/scripts" &&
   npm ci --prefix "$scripts_dir" --ignore-scripts
@@ -57,9 +56,8 @@ structural pass, inspect the warnings and the list of declared page types.
 Trace a reader’s route from the entry point through the condition that changes the answer:
 
 1. For each typed page under review, identify the question it answers, the
-   claim it maintains and why its declared type fits. Use the
-   [editorial type review](../../.claude/skills/living-project-documentation/references/documentation-structure.md#review-the-declared-type)
-   if a page appears to answer independent questions.
+   claim it maintains and why its declared type fits. Use "Review the declared
+   type" in the `technical-writing` skill if a page appears to answer independent questions.
 2. Start at the root and follow the subject index. Then start from a real
    caller such as the agent routing table or an adoption instruction. Check
    that each route lands on the passage promised by its link text.

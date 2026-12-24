@@ -38,7 +38,9 @@ sentence pointing to it. Update any other reader of a deleted entry. For both Cl
 maintainer's own decisions and replace the template evidence, including the
 PR #103 example. Remove inapplicable entries and align REVIEW.md and the workflow. Replace each
 remaining entry's adoption locator with the pull request in which your
-maintainer adopted it. Keep the `application-security` gap while the project
+maintainer adopted it. For the relative-link entry, your maintainer can
+instead decline it: then remove the entry and turn those links into fixed URLs
+of your repository. Keep the `application-security` gap while the project
 has authentication and the gap is still open at the installed commit. Keep the
 index of Active entries in step with the entries below it. Do not seed the
 section with anything else; a register holding only the entries that still apply
@@ -63,6 +65,7 @@ status changed, and leaves this index.
 
 - [Deviation — Claude CI reads the full diff and necessary context](#deviation--claude-ci-reads-the-full-diff-and-necessary-context)
 - [Deviation — the CI reviewer runs with the Claude App token](#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
+- [Deviation — links from docs to other repository files stay relative](#deviation--links-from-docs-to-other-repository-files-stay-relative)
 - [Gap — `application-security` is silent on authentication lockout and session-cookie ownership](#gap--application-security-is-silent-on-authentication-lockout-and-session-cookie-ownership)
 
 ### Deviation — combined plan-gate confirmation
@@ -327,6 +330,31 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
   - the action changes its token exchange;
   - the App's grant changes;
   - the workflow's token inputs, tool grants or head access change.
+- **Status:** Active.
+
+### Deviation — links from docs to other repository files stay relative
+
+- **Installed rule:** `technical-writing` › Links and Addressability, and
+  Cross-References › Portable targets, checked at 1d021a2. A link that leaves a
+  documentation set is a fixed, durable URL.
+- **Counterexample:** the [placement convention](../contributing/documentation.md#connect-the-page-to-its-readers)
+  links to the routing table in `AGENTS.md`. As a fixed URL, that link would
+  take the readers of every copy of this template to the template's own file
+  instead of theirs.
+- **What this project does instead:** a page in `docs/` links to another file of
+  this repository with a relative path.
+- **Why:** people copy this repository, and a relative link follows the copy.
+  The relative-link check and the whole-root documentation check both resolve
+  these links, so a broken one fails in CI.
+- **Scope:** links from `docs/` to files of the same repository. Links to other
+  sites and repositories, and citations in an exported bundle, follow the
+  installed rule. Links into an installed skill are not used.
+- **Adopted by:** the maintainer approved this exception in the
+  [issue #123 plan](https://github.com/axross/loop-engineering-template/issues/123)
+  (revision `c308a4b8390e`). It takes effect on the default branch when the
+  maintainer merges the implementing change.
+- **Reassess when:** the installed rule changes, `docs/` is distributed apart
+  from the repository, or either check stops resolving these links.
 - **Status:** Active.
 
 ### Gap — `application-security` is silent on authentication lockout and session-cookie ownership
