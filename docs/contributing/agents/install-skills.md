@@ -77,14 +77,15 @@ rename or retirement leaves it requesting a missing name. Install all surviving
 skills and any successor explicitly, then remove the stale name with the CLI so
 its lockfile entry is removed as well.
 
-The removal command names no agent, because naming one can report success and
-leave the directory and the lockfile entry behind. Without an agent it can also
-delete copies kept for any other agent, such as those in `.agents/skills/`, or
-in a `skills/` directory, even one you wrote yourself. Before running it, list
-every copy and settle what should happen to each:
+The removal command names no agent, because a removal that names one can report
+success and leave the directory and the lockfile entry behind. Without an agent
+it also deletes copies kept for other agents. It deletes a copy in a dot
+directory such as `.agents/skills/` even if you wrote or edited it. In a
+`skills/` directory it deletes an unmodified installed copy and keeps a changed
+one. Before running it, list every copy and settle what should happen to each:
 
 ```text
-find . -type d -name <old-name> -path '*skills/*' -not -path '*/node_modules/*'
+find . \( -type d -o -type l \) -name <old-name> -path '*skills/*' -not -path '*/node_modules/*'
 ```
 
 Then install and remove:
