@@ -30,7 +30,7 @@ For example, `feat(lang): add Polish language` adds a feature in one area, and
 these rules for the header:
 
 - MUST keep the header on one line.
-- MUST put a scope in parentheses directly after the type, and a `!` directly before the colon.
+- MUST put a scope, if there is one, in parentheses directly after the type, and a `!`, if there is one, directly before the colon.
 - MUST follow the colon with exactly one space and a short description in the imperative, with no period at the end.
 - SHOULD keep the whole header under about 72 characters, so that `git log --oneline` shows it whole.
 - SHOULD model a new message on the closest example on this page.
@@ -97,8 +97,8 @@ alone does not imply that decision.
 
 ## Add a body and footers
 
-A body is optional. Use it for context or migration notes, and for the reason when
-the diff does not make it clear. These rules apply to both parts:
+A body and footers are both optional. Use a body for context or migration notes,
+and for the reason when the diff does not make it clear. These rules apply to both:
 
 - MUST leave exactly one blank line after the header, and one between the body and the footers.
 - SHOULD wrap body lines at about 72 characters, except for URLs and code.

@@ -27,7 +27,8 @@ from an earlier one. They differ in what they check and when:
 
 ## Values this project sets
 
-The project sets these values:
+The project sets these values so that refreshing or replacing an installed skill
+does not change how a change is planned, reviewed and delivered:
 
 | Subject | Value |
 | --- | --- |

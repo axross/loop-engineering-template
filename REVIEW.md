@@ -29,8 +29,7 @@ not wave anything through.
 Except for Claude CI's [native comments](#adopted-review-arrangements),
 a posted review uses the two labels, **Important** and **Nit**, that "Two-Label
 Severity" in the `code-review` skill's posted-review policy defines, and none of
-the internal triage vocabulary. A violated hard project rule is Important,
-whether or not the rule says MUST, with the exceptions that section lists.
+the internal triage vocabulary.
 
 ## Mandatory Checks
 
