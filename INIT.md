@@ -510,7 +510,8 @@ To decline:
 2. Change the relative-link rule in the
    [placement guide](./docs/contributing/documentation.md#connect-the-page-to-its-readers).
 3. Turn each link that leaves `docs/`, or that starts in a document outside it,
-   into a fixed URL of your repository.
+   into a fixed URL of your repository. Where a link goes into an installed
+   skill, name the skill and its topic instead.
 
 Links between pages in `docs/` stay relative either way.
 
