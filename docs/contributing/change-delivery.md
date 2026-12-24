@@ -18,7 +18,8 @@ skill stays in force and owns the stages. Only the
 ## Review terms
 
 A change can meet three reviews. Each uses a fresh reviewer that did not write
-the material.
+the material and was neither forked from the author's conversation nor resumed
+from an earlier one. They differ in what they check and when:
 
 - **Plan review** checks each deliverable that comes before approval: an investigation's conclusions, a plan or a set of design options. It happens before anyone relies on the deliverable.
 - **Pre-push review** checks the first implementation, after it is verified and before the first push. Each round uses a new reviewer. The findings return privately to the agent driving the change. A fix made after the pull request exists goes to post-push review instead.
@@ -27,7 +28,7 @@ the material.
 ## Values this project sets
 
 MUST read this table before planning, assigning or resuming a change. Where the
-change-loop skill has a different default, the value here applies.
+change-loop skill has a different default, the value here applies:
 
 | Subject | Value |
 | --- | --- |
@@ -36,9 +37,9 @@ change-loop skill has a different default, the value here applies.
 | Dismissing a pre-push finding | The agent driving the change may dismiss a Minor or Nit finding with a recorded reason. A human decides for a Critical or Major one. |
 | Dismissing a posted finding | A human decides, whatever its severity. |
 | Rejecting a finding as false | Counts as dismissing it, so the same people decide. |
-| Deferred pre-push finding | The full record goes on the tracking issue, and the pull request says only that a record exists. It holds back Ready only when the posted review raises it. |
+| Deferred pre-push finding | The full record goes on the tracking issue, and the pull request says only that a record exists. The finding holds back Ready only when the posted review raises it. |
 | Merge of the base branch that is clean or only regenerates files | Needs verification, not another review round. |
-| Warrant for Ready | The satisfied [ready gate](#wait-for-review-and-mark-ready) alone. Only the maintainer marks a draft ready that [lacked pre-push review](#when-pre-push-review-cannot-run). |
+| Warrant for Ready | The satisfied [ready gate](#wait-for-review-and-mark-ready) alone. Only the maintainer marks ready a draft that [lacked pre-push review](#when-pre-push-review-cannot-run). |
 | Plan approval at the review limit | Approving the exact plan with its listed risks settles plan approval, in one decision. |
 | Bare continuation, such as "continue" | Approves the plan only at a recorded wait for plan approval, and not right after an interruption. |
 | Wait for a result with no declared timeout | 2 hours. |

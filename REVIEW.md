@@ -45,9 +45,8 @@ cite the owning skill and rule. Outside Claude CI, label each miss under the
   [Skill departures](docs/governance/skill-departures.md) lists, with an
   adoption locator and within its scope, is not a finding.
 
-The acceptance-criteria check runs as "Mandatory Checks" in the `code-review`
-skill's posted-review policy defines it, against the criteria the pull request
-body carries.
+The acceptance-criteria check follows "Mandatory Checks" in the `code-review`
+skill's posted-review policy, against the criteria the pull request body carries.
 
 ## Do Not Report
 
@@ -94,8 +93,10 @@ comment (`gh pr comment` with inline `--body`) for any of these outcomes:
 
 Post advisory comments only. Never include a review trigger phrase.
 
-Other reviewers retain the `code-review` skill's posted-review policy, including full-file reads, labels, inline findings and a single tally-led
-summary limited to the tally, coverage gaps and unanchorable findings.
+Other reviewers keep the `code-review` skill's rules for posted reviews,
+including full-file reads, labels, inline findings and a single tally-led summary
+limited to the tally, coverage gaps and unanchorable findings.
 The fallback reviewer subagent posts one **COMMENT** review under the
-`github-operation` skill, never APPROVE or REQUEST_CHANGES. Open its summary with the agent-comment marker line, then
-the tally. Include the round and reviewed commit for assigned post-push rounds.
+`github-operation` skill, never APPROVE or REQUEST_CHANGES. Open its summary with
+the agent-comment marker line, then the tally. Include the round and reviewed
+commit for assigned post-push rounds.

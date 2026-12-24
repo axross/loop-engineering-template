@@ -21,17 +21,19 @@ The first line has this form:
 ```
 
 For example, `feat(lang): add Polish language` adds a feature in one area, and
-`docs: correct project terminology` corrects documents across the project.
+`docs: correct project terminology` corrects documents across the project. Follow
+these rules for the header:
 
 - MUST keep the header on one line.
 - MUST put a scope in parentheses directly after the type, and a `!` directly before the colon.
 - MUST follow the colon with exactly one space and a short description in the imperative, with no period at the end.
 - SHOULD keep the whole header under about 72 characters, so that `git log --oneline` shows it whole.
+- SHOULD model a new message on the closest example on this page.
 - SHOULD write the type and scope in lowercase. A reader MUST treat them as case-insensitive.
 
 ### Choose the type
 
-Choose the type from what the diff delivers.
+Choose the type from what the diff delivers:
 
 | Type | Use it for | Release effect when nothing breaks |
 | --- | --- | --- |
@@ -47,7 +49,8 @@ Choose the type from what the diff delivers.
 | `test` | Adding or correcting tests | None |
 | `revert` | Reverting an earlier commit | None |
 
-No other type is allowed.
+No other type is allowed. A release MUST follow the last column, and a type other
+than `feat` or `fix` MUST NOT imply a release by itself.
 
 ### Choose the scope
 
@@ -89,7 +92,8 @@ imply it.
 ## Add a body and footers
 
 A body is optional. Use it for context, the reason for the change or migration
-notes, when the diff does not make the reason clear.
+notes, when the diff does not make the reason clear. These rules apply to both
+parts:
 
 - MUST leave exactly one blank line after the header, and one between the body and the footers.
 - SHOULD wrap body lines at about 72 characters, except for URLs and code.
@@ -110,7 +114,8 @@ refs: 676104e, a215868
 ## Title a pull request or an issue
 
 A squash merge can turn the pull request title into the commit subject on the
-default branch, so the title follows the same rules as a header.
+default branch, so the title follows the same rules as a header. Write titles
+this way:
 
 - MUST title every pull request with a header, whatever the merge method.
 - SHOULD use the type of the primary change when a pull request spans several types, such as `ci` for a pipeline change with a small documentation edit.
@@ -177,16 +182,18 @@ console.log("The checked parts of the message are valid.");
 To check a title or a header alone, pipe it in with
 `printf '%s\n' '<header>' |` before `node`, and leave out `message.txt`.
 
+The exit status says what to do next:
+
 | Exit status | Meaning | What to do |
 | --- | --- | --- |
 | 0 | The checked parts are valid. A warning about an uppercase type or a long header can still appear. | Check by eye what the command cannot, as listed below. |
 | 1 | The message breaks a rule. Each one is printed. | MUST fix it and run the command again. |
-| 2 | No message could be read. | Give a readable file or a message, and run the command again. |
+| 2 | No message could be read. | Give a readable file or a message, and run the command again. If the error names `EAGAIN`, save the message to a file first. |
 
 The command skips lines that start with `#`, as Git does in an edited message.
 Its code holds no literal exclamation mark, because an interactive shell can
 expand one. `\x21` stands for it.
-It cannot judge these points, so check them yourself:
+It cannot judge these points, so you MUST check them yourself:
 
 - The type and scope fit the diff, and the description is accurate and imperative.
 - Exactly one space follows the colon.
