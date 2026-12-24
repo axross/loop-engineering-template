@@ -56,7 +56,8 @@ than `feat` or `fix` MUST NOT imply a release by itself.
 
 A scope is optional. When present, it MUST be a noun that names the affected
 part. Prefer a name from the project's layout, such as `api`, `auth` or a module.
-Omit the scope when the change spans the project and no part is primary.
+A message SHOULD omit the scope when the change spans the project and no part is
+primary.
 
 ## Mark a breaking change
 
@@ -64,7 +65,7 @@ A breaking change MUST carry at least one of two marks, whatever its type. Eithe
 one is enough here, and both MAY appear together:
 
 - **A `!` before the colon.** Without a footer, the description itself MUST say what breaks.
-- **A footer.** Its token is `BREAKING CHANGE` or `BREAKING-CHANGE`, in capitals, followed by a colon, a space and what breaks.
+- **A footer.** Its token MUST be `BREAKING CHANGE` or `BREAKING-CHANGE`, in capitals, followed by a colon, a space and what breaks.
 
 The commit MUST explain the effect on users and how they migrate, and the release
 notes MUST carry both. This header does so by itself:
@@ -84,16 +85,15 @@ BREAKING CHANGE: config.local.json is no longer read. Move its settings
 to config.json.
 ```
 
-Either mark means a MAJOR release: after `0.4.2`, the next release is `1.0.0`. A
-project MAY decide that a breaking change before 1.0 is MINOR, which gives `0.5.0`
-instead. It MUST state that decision, because a `0.x` version alone does not
-imply it.
+A release MUST treat either mark as MAJOR, whatever the type: after `0.4.2`, the
+next release is `1.0.0`. A project MAY decide that a breaking change before 1.0 is
+MINOR, which gives `0.5.0` instead. It MUST state that decision, because a `0.x`
+version alone does not imply it.
 
 ## Add a body and footers
 
-A body is optional. Use it for context, the reason for the change or migration
-notes, when the diff does not make the reason clear. These rules apply to both
-parts:
+A body is optional. Use it for context or migration notes, and for the reason when
+the diff does not make it clear. These rules apply to both parts:
 
 - MUST leave exactly one blank line after the header, and one between the body and the footers.
 - SHOULD wrap body lines at about 72 characters, except for URLs and code.
@@ -122,14 +122,14 @@ this way:
 - MUST keep body text and footers out of the title. They belong in the pull request description.
 - MUST title an issue in plain prose that states the problem or the deliverable, without a type.
 
-If the title could become the whole commit message, let it carry a breaking change
-by itself: `refactor(config)!: drop config.local.json, move settings to config.json`.
+If the title could become the whole commit message, make the title itself mark a
+breaking change and say how to migrate: `refactor(config)!: drop config.local.json, move settings to config.json`.
 
 ## Check a message
 
-No hook or CI job checks a message, so whoever writes one MUST check it. Run this
-command before committing and before setting a pull request title. It needs only
-Node.js and a POSIX shell such as Bash or Zsh.
+No hook or CI job checks a message, so whoever writes one MUST check it, and SHOULD
+run this command before committing and before setting a pull request title. The
+command needs only Node.js and a POSIX shell such as Bash or Zsh.
 
 Save the message to a file and name that file in the last line, or leave the name
 out to read the message from standard input:
@@ -191,9 +191,8 @@ The exit status says what to do next:
 | 2 | No message could be read. | Give a readable file or a message, and run the command again. If the error names `EAGAIN`, save the message to a file first. |
 
 The command skips lines that start with `#`, as Git does in an edited message.
-Its code holds no literal exclamation mark, because an interactive shell can
-expand one. `\x21` stands for it.
-It cannot judge these points, so you MUST check them yourself:
+In its code, `\x21` stands for an exclamation mark.
+The command cannot judge these points, so you MUST check them yourself:
 
 - The type and scope fit the diff, and the description is accurate and imperative.
 - Exactly one space follows the colon.

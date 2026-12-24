@@ -47,7 +47,7 @@ change-loop skill has a different default, the value here applies:
 | Scheduled check-in | Only when no event route exists for the result and an explicit grant permits it. |
 | End of a pull request subscription | At Ready, at a review limit, at the end of the wait, or at the end of a run that cannot reach Ready. |
 | Tracking issue | Exists before planning or editing and holds the plan. A private plan file does not count. |
-| Plan format | The section order below, the designation `(verified out of tree: …)` for a criterion that the diff cannot show, and an identity taken from the first section through Open questions. |
+| Plan format | The section order below, the designation `(verified out of tree: <where the evidence will be published>)` appended to a criterion that the diff cannot show, and an identity taken from the first section through Open questions. |
 | Visual options | 2 to 4 in each round, with a low-fidelity round before a high-fidelity one. |
 | Release of a run's branch, working copy, processes and installs | Only after a human message or a fresh session shows that the change is merged or closed. It needs no separate permission. |
 
