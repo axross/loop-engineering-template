@@ -1,16 +1,16 @@
 # Product Event Tracking
 
-Apply this reference when writing or reviewing the code that emits product and usage events — a feature used, a funnel step reached, a conversion recorded — or the wrapper, identity calls, and gating those events flow through. This file uses `trackEvent(...)`, `identifyUser(...)`, and `resetUser(...)` for the call shapes; substitute whatever your project's analytics tool names them.
+Use when writing or reviewing product and usage events (feature use, funnel steps, conversions), wrappers, identity calls and gates. Substitute the project’s analytics calls for `trackEvent(...)`, `identifyUser(...)` and `resetUser(...)`.
 
-This is the **engineer's** half of the subject: what the code does. Which metric the business chases, how a funnel or retention curve is read, and the statistics behind an experiment are a different discipline and are out of scope here. Where a project uses a specific analytics vendor, that vendor's own capability owns its SDK options, ingestion limits, and product configuration — an Amplitude instrumentation capability, for instance, owns Amplitude's initialization options, identity and session calls, autocapture defaults, and cost model. The rules below hold whichever vendor fills the role.
+These decisions concern code across vendors. Business metric selection, reading funnels and retention curves, and experiment statistics lie outside this scope. Consult vendor guidance for SDK options, ingestion limits and product configuration. For example, Amplitude determines its initialization options, identity and session APIs, autocapture defaults and cost model.
 
-System-health measurement — request rate, latency, saturation — is the metrics signal and lives in [metrics.md](./metrics.md).
+Use [metrics](./metrics.md) for system health such as request rate, latency and saturation.
 
 ## The Emit Boundary
 
-An analytics SDK reached directly from feature code welds the vendor into every file that measures anything, and there is no single place left to normalise a name, attach shared context, honour consent, or swallow a failure. One module owning the import turns all of those into one edit.
+One import boundary keeps a vendor change local. It also gives every feature the same normalization, shared context, consent checks and failure isolation.
 
-In this example the SDK's `track` method returns a `Promise<void>` for the send. Calling it can still throw before it returns the promise. The wrapper catches that throw and attaches a rejection handler before returning control to the feature.
+Here `track` returns a `Promise<void>` but may throw before returning it. Catch immediate throws and attach a rejection handler before giving control back to the feature.
 
 ```typescript
 // analytics.ts — the only module that imports the vendor SDK.
@@ -42,8 +42,6 @@ export const trackEvent = createTrackEvent((name, properties) =>
 );
 ```
 
-**Guidelines:**
-
 - MUST import the analytics SDK in exactly one module, and call it from feature code only through that module's own functions.
 - MUST NOT expose a vendor type in a feature module's signature, so replacing the vendor never reaches a call site.
 - MUST give the wrapper a test double — a `__mocks__` companion or an injectable no-op — so no test reaches a real client.
@@ -53,28 +51,27 @@ export const trackEvent = createTrackEvent((name, properties) =>
 
 ## The Typed Event Schema
 
-An event name is a string, which means a typo compiles, ships, and silently creates a second event nobody charts. A map from event name to its allowed property shape moves that whole class of defect to build time, and doubles as the checked-in list of what the product measures.
+A typo in an event name can create a second, uncharted event. Map names to payload shapes to catch mistakes at build time and keep a checked-in inventory of what the application measures.
 
 ```typescript
 interface Events {
-  "checkout completed": { payment_method: PaymentMethod; item_count: number };
-  "post shared": { post_id: string; destination: ShareDestination };
+  "checkout completed": { order_id: string; item_count: number };
+  "checkout failed": { reason: FailureReason };
+  "post shared": { analytics_post_key: string; destination: ShareDestination };
   "splash screen hidden": Record<string, never>; // no payload — callers cannot invent one
 }
 ```
-
-**Guidelines:**
 
 - MUST constrain event names and their properties with a type, so an unknown name or a malformed payload is a compile-time error rather than a runtime one.
 - MUST type a payload-free event so a caller cannot attach ad-hoc properties to it.
 - SHOULD prefer a closed union over a bare `string` for any property with a known value set, since the union is what makes a chart's breakdown finite.
 - SHOULD commit a generated schema to source control like any other artefact when the schema is generated from a tracking plan, so a reviewer sees what changed.
 - SHOULD keep one schema per application, shared through a package when several surfaces of a monorepo emit into the same stream.
-- MAY validate a payload at runtime in development builds only; a production throw would break the caller for a telemetry defect.
+- MAY validate payloads at runtime only in development builds. A production throw would break the caller.
 
 ## Naming Events
 
-An event name is a schema every chart, funnel, alert, and export is built on, and analytics tools treat names case-sensitively — so `Checkout Completed`, `checkout completed`, and `Completed Checkout` are three unrelated events. The default that survives a redesign is a noun the product owns plus a past-tense verb, stated from the user's point of view.
+Charts, funnels, alerts and exports rely on exact event names. Case-sensitive tools separate `Checkout Completed`, `checkout completed` and `Completed Checkout`. A product noun and a past-tense verb from the user’s perspective survive a redesign.
 
 **Good examples:**
 
@@ -84,28 +81,24 @@ An event name is a schema every chart, funnel, alert, and export is built on, an
 
 > `Tap Presets Button` — names the control, so a redesign orphans the history.
 
-> `checkout completed with apple pay` — buries a value in the name; that is a property.
+> `checkout completed with apple pay` — the payment method belongs in a property.
 
-> `Message Sent` — ambiguous actor: sent by the user, or to them?
-
-**Guidelines:**
+> `Message Sent` — did the user send or receive it?
 
 - SHOULD name an event as object plus past-tense verb from the user's perspective, unless the project has a different convention written down.
 - MUST apply one written convention — casing, word order, and tense — across every event the project emits, since analytics tools distinguish names that differ only in case.
-- MUST NOT name an event after the UI control that triggered it; the name has to outlive the button.
-- MUST NOT interpolate a value into an event name; a value belongs in a property, where it can be filtered and grouped.
+- MUST NOT name events after UI controls. Buttons change.
+- MUST NOT interpolate values into names. Put values in properties for filtering and grouping.
 - SHOULD name the actor unambiguously, so no reader has to ask who performed the action.
 - SHOULD convert the call-site form to the wire form at the wrapper boundary and nowhere else, so call sites stay idiomatic while the emitted schema stays uniform.
 - SHOULD treat three events differing by one word as one event with a property, because the split version breaks every funnel that should have counted them together.
 
 ## Properties
 
-Properties are where an event stops being a bare count and starts answering a question — and where PII, unbounded cardinality, and silent serialisation losses get in. Which bag a value belongs in also matters: an event property describes that one occurrence, while a user property describes the person and applies to every event from then on, never retroactively.
-
-**Guidelines:**
+Use only approved analytics keys, never database IDs. Properties explain a count but can expose PII, create unbounded groups or disappear in serialization. Event properties describe one occurrence. User properties describe a person and apply to all their subsequent events.
 
 - MUST attach a value as an event property when it describes the occurrence, and as a user property when it describes the person and should apply to their later events.
-- MUST NOT expect a user-property change to alter events already emitted; the update applies forward only.
+- MUST NOT expect user-property changes to affect past events. Updates apply forward only.
 - MUST NOT put secrets, credentials, raw user content, free-text input, or unnecessary PII into a property, including PII arriving through a route parameter, a query string, or a search term.
 - SHOULD inject the context every event carries — app version, platform, locale, build channel — once in the wrapper rather than at each call site.
 - SHOULD use enums, booleans, and numbers over stringly-typed values, so a breakdown produces a finite set.
@@ -114,11 +107,11 @@ Properties are where an event stops being a bare count and starts answering a qu
 
 ## Where the Call Goes
 
-An event fired from the click handler records an intention; an event fired after the write succeeds records a completed fact. An intent event can mark a funnel's entry, but cannot stand in for completion: it counts attempts that may fail, retry, or be abandoned mid-flight.
+A click records intent and can open a funnel. Only a successful write establishes completion. Attempts may fail, repeat or end in abandonment.
 
-Counting completed facts — an object created, renamed, or deleted — does not by itself require failure counterparts, even when those facts are funnel conversions. Diagnosing why a flow did not complete is a different measurement purpose: distinguishing abandonment from failure needs analyzable outcome evidence. A missing completion event alone does not establish the reason. That evidence can be a separate failure event, an outcome/reason property, or another signal that demonstrably answers the same question; the mere presence of an error tracker does not establish equivalence.
+Counting creations, renames or deletions alone needs no failure counterpart, even at conversion. A missing completion cannot distinguish abandonment from failure. Diagnosis requires analyzable evidence from failure events, outcome or reason properties, or another signal proven equivalent. Having a tracker alone proves nothing about coverage.
 
-Unexpected failures still follow [error-handling.md](./error-handling.md) and [error-tracking.md](./error-tracking.md), including when product measurement is success-only. Expected rejection, cancellation, and abandonment are not automatically unexpected errors; measure the outcomes the requirements need without conflating them.
+Even for success-only measurement, apply [error handling](./recovery.md) and [tracking](./tracker.md) to unexpected failures. Measure required outcomes separately. Expected rejection, cancellation and abandonment need not indicate faults.
 
 **Example:**
 
@@ -127,7 +120,7 @@ Unexpected failures still follow [error-handling.md](./error-handling.md) and [e
 try {
   const order = await submitOrder(cart);
   trackEvent("checkout completed", {
-    order_id: order.id,
+    order_id: order.analyticsKey,
     item_count: cart.length,
   });
 } catch (error) {
@@ -136,28 +129,24 @@ try {
 }
 ```
 
-**Guidelines:**
-
-- MUST place any emitted completed-fact event after the operation succeeds, and any emitted intent event where the intent occurs; never count an attempted operation as completed.
-- MUST establish the measurement purpose from the project's tracking plan, event catalogue, or measurement requirements before deciding whether failure outcomes are needed; clarify an unspecified purpose rather than assuming success-only measurement.
-- MUST record outcomes with reason classifications when the measurement requirements call for distinguishing abandonment from failure; being a funnel step alone does not impose that requirement.
+- MUST emit any completed fact only after success and any intent where it occurs. Never count an attempt as completion.
+- MUST establish the purpose from the project tracking plan, event catalogue or requirements before deciding on failure outcomes. Clarify an unspecified purpose. Never assume success-only measurement.
+- MUST record outcomes with reason classes when requirements distinguish abandonment from failure. A funnel step alone imposes no such requirement.
 - MUST verify that an alternative signal used for required outcome diagnosis provides the needed flow association, reason distinctions, analysis population and time window, and collection coverage.
 - MUST distinguish measured expected rejection, cancellation, and abandonment from unexpected failure rather than treating every non-completion as an error.
 - MUST NOT emit an event from a render body or from an effect that re-runs on a dependency change.
-- SHOULD emit a view event from one router subscription rather than from each screen, which also avoids React Strict Mode's development-only double invocation of mount effects — a `useRef` guard against that double fire is a sign the call is in the wrong layer, not a fix.
+- SHOULD emit views from one router subscription instead of each screen. React Strict Mode can double-invoke mount effects in development. A `useRef` guard signals misplaced emission and leaves that problem intact.
 - SHOULD carry an idempotency key on events that can be replayed by a retry, a background job, or an offline queue flush.
 - SHOULD emit server-side events without blocking the response, through the framework's post-response hook (`after()` in Next.js, a platform `waitUntil`) rather than by awaiting the send inline.
 - SHOULD place an event on the server when it asserts money, entitlement, or persisted state, and on the client when it captures intent or abandonment the server never sees.
 
 ## Identity
 
-Analytics counts people, and it counts them by whatever identifier arrives on the event. A placeholder id is worse than none: every user who sends `"null"` or `"anonymous"` collapses into a single profile whose funnel and retention numbers are meaningless.
-
-**Guidelines:**
+Identifiers determine how many people appear in a funnel or retention report. A shared `"null"` or `"anonymous"` placeholder collapses distinct users into one profile.
 
 - MUST identify the user at sign-in, sign-up, and session restore, and MUST NOT send an identifier before one genuinely exists.
 - MUST NOT send a placeholder identifier such as `null`, `none`, `anonymous`, `undefined`, or `0`.
-- MUST send an internal, immutable, non-PII identifier; an email address or username changes and is personal data.
+- MUST send an immutable, backend-issued non-PII analytics ID. Never expose internal IDs, email or usernames. Without an approved ID, leave association off.
 - MUST reset identity on logout and on account switch, or the next user's activity is attributed to the previous one.
 - SHOULD set the user properties an event depends on before emitting that event, since a later update does not reach it.
 - SHOULD let anonymous activity flow un-identified and rely on the tool's own merge at sign-in, rather than inventing a pseudonymous id the tool cannot reconcile.
@@ -165,9 +154,7 @@ Analytics counts people, and it counts them by whatever identifier arrives on th
 
 ## Sessions
 
-A session is a definition, not a fact: it is an inactivity window the SDK applies, and its default differs between platforms and sometimes between an SDK's configuration and its vendor's ingestion. Session-scoped metrics inherit whatever that definition is, so it is worth knowing rather than assuming.
-
-**Guidelines:**
+Session metrics depend on an inactivity window. Defaults vary by platform and the SDK window may differ from the vendor’s ingestion window. Check which boundary the report uses.
 
 - SHOULD confirm the session timeout the installed SDK applies rather than assuming a default, and record the chosen value in configuration where the project depends on it.
 - SHOULD verify whether session start and end events are emitted at all on each platform, since some SDKs leave them off by default and their absence is silent.
@@ -176,22 +163,18 @@ A session is a definition, not a fact: it is an inactivity window the SDK applie
 
 ## Consent, Environment, and Keys
 
-Analytics is user data leaving the system for a third party, so where consent is required it gates initialization rather than filtering afterwards — an SDK that has already started may have written storage and sent a first event before any filter runs.
-
-**Guidelines:**
+An analytics SDK may write storage or send user data to a third party before the first filter runs. Consent changes can invalidate an earlier decision.
 
 - MUST gate on consent at initialization where the project's privacy model requires it, rather than initializing and suppressing sends.
 - MUST re-evaluate consent when it changes mid-session, in both directions, rather than only at first load.
-- MUST keep telemetry inert in development, test, and preview environments through configuration, not by deleting or commenting out the call.
-- MUST NOT hardcode an API key as a fallback in source; a missing key disables tracking without failing launch, and a committed literal cannot be varied per environment or rotated without a release.
+- MUST keep telemetry inert in development, tests and previews by configuration. Keep calls in place and uncommented.
+- MUST NOT hardcode a fallback API key. Disable tracking without failing launch when the key is missing. A committed key prevents per-environment changes and rotation without a release.
 - MUST keep a secret-tier token out of any variable a client bundle can read, whatever the public environment prefix is on the platform.
-- SHOULD decide explicitly whether pre-consent events are queued and flushed on grant, or dropped, and implement one of the two rather than leaving it emergent.
+- SHOULD explicitly choose and implement dropping pre-consent events or, where permitted, queuing them for delivery on grant.
 
 ## Reliability and Cost
 
-Every event is billed, indexed, and counted against a per-project ceiling on distinct names, so instrumentation is a budget as well as a signal. It is also a side effect on a path the user is waiting for, which fixes what it is allowed to do to that path.
-
-**Guidelines:**
+Budget for billing and indexing of every event and the per-project ceiling on distinct names. The caller needs the product result even when delivery is slow or fails.
 
 - MUST let user-facing work continue while a send is pending and contain both immediate send failures and failures delivered asynchronously.
 - MUST flush pending events before a process exits or an app backgrounds, or the last events of every session are lost.
@@ -202,7 +185,7 @@ Every event is billed, indexed, and counted against a per-project ceiling on dis
 
 ## Verifying Instrumentation
 
-Feature tests replace the emit wrapper and assert the exact event name and payload. This catches a renamed event or a call that disappeared from the checkout flow.
+Replace the wrapper in feature tests. Exact name and payload checks catch renames and missing checkout events.
 
 ```typescript
 it("records the completed checkout with its item count", async () => {
@@ -214,7 +197,7 @@ it("records the completed checkout with its item count", async () => {
 });
 ```
 
-Test failure isolation with the real wrapper and an injected transport. Enable the wrapper's collection gate for these tests and keep the SDK inert. A pending send lets the test check what the feature receives before delivery settles. Run with unhandled rejections treated as failures and allow an event-loop turn after rejecting the promise.
+Test isolation with the real wrapper enabled, an injected transport and the SDK inert. Hold delivery pending to check what the feature receives before settlement. Fail on unhandled rejections and allow an event-loop turn after rejection.
 
 ```typescript
 import assert from "node:assert/strict";
@@ -241,8 +224,6 @@ it("returns before delivery settles and absorbs a later rejection", async () => 
 });
 ```
 
-**Guidelines:**
-
 - MUST assert the exact event name and payload in a unit test for every event on a critical path, using the wrapper's test double.
 - MUST keep the SDK inert in test runs, so a suite never emits into a real project.
 - SHOULD assert the critical funnel's events in an end-to-end test, so a refactor that drops one fails the build rather than the dashboard.
@@ -251,9 +232,7 @@ it("returns before delivery settles and absorbs a later rejection", async () => 
 
 ## Changing and Retiring an Event
 
-A rename is a breaking schema change to every chart, funnel, alert, cohort, and export built on the old name, and none of them fails loudly — they just go empty. Mobile and desktop clients make it worse: released versions keep sending the old shape for as long as users decline to update.
-
-**Guidelines:**
+Renames can silently empty charts, funnels, alerts, cohorts and exports. Older mobile and desktop clients still send the previous shape until users update.
 
 - MUST treat renaming an event or a property key as a breaking change, and name the downstream consumers it affects before making it.
 - SHOULD migrate by emitting both names for a defined window, or by mapping the old name in the analytics tool, and remove the old one only after the reporting window has passed.
