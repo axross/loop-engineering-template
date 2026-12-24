@@ -32,9 +32,10 @@ validator_tmp=$(mktemp -d /tmp/technical-writing.XXXXXXXX) &&
   npm ci --prefix "$scripts_dir" --ignore-scripts
 ```
 
-The second line resolves the path because `npm ci` fails under a symlinked one,
-which `/tmp` is on macOS. Keep the temporary directory through the last checkout or export check, then
-remove it with `rm -rf "$validator_tmp"`.
+The `pwd -P` step resolves symbolic links, because `npm ci` fails under a
+symlinked path and `/tmp` is one on macOS. Keep the temporary directory through
+the last checkout or export check, then remove it with
+`rm -rf "$validator_tmp"`.
 
 ## Check the checkout
 
