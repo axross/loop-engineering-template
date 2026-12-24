@@ -23,7 +23,7 @@ from an earlier one. They differ in what they check and when:
 
 - **Plan review** checks each deliverable that comes before approval: an investigation's conclusions, a plan or a set of design options. It happens before anyone relies on the deliverable.
 - **Pre-push review** checks the first implementation, after it is verified and before the first push. Each round uses a new reviewer. The findings return privately to the agent driving the change. A fix made after the pull request exists goes to post-push review instead.
-- **Post-push review** checks the pull request after it opens. The reviewer is not given the pre-push findings and posts its own result, which is the evidence that the review is complete. Ready depends on it. If the selected route is unavailable, no other route replaces it and the review stays unmet.
+- **Post-push review** checks the pull request after it opens. The reviewer is not given the pre-push findings and posts its own result, which is the evidence that the review is complete. The change-loop skill calls it PR review or posted review. Ready depends on it. If the selected route is unavailable, no other route replaces it and the review stays unmet.
 
 ## Values this project sets
 
@@ -43,7 +43,7 @@ does not change how a change is planned, reviewed and delivered:
 | Plan approval at the review limit | Approving the exact plan with its listed risks settles plan approval, in one decision. |
 | Bare continuation, such as "continue" | Approves the plan only at a recorded wait for plan approval, and not right after an interruption. |
 | Wait for a result with no declared timeout | 2 hours. |
-| Reset of that wait | When a new result arrives, or when a new push starts fresh checks. |
+| Reset of a wait, with or without a declared timeout | When a new result arrives, or when a new push starts fresh checks. |
 | Scheduled check-in | Only when no event route exists for the result and an explicit grant permits it for that target. It stays within the wait and is cancelled at every stop that ends a subscription. |
 | End of a pull request subscription | At Ready, at a review limit, at the end of the wait, or at the end of a run that cannot reach Ready. |
 | Tracking issue | Exists before planning or editing and holds the plan. A private plan file does not count. |
@@ -100,7 +100,7 @@ action in the table.
 
 | Stage | Action for this project |
 | --- | --- |
-| Plan review | Approval of the exact issue plan settles the approval question at the Claude Code gate. Ask only for remaining decisions. |
+| Plan review | Approving the exact issue plan with its listed risks, unreviewed fixes included, settles the approval question at the Claude Code gate. This replaces the separate question about risk in that section. Ask only for the other remaining decisions. |
 | Pre-push review | For draft delivery, identify the branch and obtain acceptance of unreviewed fixes and [named deferrals](#handle-a-pre-push-finding). |
 | Post-push review | Apply the [ready gate](#wait-for-review-and-mark-ready) to the draft. The authorized-draft exception still reserves this transition for the maintainer. |
 

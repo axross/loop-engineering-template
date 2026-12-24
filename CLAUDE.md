@@ -141,8 +141,8 @@ The rest of that section applies as installed.
 
 ## Waiting on a Pull Request
 
-`goal-driven-development` owns the waiting rule ("Waiting for a machine
-result"), with the wait, its reset, the check-in exception and the end of a
+`goal-driven-development` owns the waiting rule ("Which results can you wait
+for?"), with the wait, its reset, the check-in exception and the end of a
 subscription set by the project's
 [values](./docs/contributing/change-delivery.md#values-this-project-sets).
 Where the host provides the two tools below, the pull request activity
