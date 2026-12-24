@@ -172,7 +172,8 @@ dribbling them out over many rounds. The interview is strict:
    - Server (RESTful API, GraphQL, WebSocket, …)
    - CLI, library, desktop app, something else
 
-   Does it have a user-facing UI surface?
+   Does it have a user-facing UI surface? If so, will the project design its
+   screens and flows itself?
 
 3. **Application identifier(s)** *(if the project ships an installable or
    distributable artifact whose identity is a durable reverse-DNS identifier —
@@ -283,9 +284,10 @@ and conventions). Ask each area that applies:
     record them as kept, and resolve their markers as "keep + adapt" in Step 4.
 
     The library has no skill for a test runner or a vendor's SDK, so these
-    answers install none. Record the tool name for the token and the project's
-    own documents. The answers about the stack and the UI decide which
-    stack-specific **skills** Step 4a installs.
+    answers install none. Record the tool name in the Stack Decision Record, in
+    its token where it has one, and in the project's own documents. The answers
+    about the stack and the UI decide which additional **skills** Step 4a
+    installs.
 
     Record each of the eight capabilities above as **have → _tool_**, **add →
     _tool_**, or **skip**. This single answer drives two things: the token fill
@@ -451,9 +453,9 @@ for `{{` to confirm none remain (the completion checklist does this).
 ### 4a — Install the skills the project needs
 
 The template ships a **core set** of installed skills — the ones that apply
-to any project whatever its stack. Leave them in place. The rest of the
-library is stack-specific, and this is where you choose from it, using the
-Stack Decision Record (Step 1).
+to any project whatever its stack. Leave them in place. The library
+also has skills that suit only some projects, and this is where you choose from
+them, using the Stack Decision Record (Step 1).
 
 Consult the library's own catalog rather than a list copied here, which would
 go stale the moment upstream adds a skill:
@@ -486,7 +488,7 @@ on the product:
 
 For the rest, use the product's own documentation. Record the project's choices
 in `docs/`, where the [placement convention](./docs/contributing/documentation.md#choose-a-subject)
-says which page holds them.
+says how to choose or create the page that holds them.
 
 Three rules about the CLI, each of which fails quietly rather than loudly:
 
