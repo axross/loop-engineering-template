@@ -25,7 +25,7 @@ or [interpret the local delivery reminder](../contributing/agents/stop-hook.md#d
 
 ## The Three Reviews
 
-[Identify the three review gates](../../.claude/skills/loop-engineering/references/review-workflow.md#review-terms)
+[Identify the three review gates](../contributing/change-delivery.md#review-terms)
 and [find the project's review choices](../contributing/change-delivery.md).
 
 ### Pre-Push Review

@@ -61,7 +61,8 @@ distinguishes, so a session does not have to open the index for one of these.
 | Subagent responsibilities | [docs/contributing/agents/subagents.md](./docs/contributing/agents/subagents.md) |
 | Installing, restoring or renaming a skill | [docs/contributing/agents/install-skills.md](./docs/contributing/agents/install-skills.md) |
 | An accepted skill departure or gap | [docs/governance/skill-departures.md](./docs/governance/skill-departures.md) |
-| Working branches and review gates | [Deliver a change](./docs/contributing/change-delivery.md) |
+| Working branches, review gates and the project's change-loop values | [Deliver a change](./docs/contributing/change-delivery.md) |
+| A commit message, a pull request title or an issue title | [Commit messages and titles](./docs/contributing/commit-messages.md) |
 | An action reference in a workflow, the workflow lockfile, or the weekly relock | [Maintain workflow dependencies](./docs/operations/workflow-dependencies.md) |
 | A branch flagged by GitHub | [Branch audit](./docs/operations/branch-audit.md) |
 | CI reviewer setup, target verification and workflow check, or a missing response | [Review automation](./docs/operations/review-automation.md) |
@@ -76,6 +77,8 @@ work:
 - MUST load [Software Development](./.claude/skills/software-development/SKILL.md) when a task touches the project.
 - MUST load [Code Maintainability](./.claude/skills/code-maintainability/SKILL.md) before a comment or a doc-comment is written or kept.
 - For code or document changes, MUST load [Loop Engineering](./.claude/skills/loop-engineering/SKILL.md) before planning or making changes and follow its change gates. Read-only work stays outside the change loop.
+- MUST read the [values this project sets](./docs/contributing/change-delivery.md#values-this-project-sets) before planning, assigning or resuming a change. They replace the change-loop skill's defaults.
+- MUST read [Commit messages and titles](./docs/contributing/commit-messages.md) before writing a commit message or a pull request title.
 - MUST read [README.md](./README.md) and any setup guide it links before running project commands. Software Development owns the procedure when a command is undocumented.
 - MUST read [docs/index.md](./docs/index.md) when a task depends on project terminology, behavior, conventions, or past decisions, then follow only the relevant routes.
 
@@ -109,9 +112,8 @@ Choose guidance from the actual session and the changed surface:
 
 MUST read and apply [REVIEW.md](./REVIEW.md) as this repository's review policy,
 and load [Code Review](./.claude/skills/code-review/SKILL.md) for the review
-methodology. [Loop Engineering](./.claude/skills/loop-engineering/SKILL.md)
-defines plan review, pre-push review, and post-push review.
-In *Deliver a change*, see [when pre-push review cannot run](./docs/contributing/change-delivery.md#when-pre-push-review-cannot-run)
+methodology. *Deliver a change* defines the [review terms](./docs/contributing/change-delivery.md#review-terms).
+There, see also [when pre-push review cannot run](./docs/contributing/change-delivery.md#when-pre-push-review-cannot-run)
 and [how to request post-push review](./docs/contributing/change-delivery.md#request-post-push-review).
 
 Changes to the review or CI infrastructure, secret handling, the dependency or

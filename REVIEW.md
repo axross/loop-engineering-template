@@ -9,10 +9,9 @@ product (e.g. Claude Code's managed Code Review) natively, and the CI
 reviewer ([`claude-review.yaml`](.github/workflows/claude-review.yaml)) via a
 system-prompt bootstrap. This file overrides reviewer defaults and complements
 the review
-**methodology** in
-[Code Review](.claude/skills/code-review/SKILL.md); where
-the two differ about what a posted review reports, this file wins (see that
-skill's [Posted and CI Reviews](.claude/skills/code-review/SKILL.md#posted-and-ci-reviews)).
+**methodology** in the installed `code-review` skill; where the two differ about
+what a posted review reports, this file wins (see "Posted and CI Reviews" in that
+skill).
 
 This is a **strict** review: run every mandatory check below, verify the
 acceptance criteria the pull request body carries, and report every finding — do
@@ -20,25 +19,24 @@ not wave anything through.
 
 **Guidelines:**
 
-- MUST read [Code Review](.claude/skills/code-review/SKILL.md)'s `SKILL.md` and
-  the references it routes to before reviewing. They own the methodology this
-  file does not restate: scoping, reading beyond the diff, what counts as
-  evidence, severity, and the shape of a posted review.
+- MUST read the `code-review` skill's `SKILL.md` and the references it routes to
+  before reviewing. They own the methodology this file does not restate: scoping,
+  reading beyond the diff, what counts as evidence, severity, and the shape of a
+  posted review.
 
 ## Severity Vocabulary for Posted Reviews
 
 Except for Claude CI's [native comments](#adopted-review-arrangements),
-a posted review uses the two labels, **Important** and **Nit**, that
-[Code Review](.claude/skills/code-review/SKILL.md)'s
-[posted-review policy](.claude/skills/code-review/references/posted-review-policy.md#two-label-severity)
-defines, and none of the internal triage vocabulary.
+a posted review uses the two labels, **Important** and **Nit**, that "Two-Label
+Severity" in the `code-review` skill's posted-review policy defines, and none of
+the internal triage vocabulary. A violated hard project rule is Important,
+whether or not the rule says MUST, with the exceptions that section lists.
 
 ## Mandatory Checks
 
 Run every mandatory check on every review and raise a finding for each miss —
 cite the owning skill and rule. Outside Claude CI, label each miss under the
-[two-label severity](.claude/skills/code-review/references/posted-review-policy.md#two-label-severity)
-above.
+[severity vocabulary](#severity-vocabulary-for-posted-reviews) above.
 
 - **Skill conformance** — verify the change conforms to **every** skill whose
   discovery condition (`description`) matches the changed files, and flag any
@@ -47,15 +45,14 @@ above.
   [Skill departures](docs/governance/skill-departures.md) lists, with an
   adoption locator and within its scope, is not a finding.
 
-The acceptance-criteria check runs as
-[Code Review](.claude/skills/code-review/SKILL.md)'s posted-review policy
-defines it, against the criteria the pull request body carries.
+The acceptance-criteria check runs as "Mandatory Checks" in the `code-review`
+skill's posted-review policy defines it, against the criteria the pull request
+body carries.
 
 ## Do Not Report
 
-[Code Review](.claude/skills/code-review/SKILL.md)'s
-[posted-review policy](.claude/skills/code-review/references/posted-review-policy.md#do-not-report)
-owns the rule: a posted review omits a finding that a named CI check enforces
+"Do Not Report" in the `code-review` skill's posted-review policy owns the rule: a
+posted review omits a finding that a named CI check enforces
 coextensively, from an enumerated list. This repository's list holds these
 entries and no others:
 
@@ -97,10 +94,8 @@ comment (`gh pr comment` with inline `--body`) for any of these outcomes:
 
 Post advisory comments only. Never include a review trigger phrase.
 
-Other reviewers retain [Code Review's posted rules](.claude/skills/code-review/SKILL.md#posted-and-ci-reviews),
-including full-file reads, labels, inline findings and a single tally-led
+Other reviewers retain the `code-review` skill's posted-review policy, including full-file reads, labels, inline findings and a single tally-led
 summary limited to the tally, coverage gaps and unanchorable findings.
-The fallback reviewer subagent posts one **COMMENT** review under
-[GitHub Operation](.claude/skills/github-operation/SKILL.md), never APPROVE or
-REQUEST_CHANGES. Open its summary with the agent-comment marker line, then
+The fallback reviewer subagent posts one **COMMENT** review under the
+`github-operation` skill, never APPROVE or REQUEST_CHANGES. Open its summary with the agent-comment marker line, then
 the tally. Include the round and reviewed commit for assigned post-push rounds.

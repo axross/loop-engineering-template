@@ -52,7 +52,7 @@ refreshes and the [departures register](./docs/governance/skill-departures.md#th
 for a rule that conflicts with the project or leaves a concern uncovered.
 
 The template installs the core set that applies to any project whatever its
-stack — conduct, delegation, the change loop, baseline development, commits, GitHub operation,
+stack — conduct, delegation, the change loop, baseline development, GitHub operation,
 review, QA, maintainability, security, instrumentation, unit and e2e testing,
 requirements, technical writing, the docs tree, and skill authoring and
 management. The library's other skills, such as those for UI, are chosen
@@ -133,7 +133,8 @@ Three things keep it from collapsing into self-approval:
 
 The [documentation index](./docs/index.md) routes readers by the work they are
 doing. To configure a session or deliver a change, start with
-[Contributing](./docs/contributing/index.md). For a flagged branch or a
+[Contributing](./docs/contributing/index.md). Before a commit or a pull request, read
+[Commit messages and titles](./docs/contributing/commit-messages.md). For a flagged branch or a
 missing review, use the [Operations runbooks](./docs/operations/index.md).
 [Governance](./docs/governance/index.md) explains who may authorize delivery
 and when a skill exception applies. When adapting the template, use the

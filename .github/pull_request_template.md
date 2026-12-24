@@ -2,12 +2,12 @@
 Thanks for the pull request! Fill in every section below, and delete a
 section that does not apply rather than leaving it empty. The one exception
 is Related issues and Acceptance criteria: keep both, stating "none" when
-there is nothing to put in them. Detailed guidance:
-.claude/skills/software-development/references/pull-request-descriptions.md
+there is nothing to put in them. Detailed guidance: "Pull Request
+Descriptions" in the installed software-development skill.
 
 Title: use a Conventional Commits header — `<type>[scope][!]: <description>`
 (e.g. `fix(parser): handle empty input`), per
-.claude/skills/conventional-commits/SKILL.md.
+docs/contributing/commit-messages.md, which has a command to check it.
 
 Keep the pull request small and single-purpose; split unrelated changes into
 separate pull requests.

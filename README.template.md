@@ -85,7 +85,9 @@ session and tell it to.
 
 Follow the [branch requirements](./docs/contributing/change-delivery.md#start-a-change)
 when starting a change and the [review request procedure](./docs/contributing/change-delivery.md#request-post-push-review)
-after opening the pull request. If the branch audit flags your branch,
+after opening the pull request. Write and check each commit message and title as
+[Commit messages and titles](./docs/contributing/commit-messages.md) says.
+If the branch audit flags your branch,
 [follow the audit response procedure](./docs/operations/branch-audit.md#respond-to-a-flagged-branch).
 If the reviewer stays silent, [diagnose the missing review](./docs/operations/review-automation.md#diagnose-a-missing-review).
 

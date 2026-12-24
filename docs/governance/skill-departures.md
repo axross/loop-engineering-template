@@ -257,7 +257,8 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 ### Deviation — Claude CI reads the full diff and necessary context
 
 - **Installed rule:** `code-review` › Review Scoping › Reading Surrounding
-  Context, checked at 3eac48d.
+  Context, checked at 1d021a2. It still asks for the full file around each
+  changed hunk.
 - **Counterexample:** a one-line change to one function in a large module
   would also require reading every unrelated function in that file.
 - **Local rule:** follow [Claude CI scope](../../REVIEW.md#adopted-review-arrangements).
@@ -276,7 +277,7 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 ### Deviation — the CI reviewer runs with the Claude App token
 
 - **Installed rule:** `code-review` › Posted and CI Reviews › Running a Reviewer
-  Safely in CI, checked at 3eac48d. It asks for least-privilege credentials:
+  Safely in CI, checked at 1d021a2. It asks for least-privilege credentials:
   read code, write review comments, never write contents.
 - **Counterexample:** the reviewer's `gh` calls run under the Claude App token
   that claude-code-action mints and exports as `GITHUB_TOKEN` and `GH_TOKEN`.
@@ -295,18 +296,10 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 - **Why:** a different token changes the posting identity; the App token posts
   as `claude[bot]`, as the template's own review summary on
   [PR #103](https://github.com/axross/claude-loop-template/pull/103#issuecomment-7487624920)
-  shows. axross/skills moved its own review workflow to the Actions job token as
-  a least-privilege hardening trial
-  ([`a10c315`](https://github.com/axross/skills/commit/a10c315f8db70b6c051bef7d4ee5754e7065d759),
-  axross/skills#840). Its
-  [register entry for that trial](https://github.com/axross/skills/blob/3eac48d9839fdc462571fe762a2ba331bc61a1a8/docs/operations/agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial)
-  still records it as Active pending qualification, to be resolved only once
-  both the summary and inline-comment paths and their authors are confirmed (read
-  at `3eac48d`). At that commit upstream moved the trial's evidence from
-  axross/skills#773, now closed, to axross/skills#1033: the summary path is
-  confirmed as `github-actions[bot]` and the inline path is still pending. The
-  maintainer chose to keep the App token and to record the remaining difference
-  from the installed rule.
+  shows. The library accepts the same exception for its own reviewer, for
+  attribution and posting ([register entry at `1d021a2`](https://github.com/axross/skills/blob/1d021a20a58eed1762129cac9a7909d430c1d83b/docs/operations/agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial)).
+  The maintainer chose to keep the App token and to record the remaining
+  difference from the installed rule.
 - **Scope:** the token of `.github/workflows/claude-review.yaml`.
 - **Adopted by:** the maintainer merged
   [PR #92](https://github.com/axross/claude-loop-template/pull/92); the grounds
@@ -316,15 +309,11 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
   [#107](https://github.com/axross/claude-loop-template/issues/107) tracks.
   The maintainer reaffirmed the risk with the revised safeguards in the
   [issue #116 plan](https://github.com/axross/claude-loop-template/issues/116)
-  (revision `dd15df6be61a`).
+  (revision `dd15df6be61a`), and reaffirmed the decision with the current
+  grounds in the
+  [issue #123 plan](https://github.com/axross/loop-engineering-template/issues/123)
+  (revision `c308a4b8390e`).
 - **Reassess when:**
-  - axross/skills' entry "Deviation — Claude App token and the Actions token
-    trial" in `docs/operations/agent-skills.md` changes status, whether it is
-    resolved, records a blocker or an App-token fallback, or is removed or
-    renamed. At each skills refresh, read it at the refresh's target commit, not
-    at the pinned link above. Adopting `github_token` means following that
-    trial's job permissions (it grants `pull-requests: write` in place of
-    `id-token: write`) and updating the workflow, its tests and the review runbook;
   - the installed `code-review` section changes;
   - the action changes its token exchange;
   - the App's grant changes;

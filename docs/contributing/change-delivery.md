@@ -9,10 +9,58 @@ description: Take an approved change from its working branch through review to a
 Use this procedure when contributing a code or documentation change through
 Claude Code. Before publishing, check which effects the run's
 [delivery authorization](../governance/delivery-authorization.md) covers.
-[Loop Engineering](../../.claude/skills/loop-engineering/SKILL.md) owns the stages
-and round limits. The [review terms](../../.claude/skills/loop-engineering/references/review-workflow.md#review-terms)
-distinguish plan review, pre-push review and post-push review.
 Independent reviewers apply [the repository's review policy](../../REVIEW.md).
+
+This page is not a change loop of its own. The installed `loop-engineering`
+skill stays in force and owns the stages. Only the
+[values below](#values-this-project-sets) replace its defaults.
+
+## Review terms
+
+A change can meet three reviews. Each uses a fresh reviewer that did not write
+the material.
+
+- **Plan review** checks each deliverable that comes before approval: an investigation's conclusions, a plan or a set of design options. It happens before anyone relies on the deliverable.
+- **Pre-push review** checks the first implementation, after it is verified and before the first push. Each round uses a new reviewer. The findings return privately to the agent driving the change. A fix made after the pull request exists goes to post-push review instead.
+- **Post-push review** checks the pull request after it opens. The reviewer is not given the pre-push findings and posts its own result, which is the evidence that the review is complete. Ready depends on it. If the selected route is unavailable, no other route replaces it and the review stays unmet.
+
+## Values this project sets
+
+MUST read this table before planning, assigning or resuming a change. Where the
+change-loop skill has a different default, the value here applies.
+
+| Subject | Value |
+| --- | --- |
+| Review rounds | 3 for each plan deliverable, 3 before the first push and 4 after the pull request opens. At a limit, the human can grant up to 2 more. |
+| Minor or Nit fix when pre-push review is at its limit | Once the fix is verified and recorded, the review finishes without another round. |
+| Dismissing a pre-push finding | The agent driving the change may dismiss a Minor or Nit finding with a recorded reason. A human decides for a Critical or Major one. |
+| Dismissing a posted finding | A human decides, whatever its severity. |
+| Rejecting a finding as false | Counts as dismissing it, so the same people decide. |
+| Deferred pre-push finding | The full record goes on the tracking issue, and the pull request says only that a record exists. It holds back Ready only when the posted review raises it. |
+| Merge of the base branch that is clean or only regenerates files | Needs verification, not another review round. |
+| Warrant for Ready | The satisfied [ready gate](#wait-for-review-and-mark-ready) alone. Only the maintainer marks a draft ready that [lacked pre-push review](#when-pre-push-review-cannot-run). |
+| Plan approval at the review limit | Approving the exact plan with its listed risks settles plan approval, in one decision. |
+| Bare continuation, such as "continue" | Approves the plan only at a recorded wait for plan approval, and not right after an interruption. |
+| Wait for a result with no declared timeout | 2 hours. |
+| Reset of that wait | When a new result arrives, or when a new push starts fresh checks. |
+| Scheduled check-in | Only when no event route exists for the result and an explicit grant permits it. |
+| End of a pull request subscription | At Ready, at a review limit, at the end of the wait, or at the end of a run that cannot reach Ready. |
+| Tracking issue | Exists before planning or editing and holds the plan. A private plan file does not count. |
+| Plan format | The section order below, the designation `(verified out of tree: …)` for a criterion that the diff cannot show, and an identity taken from the first section through Open questions. |
+| Visual options | 2 to 4 in each round, with a low-fidelity round before a high-fidelity one. |
+| Release of a run's branch, working copy, processes and installs | Only after a human message or a fresh session shows that the change is merged or closed. It needs no separate permission. |
+
+A plan has these sections in this order:
+
+1. Summary
+2. Todo
+3. Background, with Assumptions
+4. Goals and Non-goals
+5. Functional requirements, with UI design, System design and Alternatives considered, where they apply
+6. Non-functional requirements, where they apply
+7. Acceptance criteria
+8. Verification strategy
+9. Open questions
 
 ## Start a change
 
