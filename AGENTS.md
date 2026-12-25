@@ -65,7 +65,7 @@ distinguishes, so a session does not have to open the index for one of these.
 | A commit message, a pull request title or an issue title | [Commit messages and titles](./docs/contributing/commit-messages.md) |
 | An action reference in a workflow, the workflow lockfile, or the weekly relock | [Maintain workflow dependencies](./docs/operations/workflow-dependencies.md) |
 | A branch flagged by GitHub | [Branch audit](./docs/operations/branch-audit.md) |
-| CI reviewer setup, target verification and workflow check, or a missing response | [Review automation](./docs/operations/review-automation.md) |
+| CI reviewer setup, a change to its workflow or a subagent's permissions, accepting its result, or a missing response | [Review automation](./docs/operations/review-automation.md) |
 | Permission to publish or monitor a change | [docs/governance/delivery-authorization.md](./docs/governance/delivery-authorization.md) |
 
 ## Response Approach
@@ -103,8 +103,11 @@ Choose guidance from the actual session and the changed surface:
 <!-- INIT:OPTIONAL key=POST_PUSH_OVERRIDE — Keep the bullet below while the project's CI reviewer (.github/workflows/claude-review.yaml) stays enabled, then delete this comment. To disable that reviewer's triggers, delete this comment and the bullet: the fallback reviewer subagent then becomes the post-push review route. -->
 - **Post-push review override, Claude Code sessions:** use the review trigger
   phrase `@claude review`, posted as one top-level comment on the pull request,
-  for the post-push review. The workflow matches the phrase anywhere in a body,
-  so write it nowhere else.
+  for the post-push review. That route takes only the
+  [pull requests that qualify](./docs/operations/review-automation.md#which-pull-requests-qualify-and-the-source-checks).
+  The workflow matches the phrase anywhere in a body, so write it in no other
+  comment, and in files only in
+  [the places it may appear](./docs/operations/review-automation.md#where-the-review-trigger-phrase-may-appear).
 
 ## Code Review Rules
 

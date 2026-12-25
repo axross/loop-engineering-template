@@ -24,10 +24,10 @@ service.
 ├── docs/                    # engineering guidance in Open Knowledge Format (OKF) v0.3
 ├── .github/
 │   ├── actions/             # fixed: the composite actions of the weekly relock, with their tests
-│   ├── scripts/             # fixed: the CI reviewer's workflow check, the relock's logging helper, and tests
-│   └── workflows/           # fixed: CI reviewer, review-workflow check, actions-lock check, weekly relock,
-│                            # merge checks, branch-governance audit, and actions.lock, the generated
-│                            # workflow lockfile; plus template-checks.yaml, this repo's own CI (deleted during INIT)
+│   ├── scripts/             # fixed: the relock's logging helper, workflow reader and tests
+│   └── workflows/           # fixed: CI reviewer, actions-lock check, weekly relock, merge checks,
+│                            # branch-governance audit, and actions.lock, the generated workflow
+│                            # lockfile; plus template-checks.yaml, this repo's own CI (deleted during INIT)
 └── .claude/
     ├── skills/              # skills INSTALLED from axross/skills — generated, never hand-edited
     ├── agents/              # implementer + reviewer + investigator, shared subagent definitions
@@ -163,9 +163,10 @@ it rather than cloning it.
 3. When adaptation is complete, INIT finalizes `README.template.md` into your
    project's `README.md`, replacing this one, and deletes the INIT tooling.
 4. **If you chose CI review, enable it.** Follow the [reviewer setup](./docs/operations/review-automation.md#configure-the-reviewer)
-   to install the GitHub App, configure authentication for your billing
-   method and activate the workflow on the default branch. Confirm the
-   reviewer posts a result on the pull request.
+   to install the Claude GitHub App, configure the model credential for your
+   billing method and activate the workflow on the default branch. It also
+   lists the optional settings and what a round costs. Confirm the reviewer
+   posts a result on the pull request.
 
 Placeholders use the `{{TOKEN}}` convention so they are easy to find and
 replace; the full token list lives in [`tokens.json`](./tokens.json) and

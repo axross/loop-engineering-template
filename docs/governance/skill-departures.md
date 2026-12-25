@@ -34,9 +34,11 @@ installed skills no longer conflict with the behavior they record, and an
 adopter has no history of them to keep. The `CLAUDE.md` plan gate
 keeps the watching entry's reassess trigger, the host documenting the
 subscribe tool's usage condition; when deleting the entry, drop only that
-sentence pointing to it. Update any other reader of a deleted entry. For both Claude CI entries, obtain your
+sentence pointing to it. Update any other reader of a deleted entry. For the five Claude CI entries, obtain your
 maintainer's own decisions and replace the template evidence, including the
-PR #103 example. Remove inapplicable entries and align REVIEW.md and the workflow. Replace each
+PR #103 example. The reviewer setup in docs/operations/review-automation.md
+says what to do when your maintainer declines one. Remove inapplicable entries
+and align REVIEW.md and the workflow. Replace each
 remaining entry's adoption locator with the pull request in which your
 maintainer adopted it. For the relative-link entry, your maintainer can
 instead decline it: then follow the relative-link note in INIT.md Step 4a. Keep the `application-security` gap while the project
@@ -64,6 +66,9 @@ status changed, and leaves this index.
 
 - [Deviation — Claude CI reads the full diff and necessary context](#deviation--claude-ci-reads-the-full-diff-and-necessary-context)
 - [Deviation — the CI reviewer runs with the Claude App token](#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
+- [Deviation — Claude CI reads prepared diffs](#deviation--claude-ci-reads-prepared-diffs)
+- [Deviation — Claude CI takes unlisted files from the checkout](#deviation--claude-ci-takes-unlisted-files-from-the-checkout)
+- [Deviation — Claude CI divides a review among subagents](#deviation--claude-ci-divides-a-review-among-subagents)
 - [Deviation — links between repository files stay relative](#deviation--links-between-repository-files-stay-relative)
 - [Gap — `application-security` is silent on authentication lockout and session-cookie ownership](#gap--application-security-is-silent-on-authentication-lockout-and-session-cookie-ownership)
 
@@ -257,7 +262,7 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 ### Deviation — Claude CI reads the full diff and necessary context
 
 - **Installed rule:** `code-review` › Review Scoping › Reading Surrounding
-  Context, checked at 1d021a2. It still asks for the full file around each
+  Context, checked at a21105e. It still asks for the full file around each
   changed hunk.
 - **Counterexample:** a one-line change to one function in a large module
   would also require reading every unrelated function in that file.
@@ -269,30 +274,47 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 - **Adopted by:** the maintainer approved this exception in the
   [issue #116 plan](https://github.com/axross/claude-loop-template/issues/116)
   (revision `dd15df6be61a`). It takes effect on the default branch when the
-  maintainer merges the implementing change.
+  maintainer merges the implementing change. The maintainer reaffirmed it for
+  the changed CI reviewer by approving the
+  [issue #128 plan](https://github.com/axross/loop-engineering-template/issues/128)
+  (revision `8b61126a1e62`) on 2026-12-25, with effect from the merge.
 - **Reassess when:** the installed reading rule, CI reviewer or required
   coverage changes.
-- **Status:** Active.
+- **Status:** Active. Reassessed on 2026-12-25, when the CI reviewer changed:
+  it now has every line of each changed file at hand, and reading unrelated
+  lines stays optional.
 
 ### Deviation — the CI reviewer runs with the Claude App token
 
 - **Installed rule:** `code-review` › Posted and CI Reviews › Running a Reviewer
-  Safely in CI, checked at 1d021a2. It asks for least-privilege credentials:
+  Safely in CI, checked at a21105e. It asks for least-privilege credentials:
   read code, write review comments, never write contents.
 - **Counterexample:** the reviewer's `gh` calls run under the Claude App token
   that claude-code-action mints and exports as `GITHUB_TOKEN` and `GH_TOKEN`.
-  The App's installation grant includes contents write (claude-code-action
-  `docs/security.md`, read at the `v1` revision 4411a9e). The job's own scopes
-  do not bound those calls.
+  The job asks for read access to contents, but nobody has observed which scope
+  the App grants. The App's installation grant includes contents write
+  (claude-code-action `docs/security.md`, read at the `v1` revision 4411a9e).
+  The job's own scopes do not bound those calls.
 - **What this project does instead:**
-  - the job holds only `contents: read` and `id-token: write`, and the checkout
-    persists no credentials;
-  - the job verifies the default target and fetches only the proposed
-    revision as objects. The reviewer gets tree listing and blob reads
-    without general Git or shell permission;
-  - tool rules restrict comment commands and deny edits, delegation and
-    direct reads of Git metadata and process files. Neither tool settings nor
-    instructions guarantee isolation or restrict the App grant to this PR.
+  - the job holds only `contents: read`, `pull-requests: read` and
+    `id-token: write`, and the checkout persists no credentials;
+  - the job verifies the default target and prepares the diffs itself, so the
+    reviewer has no Git commands;
+  - tool rules restrict comment commands and deny edits, forked subagents and
+    direct reads of Git metadata and process files. Subagents work under the
+    same rules, and only their prompt keeps them from posting. Neither tool
+    settings nor instructions guarantee isolation or restrict the App grant to
+    this PR.
+- **Remaining exposure:**
+  - The usage token reaches only the last step, which starts after Claude has
+    ended. A process or a changed program path left over from the review could
+    still reach it. The only control that remains is that this token can only
+    write logs.
+  - More agents read untrusted pull request text, with the same tools and
+    tokens.
+  - The repository variable `CLAUDE_REVIEW_RUNNER` can move the job, with no
+    reviewed change, to a runner without subprocess isolation. This repository
+    does not set it.
 - **Why:** a different token changes the posting identity; the App token posts
   as `claude[bot]`, as the template's own review summary on
   [PR #103](https://github.com/axross/claude-loop-template/pull/103#issuecomment-7487624920)
@@ -300,7 +322,8 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
   attribution and posting ([register entry at `1d021a2`](https://github.com/axross/skills/blob/1d021a20a58eed1762129cac9a7909d430c1d83b/docs/operations/agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial)).
   The maintainer chose to keep the App token and to record the remaining
   difference from the installed rule.
-- **Scope:** the token of `.github/workflows/claude-review.yaml`.
+- **Scope:** the token of `.github/workflows/claude-review.yaml` and what that
+  job's other credentials are exposed to.
 - **Adopted by:** the maintainer merged
   [PR #92](https://github.com/axross/claude-loop-template/pull/92); the grounds
   were revised by the change that
@@ -312,12 +335,92 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
   (revision `dd15df6be61a`), and reaffirmed the decision with the current
   grounds in the
   [issue #123 plan](https://github.com/axross/loop-engineering-template/issues/123)
-  (revision `c308a4b8390e`).
+  (revision `c308a4b8390e`). The maintainer reaffirmed it again, with the
+  exposure above, by approving the
+  [issue #128 plan](https://github.com/axross/loop-engineering-template/issues/128)
+  (revision `8b61126a1e62`) on 2026-12-25, with effect from the merge.
 - **Reassess when:**
   - the installed `code-review` section changes;
   - the action changes its token exchange;
   - the App's grant changes;
-  - the workflow's token inputs, tool grants or head access change.
+  - the workflow's token inputs, job permissions, runner, tool grants,
+    subagents or usage step change.
+- **Status:** Active.
+
+### Deviation — Claude CI reads prepared diffs
+
+- **Installed rule:** `code-review` › Posted and CI Reviews › Running a Reviewer
+  Safely in CI, checked at a21105e. It runs the reviewer against the diff read
+  through the platform API.
+- **Counterexample:** a long `gh pr diff` output cannot be reliably cut into
+  parts with the few commands that the reviewer may run, and it shows three
+  lines of context. A change that contradicts a line far from it needs the whole
+  file.
+- **Local rule:** the job builds
+  [two diff files](../operations/review-automation.md#what-the-reviewer-reads)
+  with Git from the merge base and the head, and the reviewer reads them with
+  its file tools. It uses `gh pr diff` only when a file cannot be read.
+- **Why:** the reviewer gets every line of each changed file without a Git
+  command or a head checkout. The rule's aim holds: the base is checked out,
+  the head is not, and both files lie outside the workspace and every
+  instruction path. GitHub can refuse an anchor on a very large change, which
+  the reviewer then posts as a pull request comment.
+- **Scope:** only the Claude CI workflow.
+- **Adopted by:** the maintainer approved this exception by approving the
+  [issue #128 plan](https://github.com/axross/loop-engineering-template/issues/128)
+  (revision `8b61126a1e62`) on 2026-12-25. It takes effect on the default
+  branch when the maintainer merges the implementing change.
+- **Reassess when:** the installed rule or the preparation of the files changes,
+  or a round shows a prepared diff that differs from the pull request's change.
+- **Status:** Active.
+
+### Deviation — Claude CI takes unlisted files from the checkout
+
+- **Installed rule:** `code-review` › Review Scoping › Reading Surrounding
+  Context, checked at a21105e. It requires reads at the reviewed revision, by
+  retrieval or from a checkout of that revision, not from a local tree that
+  shows another one.
+- **Counterexample:** a check needs a file that the pull request does not
+  change. No head checkout exists, and the reviewer has no Git commands.
+- **Local rule:** the checkout copy counts as the reviewed content of a path
+  that the diff with whole files does not list, or lists with a mode change
+  alone. A path through a symbolic link is judged by the file it resolves to at
+  the head.
+- **Why:** a merge keeps the default branch's content of such a path. The
+  checkout holds the tip of the default branch, so an unlisted file can differ
+  from the head when the base has moved, and the copy then holds what the merged
+  tree will hold.
+- **Scope:** only the Claude CI workflow. It does not cover a file that the
+  default branch renamed or deleted and the pull request changes: the reviewer
+  reports a gap when a check depends on the copy under a new name.
+- **Adopted by:** the maintainer approved this exception by approving the
+  [issue #128 plan](https://github.com/axross/loop-engineering-template/issues/128)
+  (revision `8b61126a1e62`) on 2026-12-25. It takes effect on the default
+  branch when the maintainer merges the implementing change.
+- **Reassess when:** the installed rule changes, that diff stops listing every
+  changed path or holding every line of each changed text file, or a round
+  relies on a copy that differs from the merged content.
+- **Status:** Active.
+
+### Deviation — Claude CI divides a review among subagents
+
+- **Installed rule:** `code-review` › Escalation and Decisions › The Reviewer
+  Reports, It Does Not Act, checked at a21105e. The review is not delegated
+  elsewhere.
+- **Counterexample:** the review plugin hands its steps, such as the search for
+  bugs, to subagents.
+- **Local rule:** the main session may use
+  [subagents of the same round](../operations/review-automation.md#subagents-and-model).
+  They return their results to it, and it alone is told to post.
+- **Why:** the plugin keeps its own division of work, and the review does not
+  leave the round.
+- **Scope:** only the Claude CI workflow.
+- **Adopted by:** the maintainer approved this exception by approving the
+  [issue #128 plan](https://github.com/axross/loop-engineering-template/issues/128)
+  (revision `8b61126a1e62`) on 2026-12-25. It takes effect on the default
+  branch when the maintainer merges the implementing change.
+- **Reassess when:** the installed rule, the plugin's steps or the subagents'
+  tools change.
 - **Status:** Active.
 
 ### Deviation — links between repository files stay relative

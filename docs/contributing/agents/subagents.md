@@ -36,6 +36,17 @@ and to the sources behind factual claims.
 The implementer's local-only delivery boundary is an instruction in its
 definition.
 
+## In the CI reviewer
+
+The [CI reviewer](../../operations/review-automation.md#subagents-and-model)
+can start subagents, these definitions included. It runs every one on its own
+model, whatever model a definition names. A definition or project setting that
+widens a subagent's permissions therefore counts as a change to the CI
+reviewer.
+
+In a Claude CI round only the main session posts. A subagent returns its
+findings to it and posts nothing, whatever its definition allows.
+
 ## Assigning the reviewer
 
 Follow "Executing a Selected Review Assignment" in the

@@ -59,6 +59,12 @@ Run every command below from the repository root.
 
 ## Add or bump an action
 
+[`claude-review.yaml`](./review-automation.md#where-the-workflow-comes-from) is
+an exact copy of a workflow in axross/dotfiles. Make a change to it, such as a
+new major tag, in axross/dotfiles first, then copy the file here and lock it.
+This binds this repository only. The lockfile is this repository's own, so a
+relock needs no change there.
+
 1. Edit the `uses:` line to the action's major tag. For a new action, use the
    latest major tag its repository publishes.
 2. Lock the workflow you changed:
@@ -360,6 +366,9 @@ The lockfile and its check do not cover:
   the reference. Nothing announces a v8.
 - **New lock tool releases.** The pinned tool and its verify action change only
   when someone [bumps them](#bump-the-lock-tool).
+- **System packages.** On a GitHub-hosted runner the review job installs
+  `bubblewrap` and `socat` with `apt-get`. Their versions are not locked, and a
+  failed installation stops the review.
 - **Reusable workflows and container images.** A `jobs.<id>.uses` call and an
   image reference are outside the lockfile. Reference a reusable workflow by a
   full commit SHA.
@@ -379,9 +388,8 @@ workflows, because adaptation edits one workflow and deletes another. A
 project that adds a workflow or action later follows this page.
 
 - Adapt the default branch in the push trigger of the
-  [check workflow](../../.github/workflows/actions-lock-check.yaml), as for the
-  [review workflow check](./review-automation.md#check-the-review-workflow).
-  Keep the workflow: it is fixed infrastructure that adaptation does not delete.
+  [check workflow](../../.github/workflows/actions-lock-check.yaml). Keep the
+  workflow: it is fixed infrastructure that adaptation does not delete.
 - Keep the [relock workflow](../../.github/workflows/actions-relock.yaml) and
   the composite actions under `.github/actions/`: they are fixed infrastructure
   that adaptation keeps, and they need no edit. The workflow calls the
