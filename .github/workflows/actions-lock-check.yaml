@@ -9,9 +9,8 @@ name: Actions Lock Check
 # test fixed infrastructure, so they run in the template and in an adapted
 # project alike, with no initialization guard as in merge-checks.yaml.
 # Fixed infrastructure: template adaptation keeps this file. Adapt the default
-# branch below, as in review-workflow-check.yaml. The lock tool's version is
-# pinned in the action reference; docs/operations/workflow-dependencies.md
-# lists every place to bump it.
+# branch below. The lock tool's version is pinned in the action reference;
+# docs/operations/workflow-dependencies.md lists every place to bump it.
 
 on:
   pull_request:

@@ -20,9 +20,6 @@ workflows:
     '.github/workflows/merge-checks.yaml':
         - 'actions/checkout@v7'
         - 'actions/setup-node@v7'
-    '.github/workflows/review-workflow-check.yaml':
-        - 'actions/checkout@v7'
-        - 'actions/setup-node@v7'
     '.github/workflows/template-checks.yaml':
         - 'actions/checkout@v7'
         - 'actions/setup-node@v7'

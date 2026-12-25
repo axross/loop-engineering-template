@@ -37,11 +37,11 @@ working setup for one concrete project.
 > **Fixed vs. configured — do not ask about these.** This template targets
 > **Claude Code specifically**: there is no "which agent?" choice. The change
 > loop (`goal-driven-development`), delegation (`multiagent-orchestration`) and the **post-push review channel** it drives
-> (`REVIEW.md`, the `.github/workflows/`, the `.github/scripts/` that guard the
-> CI reviewer, and the `github-operation` skill) are
+> (`REVIEW.md`, the `.github/workflows/` and the `github-operation` skill) are
 > **fixed infrastructure** — as are the workflow lockfile, its check and the
-> weekly relock (`actions.lock`, `actions-lock-check.yaml`, `actions-relock.yaml`
-> and the composite actions under `.github/actions/`) — INIT *configures and adapts* them but **never asks
+> weekly relock (`actions.lock`, `actions-lock-check.yaml`, `actions-relock.yaml`,
+> the composite actions under `.github/actions/` and the helpers and tests under
+> `.github/scripts/`) — INIT *configures and adapts* them but **never asks
 > whether to keep them, and never deletes them.** The installed core skills are
 > the cross-project set and all stay; what Step 1 and Step 4 resolve is which
 > *additional*, stack-specific skills to install beside them.
@@ -276,9 +276,9 @@ and conventions). Ask each area that applies:
     **Not on this list — fixed, do not ask:** GitHub operations
     (`github-operation`), the change loop (`goal-driven-development`),
     delegation (`multiagent-orchestration`), and the
-    post-push review channel (`REVIEW.md`, the `.github/workflows/` and the
-    `.github/scripts/`), and the workflow lockfile with its check and weekly relock
-    (`.github/actions/`), are **fixed infrastructure** (see the "Fixed vs.
+    post-push review channel (`REVIEW.md` and the `.github/workflows/`), and the
+    workflow lockfile with its check and weekly relock (`.github/actions/` and
+    `.github/scripts/`), are **fixed infrastructure** (see the "Fixed vs.
     configured" note at the top).
     INIT configures and adapts them but never offers them up for deletion;
     record them as kept, and resolve their markers as "keep + adapt" in Step 4.
@@ -530,7 +530,7 @@ grep -rn 'INIT:OPTIONAL' .claude .github AGENTS.md REVIEW.md README.template.md
 ```
 
 **The loop machinery is fixed — never deleted here.** `REVIEW.md`, the
-`.github/workflows/`, `.github/scripts/`, and the `github-operation`,
+`.github/workflows/`, and the `github-operation`,
 `multiagent-orchestration` and `goal-driven-development` skills are permanent (see the "Fixed vs. configured" note at
 the top of this file): resolve their markers as "keep + adapt", never as a
 deletion.
@@ -551,32 +551,37 @@ Then configure the two fixed pieces:
   check and the finding it would silence are the same thing; a check that is
   merely a narrow proxy for a broader prose rule does not remove that rule from
   the reviewer's scope.
-- **`claude-review.yaml`** — set the review trigger phrase and the reviewer
-  identity. The phrase is functional and dangerous in prose: a
+- **`claude-review.yaml`** — your copy is yours to edit, and a default branch
+  other than `main` needs no edit. The template keeps its own copy identical to
+  a file in its author's repository. That rule does not bind your project, so
+  remove it: delete
+  [Where the workflow comes from](./docs/operations/review-automation.md#where-the-workflow-comes-from)
+  from the review automation runbook, and the paragraph about it under
+  [Add or bump an action](./docs/operations/workflow-dependencies.md#add-or-bump-an-action).
+
+  The review trigger phrase is functional and dangerous in prose: a
   comment-triggered workflow matches it **anywhere** in a comment body, so the
-  literal phrase belongs only in the places the header comment of
-  `claude-review.yaml` lists.
+  literal phrase belongs only in
+  [the places it may appear](./docs/operations/review-automation.md#where-the-review-trigger-phrase-may-appear).
   Use "the review trigger phrase" everywhere else, including the change
   delivery guide and review automation runbook.
 
   [Configure the reviewer](./docs/operations/review-automation.md#configure-the-reviewer)
-  only after disabling Claude Code Review in Actions. Obtain maintainer approval
-  for CI reading scope and App token exposure before installation or billing
-  setup. If either approval is missing or declined, keep triggers disabled,
-  remove `POST_PUSH_OVERRIDE` from `AGENTS.md` for fallback and stop CI setup.
-  Otherwise replace both [adoption records](./docs/governance/skill-departures.md#index-of-active-entries)
-  and review mutable dependencies.
-  Only the default branch supplies trusted policy. If it differs from `main`,
-  adapt the push branch in `.github/workflows/review-workflow-check.yaml`.
-  Run `node --test .github/scripts/tests/review-workflow.test.mjs` following
-  [the check procedure](./docs/operations/review-automation.md#check-the-review-workflow).
+  only after disabling Claude Code Review in Actions. Before activation, tell
+  the maintainer what that section states: what the reviewer requires, how to
+  bill through an API key, the optional settings, the runner's limits, what a
+  round costs, and which register entries need their own decision. Obtain those
+  decisions before installation or billing setup, and follow the section's way
+  out for a declined one. Replace the adoption record of each entry you keep,
+  and review mutable dependencies. Only the default branch supplies trusted
+  policy.
 - **`actions-lock-check.yaml`, `actions-relock.yaml`, `.github/actions/` and
   `actions.lock`** — fixed infrastructure that INIT keeps. Adapt the default
-  branch in the check workflow's push trigger, as for
-  `review-workflow-check.yaml`; the relock workflow names no branch, because a
-  scheduled run starts on the default branch. The workflows name their third-party actions by major tag and
-  the lockfile fixes the commit behind each one; Step 7 regenerates it after the
-  last workflow change. Tell the adopter, and put in the project's README:
+  branch in the check workflow's push trigger; the relock workflow names no
+  branch, because a scheduled run starts on the default branch. The workflows
+  name their third-party actions by major tag and the lockfile fixes the commit
+  behind each one; Step 7 regenerates it after the last workflow change. Tell
+  the adopter, and put in the project's README:
   - the maintainer sets the "Require lockfile" Actions policy; a repository
     created from the template does not inherit it, and it has no dry run
     outside GitHub Enterprise Cloud;
@@ -856,13 +861,12 @@ human authorization, and an agent never grants it to itself.
   `.github/workflows/template-checks.yaml` (the template repository's own CI).
   None of these are meant to survive adaptation; a leftover copy is dead
   weight that only rots. The checkers `init.sh check` calls are **not** INIT
-  tooling — they ship inside installed skills and stay. `.github/scripts/` and
-  `.github/workflows/review-workflow-check.yaml` belong to the CI reviewer, so
-  they stay unconditionally, like the reviewer itself.
+  tooling — they ship inside installed skills and stay. The CI reviewer's
+  `.github/workflows/claude-review.yaml` stays unconditionally.
   `.github/workflows/actions-lock-check.yaml`,
-  `.github/workflows/actions-relock.yaml`, `.github/actions/` and
-  `.github/workflows/actions.lock` stay too: they are the workflow lockfile, its
-  check and its weekly relock, not INIT tooling. Before deleting
+  `.github/workflows/actions-relock.yaml`, `.github/actions/`,
+  `.github/scripts/` and `.github/workflows/actions.lock` stay too: they are the
+  workflow lockfile, its check and its weekly relock, not INIT tooling. Before deleting
   `template-checks.yaml`, copy whichever of its two jobs the project wants as
   an ongoing gate into `merge-checks.yaml`: the relative-link check, and the
   whole-root documentation check. Copy the setup steps with each job you
@@ -951,6 +955,12 @@ human authorization, and an agent never grants it to itself.
       step, since deleting `template-checks.yaml` is what changes the lockfile.
       The default branch in `actions-lock-check.yaml` matches the project's, and
       `actions-relock.yaml` and `.github/actions/` are still present.
+- [ ] The CI reviewer is resolved. The rule that binds its workflow to a
+      source is gone from the review automation runbook and the dependency
+      procedure. Then either each Claude CI entry that the register keeps names
+      your maintainer's own adoption, or the reviewer is disabled: the workflow
+      is disabled in Actions and the post-push override is gone from
+      `AGENTS.md`.
 - [ ] `branch-governance-audit.yaml`'s `AGENT_PREFIX` matches the branch prefix
       `AGENTS.md` names. A mismatch makes the audit pass silently while
       checking nothing.

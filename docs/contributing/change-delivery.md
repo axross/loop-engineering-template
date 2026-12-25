@@ -112,9 +112,11 @@ follow these steps:
 
 1. Record the unmet pre-push gate under risks in the draft pull request.
 2. Request the selected post-push review if available and authorized. The CI
-   reviewer can run without a subagent. Address its findings in the main
-   session. If the selected fallback reviewer needs an unavailable subagent,
-   report the post-push gate unmet too.
+   reviewer needs no subagent from this session: it runs in GitHub Actions,
+   where it can
+   [start its own](../operations/review-automation.md#subagents-and-model).
+   Address its findings in the main session. If the selected fallback reviewer
+   needs an unavailable subagent, report the post-push gate unmet too.
 3. Leave the pull request in draft. Only the maintainer can mark it ready under
    this exception.
 

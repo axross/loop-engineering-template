@@ -98,9 +98,13 @@ Otherwise match both trigger phrases to claude-review.yaml. Verify the final
 README.md directs requests to the route selected in AGENTS.md. -->
 
 An owner, member or collaborator can comment **`@claude review`** on a PR,
-including a draft, to start the job. The Action also requires a human
-requester with repository write access and skips PRs from forks.
-The CI reviewer follows [REVIEW.md](./REVIEW.md).
+including a draft, to start the job. The Action also requires the requester to
+be a person, not a bot, with repository write access. The PR must be open, target the default branch,
+come from a branch of this repository and be authored by an owner, member,
+collaborator or Dependabot.
+The CI reviewer follows [REVIEW.md](./REVIEW.md). Each round is billed to the
+model credential. [Configure the reviewer](./docs/operations/review-automation.md#configure-the-reviewer)
+covers what it requires, its optional settings and what a round costs.
 Look for inline findings or a no-findings comment and check for notices of
 coverage gaps or delivery failures. [Verify the posted review](./docs/operations/review-automation.md#verify-a-posted-review)
 before counting it as complete.
@@ -137,7 +141,6 @@ tests cover versus e2e, and which checks gate a merge. -->
 | Type-check | `{{TYPECHECK_CMD}}` <!-- INIT:OPTIONAL key=TYPED_LANGUAGE — delete this row for an untyped language. --> |
 | Unit tests | `{{UNIT_TEST_CMD}}` <!-- INIT:OPTIONAL key=UNIT_TESTS — delete this row if the project has no unit suite. --> |
 | E2E tests | `{{E2E_TEST_CMD}}` <!-- INIT:OPTIONAL key=E2E_TESTS — delete this row if the project has no e2e suite. --> |
-| Review workflow check | `node --test .github/scripts/tests/review-workflow.test.mjs` (Node 22, Bash, Git and jq) |
 | Workflow lockfile | `gh actions-lock --verify` (needs the pinned extension; [install and maintain it](./docs/operations/workflow-dependencies.md)) |
 | Relock shell tests | `for t in .github/actions/*/test-*.sh; do bash "$t"; done` (Bash, Git, awk and `jq`) |
 | Relock contract tests | `node --test .github/actions/*/action.spec.mjs .github/scripts/tests/relock-workflow.test.mjs` (Node 22) |
