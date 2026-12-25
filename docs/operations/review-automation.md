@@ -85,7 +85,7 @@ three `CLAUDE_OTEL_*` settings, a review still runs and posts, and its log says
 
 | Name | Kind | Holds | While absent |
 | --- | --- | --- | --- |
-| `CLAUDE_CODE_OAUTH_TOKEN` | Secret | The model credential of a subscription. | No review runs. |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Secret | The model credential of a subscription. | No review runs, unless your copy bills through an API key. |
 | `CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT` | Variable | The `https` base URL of an OTLP/HTTP logs destination, without `/v1/logs`. For Grafana Cloud, it ends in `/otlp`. | No [usage records](#usage-records) are sent. |
 | `CLAUDE_OTEL_EXPORTER_OTLP_INSTANCE_ID` | Variable | The numeric instance ID that is the user name of the destination's Basic authentication. | The same. |
 | `CLAUDE_OTEL_EXPORTER_OTLP_TOKEN` | Secret | The token alone, without the instance ID, a header name or an encoding. | The same. |
@@ -157,6 +157,7 @@ against a newer commit before you accept it:
 - The name of the `execution_file` output and
   [the form of that file](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/base-action/src/execution-file.ts),
   which the read counts and the usage records read.
+- What it writes to the log and the step summary while full output is off.
 - For the review plugin, which no lockfile covers, also on its own update: its
   tools, the pull requests that it skips, and how it hands work to subagents.
 - After activation, that a real round still uses its tools and posts.
@@ -176,7 +177,8 @@ The trigger and the job's condition limit who can start a round:
 - The job starts for a pull request comment that holds the review trigger phrase
   from an `OWNER`, `MEMBER` or `COLLABORATOR`. The Action also
   [requires write access](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts)
-  of that requester.
+  of that requester and refuses a bot, because the workflow sets no
+  `allowed_bots`.
 - One concurrency group per pull request, set on the job: a new eligible
   request cancels the running one. The job has a 30-minute limit.
 
@@ -189,8 +191,8 @@ The job checks the pull request before, and its source also after, the review:
 - A guard before the checkout accepts only an open pull request, drafts
   included, whose head and base are in this repository and whose author is an
   `OWNER`, `MEMBER`, `COLLABORATOR` or `dependabot[bot]` of type `Bot`. It
-  checks the form of the repository name and pull request number before it uses
-  them, and records the head commit.
+  checks the form of the repository name, pull request number and head commit
+  before it uses them, and records the head commit.
 - The checkout takes only the default branch of the event, with
   `persist-credentials: false`, and the Action gets the same branch as
   `base_branch`.
@@ -283,6 +285,10 @@ The Action gets a fixed set of inputs, arguments and instructions:
 - The action inputs are `base_branch`, the model credential,
   `additional_permissions`, `plugin_marketplaces`, `plugins`, `prompt` and
   `claude_args`.
+- The Claude step sets only the variables `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`,
+  `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` and
+  `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`. The job sets only `REVIEW_BRANCH`, and
+  the workflow sets none.
 - `claude_args` holds `--model`, `--append-system-prompt`,
   `--append-subagent-system-prompt`, one `--allowedTools`, one
   `--disallowedTools`, `--permission-mode default` and `--max-turns 200`,
@@ -310,8 +316,8 @@ The Action gets a fixed set of inputs, arguments and instructions:
   - make no code edit, commit, push, pull request, metadata change, approval,
     request for changes or merge.
 - The main session's prompt also says to:
-  - first establish the pull request, its target and its head commit, and leave
-    the round incomplete on an uncertain revision or a missing rule file;
+  - first establish the pull request, its target and its head commit, and report
+    an uncertain revision or a missing rule file and leave the round incomplete;
   - review drafts, trivial and automated pull requests and those with earlier
     comments;
   - check the complete diff against the body's acceptance criteria, every
@@ -324,10 +330,10 @@ The Action gets a fixed set of inputs, arguments and instructions:
   - anchor an inline finding only on a line that `pr.diff` shows, submit it with
     the head commit and `confirmed: true`, check the response, and count a
     buffered response as unconfirmed delivery;
-  - post a pull request comment, with a literal body and no file or attachment,
+  - post a visible pull request comment, with a literal body and no file or attachment,
     for no findings, a finding without an anchor or with a refused one, missing
     coverage, or failed or unconfirmed delivery, and name each affected finding
-    or gap.
+    or gap even if no inline post succeeds.
 - The subagents' prompt also says to post and write nothing and to return the
   result to the main session.
 - Neither prompt holds a double quote, backtick, backslash or dollar sign,
@@ -347,8 +353,11 @@ The main session and its subagents work under one pair of tool lists:
   `gh pr *--web*`, and `gh pr comment` with `*--body-file*`, `-F*`, `* -F*`,
   `*--attach*`, `*--edit-last*` or `*--delete-last*`.
 
-Tool rules and prompts constrain behavior. They do not narrow the App token or
-tie a comment to one pull request.
+Tool rules and prompts constrain behavior. They are no complete boundary: Claude
+Code also runs some
+[read-only shell commands](https://code.claude.com/docs/en/permissions#read-only-commands)
+without a rule. They do not narrow the App token or tie a comment to one pull
+request.
 
 ### Logs and usage records
 
@@ -356,9 +365,9 @@ The log is public in a public repository, and usage records leave GitHub:
 
 - With a subscription credential, and with full output and debug logging off,
   the job log holds no credential, no text of the pull request, and no message,
-  tool result or finding of the round. It does show the workflow's instructions,
-  the pull request's number, branches and commit IDs, and the usage endpoint and
-  instance ID. With an API key,
+  tool result or text of a finding of the round. It does show the workflow's
+  instructions, the pull request's number, branches and commit IDs, the usage
+  endpoint and instance ID, and the file and line of a held-back finding. With an API key,
   [it can show part of a dropped finding](#held-back-findings).
 - The read counts and the usage step log nothing else from the execution file,
   and the usage step logs no error text.

@@ -99,7 +99,7 @@ README.md directs requests to the route selected in AGENTS.md. -->
 
 An owner, member or collaborator can comment **`@claude review`** on a PR,
 including a draft, to start the job. The Action also requires the requester to
-have repository write access. The PR must be open, target the default branch,
+be a person, not a bot, with repository write access. The PR must be open, target the default branch,
 come from a branch of this repository and be authored by an owner, member,
 collaborator or Dependabot.
 The CI reviewer follows [REVIEW.md](./REVIEW.md). Each round is billed to the

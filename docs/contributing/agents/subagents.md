@@ -40,9 +40,10 @@ definition.
 
 The [CI reviewer](../../operations/review-automation.md#subagents-and-model)
 can start subagents, these definitions included. It runs every one on its own
-model, whatever model a definition names. A definition or project setting that
-widens a subagent's permissions therefore counts as a change to the CI
-reviewer.
+model, whatever model a definition names. They work under the reviewer's tool
+rules, and only their prompt keeps them from posting. A definition or project
+setting that widens a subagent's permissions therefore counts as a change to the
+CI reviewer.
 
 In a Claude CI round only the main session posts. A subagent returns its
 findings to it and posts nothing, whatever its definition allows.
