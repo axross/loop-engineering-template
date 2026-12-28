@@ -141,17 +141,18 @@ merge rather than clobber:
   replace wholesale.
 - **Optional Codex roles** — preserve the existing `.codex/` tree. Before
   copying a role, check the destination path and the role name separately.
-  Read the `name` in every `.codex/agents/*.toml` file and check
-  `.codex/config.toml` for `[agents.<name>]` entries.
-  If either place already defines the role, keep that definition and
-  skip the template copy.
+  [Find the project's role names](./docs/contributing/agents/subagents.md#codex-subagents)
+  in `.codex/config.toml` and throughout `.codex/agents/`, including
+  subdirectories and hidden files. Stop copying if any name is unclear.
+  If the project already defines the role, keep that definition and skip
+  the template copy.
   For example, if `audit.toml` defines `name = "reviewer"`, skip the
   template reviewer. Copy the template definitions you want for missing
   roles one at a time. If the destination exists, choose an unused `.toml`
   filename in `.codex/agents/`. For example, if `reviewer.toml` defines
   `name = "audit"` and `reviewer` is unused, copy the template reviewer
-  to `private-review.toml` if that path is free. Verify that each role
-  name appears only once across both locations.
+  to `private-review.toml` if that path is free. Check the role names
+  again and verify that each appears only once.
 
 A new repository created from the template includes all three Codex roles.
 To omit them, remove the template's three definitions from `.codex/agents/`

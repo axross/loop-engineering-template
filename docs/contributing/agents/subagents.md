@@ -69,11 +69,20 @@ to record the round and distinguish stopping an instance from closing it.
 
 After INIT, you can use the optional project roles with a Codex client
 that supports [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
-and `gpt-6.2-sol`. To find the available role names, read `name` in each
-`.codex/agents/*.toml` file and check `[agents.<name>]` in `.codex/config.toml`.
-Follow the project's definition for each role. Check that definition for
-its model and reasoning effort.
+and `gpt-6.2-sol`.
 
+To find the project's role names, check each `[agents.<name>]` entry in
+`.codex/config.toml`. The role name defaults to the table key. If the
+entry sets `config_file`, open the referenced file. Its `name` takes
+precedence after trimming leading and trailing whitespace. Use the table
+key if `name` is missing or blank.
+
+Check every `.toml` file under `.codex/agents/`, including subdirectories
+and hidden files. Skip files already counted through `config_file`.
+Use the trimmed `name` in each remaining file. If any name is unclear,
+stop before copying or assigning a role.
+
+Check the role's model and reasoning effort in the project definition.
 Ask the parent Codex session to delegate by name only to a role the project defines.
 Specify the task and the material to read. For each missing role, use the
 [corresponding Claude Code role](#role-boundaries) in Claude Code.
