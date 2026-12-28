@@ -69,20 +69,28 @@ to record the round and distinguish stopping an instance from closing it.
 
 After INIT, you can use the optional project roles with a Codex client
 that supports [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
-and `gpt-6.2-sol`. Check the `name` field in each `.codex/agents/*.toml`
-file and the role entries in `.codex/config.toml`. Follow any existing
-project definition for that name. If the project omitted the Codex roles,
-use the [Claude Code roles](#role-boundaries) in Claude Code.
+and `gpt-6.2-sol`. To find the available role names, read `name` in each
+`.codex/agents/*.toml` file and check `[agents.<name>]` in `.codex/config.toml`.
+Follow the project's definition for each role. Check that definition for
+its model and reasoning effort.
 
-Ask the parent Codex session to delegate by name. Specify the task and
-the material to read. The template sets the reasoning effort for each role.
+Ask the parent Codex session to delegate by name only to a role the project defines.
+Specify the task and the material to read. For each missing role, use the
+[corresponding Claude Code role](#role-boundaries) in Claude Code.
 
-- Ask `investigator` (`high`) to answer a question and cite the source.
-- Ask `implementer` (`high`) to implement an approved change, verify it and commit locally.
-- Ask `reviewer` (`xhigh`) to check a plan or diff against its requirements and return findings privately.
+If the project uses the template's `investigator`, ask it to answer a
+question and cite the source.
+
+If the project uses the template's `implementer`, ask it to implement an
+approved change. Have it verify the change and commit locally.
+
+If the project uses the template's `reviewer`, ask it to check a plan or
+diff against its requirements. The reviewer returns findings privately
+to the caller.
 
 The parent session controls effective permissions. The template's Codex
 investigator and reviewer request `read-only` mode. Their instructions
-forbid writes and delegation even when the tools allow both. The caller
-handles publication under the [delivery policy](../../governance/delivery-authorization.md).
+forbid writes and delegation even when the tools allow both.
+Neither may publish.
+The caller handles publication under the [delivery policy](../../governance/delivery-authorization.md).
 For a posted review, follow the [selected review route](../change-delivery.md#request-post-push-review).

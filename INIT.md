@@ -143,14 +143,19 @@ merge rather than clobber:
   copying a role, check the destination path and the role name separately.
   Read the `name` in every `.codex/agents/*.toml` file and check
   `.codex/config.toml` for `[agents.<name>]` entries.
-  Skip the template file if the destination exists or the role name already
-  appears in either place. For example, skip `reviewer.toml` if that path is
-  taken or `audit.toml` defines `name = "reviewer"`. Copy each remaining
-  role you want individually and verify each name appears only once.
+  If either place already defines the role, keep that definition and
+  skip the template copy.
+  For example, if `audit.toml` defines `name = "reviewer"`, skip the
+  template reviewer. Copy the template definitions you want for missing
+  roles one at a time. If the destination exists, choose an unused `.toml`
+  filename in `.codex/agents/`. For example, if `reviewer.toml` defines
+  `name = "audit"` and `reviewer` is unused, copy the template reviewer
+  to `private-review.toml` if that path is free. Verify that each role
+  name appears only once across both locations.
 
 A new repository created from the template includes all three Codex roles.
-To omit them, remove the template’s `investigator.toml`, `implementer.toml`
-and `reviewer.toml` from `.codex/agents/` after the Step 1 interview.
+To omit them, remove the template's three definitions from `.codex/agents/`
+after the Step 1 interview.
 
 ---
 
