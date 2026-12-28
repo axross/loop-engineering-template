@@ -1,10 +1,14 @@
 ---
 type: Architecture
 title: Subagents
-description: Which Claude Code definitions handle investigation, implementation and review, and how missing definitions affect delegation.
+description: How Claude Code and Codex delegate work, what each role returns and which reviewers can post.
 ---
 
 # Subagents
+
+Claude Code uses the roles below for the project's change loop. After INIT,
+contributors can also [delegate tasks to Codex subagents](#codex-subagents)
+if the project kept those definitions.
 
 The `goal-driven-development` skill selects checkpoints and review routes. The
 `multiagent-orchestration` skill qualifies each assignment and defines which
@@ -27,7 +31,7 @@ fallback the host permits for the same purpose.
 | Implement a bounded change and commit locally. The caller handles publication. | [implementer.md](../../../.claude/agents/implementer.md) | Use an eligible generic agent or implement in the main session. |
 | Review the plan or the local change, or perform the fallback post-push review. | [reviewer.md](../../../.claude/agents/reviewer.md) | Report the gate unmet if no qualifying independent route remains. The author cannot provide independent review. |
 
-Each definition selects its model explicitly to avoid inheriting the main
+Each Claude Code definition selects its model explicitly to avoid inheriting the main
 session's model and cost. The investigator and implementer use high effort.
 The reviewer uses xhigh. The investigator and reviewer deny editing tools and
 spawning. The reviewer definition MUST NOT widen that deny-list. The reviewer
@@ -38,7 +42,7 @@ definition.
 
 ## Assigning the reviewer
 
-Follow "Executing a Selected Review Assignment" in the
+For Claude Code, follow "Executing a Selected Review Assignment" in the
 `multiagent-orchestration` skill.
 For plan and pre-push reviews, collect the reviewer's report in the main
 session. Before assigning a fallback post-push review, the main agent checks
@@ -60,3 +64,25 @@ The [reviewer definition](../../../.claude/agents/reviewer.md) specifies what
 the reviewer returns to the main session. After verifying the result, follow
 [Claude Code's reviewer instance procedure](../../../CLAUDE.md#reviewer-instances)
 to record the round and distinguish stopping an instance from closing it.
+
+## Codex subagents
+
+After INIT, you can use the optional project roles with a Codex client
+that supports [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
+and `gpt-6.2-sol`. Check the `name` field in each `.codex/agents/*.toml`
+file and the role entries in `.codex/config.toml`. Follow any existing
+project definition for that name. If the project omitted the Codex roles,
+use the [Claude Code roles](#role-boundaries) in Claude Code.
+
+Ask the parent Codex session to delegate by name. Specify the task and
+the material to read. The template sets the reasoning effort for each role.
+
+- Ask `investigator` (`high`) to answer a question and cite the source.
+- Ask `implementer` (`high`) to implement an approved change, verify it and commit locally.
+- Ask `reviewer` (`xhigh`) to check a plan or diff against its requirements and return findings privately.
+
+The parent session controls effective permissions. The template's Codex
+investigator and reviewer request `read-only` mode. Their instructions
+forbid writes and delegation even when the tools allow both. The caller
+handles publication under the [delivery policy](../../governance/delivery-authorization.md).
+For a posted review, follow the [selected review route](../change-delivery.md#request-post-push-review).

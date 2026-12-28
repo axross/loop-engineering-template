@@ -21,6 +21,10 @@ Code** project. It ships:
   adds the stack-specific ones.
 - `.claude/agents/` — the `implementer`, `reviewer`, and `investigator`
   subagent definitions for the `multiagent-orchestration` delegation matrix.
+- `.codex/agents/` — three optional project definitions for
+  [Codex subagents](./docs/contributing/agents/subagents.md#codex-subagents)
+  after INIT. Step 3 skips TOML files, so retained definitions need no token
+  substitution.
 - `.claude/**` — the rest of the **Claude Code** harness binding (hooks +
   settings).
 - [`docs/index.md`](./docs/index.md) — the entry to the template's Open Knowledge Format (OKF) v0.3
@@ -135,8 +139,18 @@ merge rather than clobber:
   the seed over it, then delete the seed.
 - **Existing `.claude/`** — merge directory-by-directory; never
   replace wholesale.
+- **Optional Codex roles** — preserve the existing `.codex/` tree. Before
+  copying a role, check the destination path and the role name separately.
+  Read the `name` in every `.codex/agents/*.toml` file and check
+  `.codex/config.toml` for `[agents.<name>]` entries.
+  Skip the template file if the destination exists or the role name already
+  appears in either place. For example, skip `reviewer.toml` if that path is
+  taken or `audit.toml` defines `name = "reviewer"`. Copy each remaining
+  role you want individually and verify each name appears only once.
 
-If the repository is empty/new, there is nothing to reconcile — continue.
+A new repository created from the template includes all three Codex roles.
+To omit them, remove the template’s `investigator.toml`, `implementer.toml`
+and `reviewer.toml` from `.codex/agents/` after the Step 1 interview.
 
 ---
 
@@ -306,9 +320,9 @@ and conventions). Ask each area that applies:
 15. **Agent — do not ask.** This template targets **Claude Code**, and only
     Claude Code; the harness binding is fixed (see Step 6). There is no "which
     agents?" question — record the agent as `Claude Code` in the Stack Decision
-    Record and move on. (If a project also wants to drive these same
-    `AGENTS.md` + `.claude/skills/**` files from another agent, that is a
-    post-INIT addition the project makes itself, not an INIT choice.)
+    Record and move on. The optional Codex definitions are for use after
+    INIT. A project that wants another agent to use `AGENTS.md` and
+    `.claude/skills/**` sets up that binding separately after INIT.
 
 ### Stack Decision Record
 
@@ -846,6 +860,9 @@ human authorization, and an agent never grants it to itself.
   quick summary, getting started, the development workflow (including the
   change loop, which is fixed infrastructure), the testing strategy and its
   commands, the tech stack, and related links (when applicable).
+  In Development workflow, link to the
+  [subagent guide](./docs/contributing/agents/subagents.md) even if the
+  project omits the optional Codex roles.
 - Run `./init.sh check` and resolve everything it reports.
 - Walk the completion checklist below **while the INIT tooling still exists** —
   several items run `./init.sh check`, and checking them after the deletion
