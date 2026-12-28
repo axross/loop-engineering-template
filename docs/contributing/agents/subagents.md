@@ -67,12 +67,27 @@ to record the round and distinguish stopping an instance from closing it.
 
 ## Codex subagents
 
-Resolve the project's role names before copying or assigning roles.
-The [Codex CLI 0.180.0 role loader](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L46-L95)
-checks configured roles before discovering other files.
+In a trusted project, Codex reads [project configuration layers](https://learn.chatgpt.com/docs/config-file/config-basic)
+from the project root through the directory where you start Codex.
+The [Codex CLI 0.180.0 role loader](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L46-L110)
+checks for duplicate names within each layer and merges roles with the same
+name across layers.
 
-Check each `[agents.<name>]` entry in `.codex/config.toml`. Use the table
-key unless the entry sets `config_file`. Open the
+Before copying roles, [resolve the names](#resolve-role-names-in-each-layer)
+in every project `.codex/` directory, including those in subdirectories.
+For each directory where contributors start Codex, check all layers from
+the project root through that directory. Reserve every name in the project
+when choosing which roles to copy.
+
+Before assigning a role, [resolve the names](#resolve-role-names-in-each-layer)
+in the layers on your session's launch path. A role defined only in
+`packages/web/.codex/` is available when you start in `packages/web`
+and absent when you start at the root.
+
+### Resolve role names in each layer
+
+Check each `[agents.<name>]` entry in the layer's `.codex/config.toml`.
+Use the table key unless the entry sets `config_file`. Open the
 [referenced file](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L147-L164)
 regardless of extension. The
 [role name parser](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/agent_role_config.rs#L73-L88)
@@ -81,8 +96,12 @@ uses the file's trimmed `name` and falls back to the table key when
 
 Check every `.toml` file under `.codex/agents/`, including subdirectories
 and hidden files, as the [file discovery rules](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/discovery.rs#L7-L38)
-specify. Skip files already counted through `config_file`. Use the trimmed
-`name` in each remaining file. Stop if any name is unclear or appears twice.
+specify. Skip files already counted through `config_file` in that layer.
+Use the trimmed `name` in each remaining file.
+
+Stop if any name is unclear or appears twice on the same launch path.
+
+### Delegate after INIT
 
 After INIT, you can use the optional project roles with a Codex client
 that supports [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)

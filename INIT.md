@@ -140,8 +140,9 @@ merge rather than clobber:
 - **Existing `.claude/`** — merge directory-by-directory; never
   replace wholesale.
 - **Optional Codex roles** — preserve the existing `.codex/` tree.
-  [Resolve the project's role names](./docs/contributing/agents/subagents.md#codex-subagents)
-  before copying anything. Check each referenced role file for tokens
+  [Inventory the project's role names](./docs/contributing/agents/subagents.md#codex-subagents)
+  before copying anything. Check every existing definition, including
+  files referenced by `config_file` in any layer, for tokens
   that [Step 3](#step-3--replace-the-placeholder-tokens) could replace.
   If substitution could change any existing definition, stop before copying
   or replacing tokens. Ask the maintainer to resolve the conflict.
@@ -149,9 +150,10 @@ merge rather than clobber:
   Check the destination path and the role name separately.
   If the project already defines the role, keep that definition and skip
   the template copy.
-  For example, if `audit.toml` defines `name = "reviewer"`, skip the
-  template reviewer. Copy the template definitions you want for missing
-  roles one at a time. If the destination exists, choose an unused `.toml`
+  For example, if `packages/web/.codex/agents/audit.toml` defines
+  `name = "reviewer"`, skip the template reviewer. Copy the definitions
+  you want for missing roles one at a time. If the destination exists,
+  choose an unused `.toml`
   filename in `.codex/agents/`. For example, if `reviewer.toml` defines
   `name = "audit"` and `reviewer` is unused, copy the template reviewer
   to `private-review.toml` if that path is free. Repeat the role check
@@ -375,7 +377,7 @@ the template files. For example, a role in `.codex/audit.md` with
 `name = "{{PROJECT_NAME}}"` would become a second `reviewer` if the
 project is named `reviewer` and you copied the template reviewer.
 
-After substitution, [resolve the role names again](./docs/contributing/agents/subagents.md#codex-subagents)
+After substitution, [repeat the project-wide inventory](./docs/contributing/agents/subagents.md#codex-subagents)
 and compare the existing definitions byte for byte with their originals.
 Stop if any definition changed.
 

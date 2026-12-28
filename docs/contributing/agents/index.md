@@ -1,3 +1,5 @@
+<a id="work-with-claude-code"></a>
+
 # Work with development agents
 
 Use these guides to configure a Claude Code checkout or choose a subagent
