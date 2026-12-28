@@ -139,11 +139,14 @@ merge rather than clobber:
   the seed over it, then delete the seed.
 - **Existing `.claude/`** — merge directory-by-directory; never
   replace wholesale.
-- **Optional Codex roles** — preserve the existing `.codex/` tree. Before
-  copying a role, check the destination path and the role name separately.
-  [Find the project's role names](./docs/contributing/agents/subagents.md#codex-subagents)
-  in `.codex/config.toml` and throughout `.codex/agents/`, including
-  subdirectories and hidden files. Stop copying if any name is unclear.
+- **Optional Codex roles** — preserve the existing `.codex/` tree.
+  [Resolve the project's role names](./docs/contributing/agents/subagents.md#codex-subagents)
+  before copying anything. Check each referenced role file for tokens
+  that [Step 3](#step-3--replace-the-placeholder-tokens) could replace.
+  If substitution could change any existing definition, stop before copying
+  or replacing tokens. Ask the maintainer to resolve the conflict.
+
+  Check the destination path and the role name separately.
   If the project already defines the role, keep that definition and skip
   the template copy.
   For example, if `audit.toml` defines `name = "reviewer"`, skip the
@@ -151,8 +154,8 @@ merge rather than clobber:
   roles one at a time. If the destination exists, choose an unused `.toml`
   filename in `.codex/agents/`. For example, if `reviewer.toml` defines
   `name = "audit"` and `reviewer` is unused, copy the template reviewer
-  to `private-review.toml` if that path is free. Check the role names
-  again and verify that each appears only once.
+  to `private-review.toml` if that path is free. Repeat the role check
+  after copying.
 
 A new repository created from the template includes all three Codex roles.
 To omit them, remove the template's three definitions from `.codex/agents/`
@@ -365,6 +368,16 @@ top-of-file "Template note" blockquote.
 ---
 
 ## Step 3 — Replace the placeholder tokens
+
+Before substitution, repeat the [Step 0 check for existing Codex roles](#step-0--reconcile-pre-existing-files-do-this-before-copying-anything)
+with the values from Step 1. The script scans the project tree beyond
+the template files. For example, a role in `.codex/audit.md` with
+`name = "{{PROJECT_NAME}}"` would become a second `reviewer` if the
+project is named `reviewer` and you copied the template reviewer.
+
+After substitution, [resolve the role names again](./docs/contributing/agents/subagents.md#codex-subagents)
+and compare the existing definitions byte for byte with their originals.
+Stop if any definition changed.
 
 Every `{{TOKEN}}` maps to a Stack Decision Record entry (Step 1). Replace ALL
 occurrences across

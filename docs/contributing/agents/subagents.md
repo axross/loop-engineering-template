@@ -67,20 +67,26 @@ to record the round and distinguish stopping an instance from closing it.
 
 ## Codex subagents
 
+Resolve the project's role names before copying or assigning roles.
+The [Codex CLI 0.180.0 role loader](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L46-L95)
+checks configured roles before discovering other files.
+
+Check each `[agents.<name>]` entry in `.codex/config.toml`. Use the table
+key unless the entry sets `config_file`. Open the
+[referenced file](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L147-L164)
+regardless of extension. The
+[role name parser](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/agent_role_config.rs#L73-L88)
+uses the file's trimmed `name` and falls back to the table key when
+`name` is missing or blank.
+
+Check every `.toml` file under `.codex/agents/`, including subdirectories
+and hidden files, as the [file discovery rules](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/discovery.rs#L7-L38)
+specify. Skip files already counted through `config_file`. Use the trimmed
+`name` in each remaining file. Stop if any name is unclear or appears twice.
+
 After INIT, you can use the optional project roles with a Codex client
 that supports [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
 and `gpt-6.2-sol`.
-
-To find the project's role names, check each `[agents.<name>]` entry in
-`.codex/config.toml`. The role name defaults to the table key. If the
-entry sets `config_file`, open the referenced file. Its `name` takes
-precedence after trimming leading and trailing whitespace. Use the table
-key if `name` is missing or blank.
-
-Check every `.toml` file under `.codex/agents/`, including subdirectories
-and hidden files. Skip files already counted through `config_file`.
-Use the trimmed `name` in each remaining file. If any name is unclear,
-stop before copying or assigning a role.
 
 Check the role's model and reasoning effort in the project definition.
 Ask the parent Codex session to delegate by name only to a role the project defines.
