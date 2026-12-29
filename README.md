@@ -22,6 +22,8 @@ service.
 ├── REVIEW.md                # fixed: posted-review policy for the post-push review channel
 ├── skills-lock.json         # what is installed under .claude/skills/, and from where
 ├── docs/                    # engineering guidance in Open Knowledge Format (OKF) v0.3
+├── .codex/
+│   └── agents/              # optional Codex roles for use after INIT
 ├── .github/
 │   ├── actions/             # fixed: the composite actions of the weekly relock, with their tests
 │   ├── scripts/             # fixed: the CI reviewer's workflow check, the relock's logging helper, and tests
@@ -154,7 +156,8 @@ it rather than cloning it.
      (`README.template.md`), the working agreement and harness (`AGENTS.md`,
      `CLAUDE.md`, `.claude/`, `.gitignore`), the installed skills and their
      lockfile (`.claude/skills/`, `skills-lock.json`), `docs/`, and the fixed
-     `.github/` and `REVIEW.md`.
+     `.github/` and `REVIEW.md`. Before copying optional Codex roles,
+     [check for existing files and role names](./INIT.md#step-0--reconcile-pre-existing-files-do-this-before-copying-anything).
 2. Open **[INIT.md](./INIT.md)** and follow it — or hand the repo to Claude Code
    and ask it to "run INIT". INIT reconciles any files a scaffold already
    generated, interviews you about the project kind, frameworks, architecture,
@@ -162,6 +165,7 @@ it rather than cloning it.
    stack-specific skills your stack needs, and writes `docs/`.
 3. When adaptation is complete, INIT finalizes `README.template.md` into your
    project's `README.md`, replacing this one, and deletes the INIT tooling.
+   You can then [use the optional Codex subagents](./docs/contributing/agents/subagents.md#codex-subagents).
 4. **If you chose CI review, enable it.** Follow the [reviewer setup](./docs/operations/review-automation.md#configure-the-reviewer)
    to install the GitHub App, configure authentication for your billing
    method and activate the workflow on the default branch. Confirm the

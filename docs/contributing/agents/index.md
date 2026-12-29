@@ -1,7 +1,9 @@
-# Work with Claude Code
+<a id="work-with-claude-code"></a>
 
-Use these guides when configuring a Claude Code checkout or changing the
-tools and roles available during a session.
+# Work with development agents
+
+Use these guides to configure a Claude Code checkout or choose a subagent
+for a Claude Code or Codex session.
 
 ## Start a session
 
@@ -25,5 +27,6 @@ Choose the hook by the event you observed:
 Choose the change you are making:
 
 - [Install, refresh or restore skills, including recovery from a rename](./install-skills.md).
-- [Find the responsibility and fallback for each subagent role](./subagents.md#role-boundaries).
-- [Assign an independent reviewer](./subagents.md#assigning-the-reviewer).
+- [Find the responsibility and fallback for each Claude Code role](./subagents.md#role-boundaries).
+- [Assign an independent Claude Code reviewer](./subagents.md#assigning-the-reviewer).
+- [Use optional Codex subagents](./subagents.md#codex-subagents).

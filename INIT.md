@@ -21,6 +21,10 @@ Code** project. It ships:
   adds the stack-specific ones.
 - `.claude/agents/` — the `implementer`, `reviewer`, and `investigator`
   subagent definitions for the `multiagent-orchestration` delegation matrix.
+- `.codex/agents/` — three optional project definitions for
+  [Codex subagents](./docs/contributing/agents/subagents.md#codex-subagents)
+  after INIT. Step 3 skips TOML files, so retained definitions need no token
+  substitution.
 - `.claude/**` — the rest of the **Claude Code** harness binding (hooks +
   settings).
 - [`docs/index.md`](./docs/index.md) — the entry to the template's Open Knowledge Format (OKF) v0.3
@@ -135,8 +139,29 @@ merge rather than clobber:
   the seed over it, then delete the seed.
 - **Existing `.claude/`** — merge directory-by-directory; never
   replace wholesale.
+- **Optional Codex roles** — preserve the existing `.codex/` tree.
+  [Inventory the project's role names](./docs/contributing/agents/subagents.md#codex-subagents)
+  before copying anything. Check every existing definition, including
+  files referenced by `config_file` in any layer, for tokens
+  that [Step 3](#step-3--replace-the-placeholder-tokens) could replace.
+  If substitution could change any existing definition, stop before copying
+  or replacing tokens. Ask the maintainer to resolve the conflict.
 
-If the repository is empty/new, there is nothing to reconcile — continue.
+  Check the destination path and the role name separately.
+  If the project already defines the role, keep that definition and skip
+  the template copy.
+  For example, if `packages/web/.codex/agents/audit.toml` defines
+  `name = "reviewer"`, skip the template reviewer. Copy the definitions
+  you want for missing roles one at a time. If the destination exists,
+  choose an unused `.toml`
+  filename in `.codex/agents/`. For example, if `reviewer.toml` defines
+  `name = "audit"` and `reviewer` is unused, copy the template reviewer
+  to `private-review.toml` if that path is free. Repeat the role check
+  after copying.
+
+A new repository created from the template includes all three Codex roles.
+To omit them, remove the template's three definitions from `.codex/agents/`
+after the Step 1 interview.
 
 ---
 
@@ -306,9 +331,9 @@ and conventions). Ask each area that applies:
 15. **Agent — do not ask.** This template targets **Claude Code**, and only
     Claude Code; the harness binding is fixed (see Step 6). There is no "which
     agents?" question — record the agent as `Claude Code` in the Stack Decision
-    Record and move on. (If a project also wants to drive these same
-    `AGENTS.md` + `.claude/skills/**` files from another agent, that is a
-    post-INIT addition the project makes itself, not an INIT choice.)
+    Record and move on. The optional Codex definitions are for use after
+    INIT. A project that wants another agent to use `AGENTS.md` and
+    `.claude/skills/**` sets up that binding separately after INIT.
 
 ### Stack Decision Record
 
@@ -345,6 +370,16 @@ top-of-file "Template note" blockquote.
 ---
 
 ## Step 3 — Replace the placeholder tokens
+
+Before substitution, repeat the [Step 0 check for existing Codex roles](#step-0--reconcile-pre-existing-files-do-this-before-copying-anything)
+with the values from Step 1. The script scans the project tree beyond
+the template files. For example, a role in `.codex/audit.md` with
+`name = "{{PROJECT_NAME}}"` would become a second `reviewer` if the
+project is named `reviewer` and you copied the template reviewer.
+
+After substitution, [repeat the project-wide inventory](./docs/contributing/agents/subagents.md#codex-subagents)
+and compare the existing definitions byte for byte with their originals.
+Stop if any definition changed.
 
 Every `{{TOKEN}}` maps to a Stack Decision Record entry (Step 1). Replace ALL
 occurrences across
@@ -846,6 +881,9 @@ human authorization, and an agent never grants it to itself.
   quick summary, getting started, the development workflow (including the
   change loop, which is fixed infrastructure), the testing strategy and its
   commands, the tech stack, and related links (when applicable).
+  In Development workflow, link to the
+  [subagent guide](./docs/contributing/agents/subagents.md) even if the
+  project omits the optional Codex roles.
 - Run `./init.sh check` and resolve everything it reports.
 - Walk the completion checklist below **while the INIT tooling still exists** —
   several items run `./init.sh check`, and checking them after the deletion

@@ -58,7 +58,7 @@ distinguishes, so a session does not have to open the index for one of these.
 | Cloud session startup or telemetry | [docs/contributing/agents/session-startup.md](./docs/contributing/agents/session-startup.md) |
 | Formatting or autofix after an edit | [Edit hook](./docs/contributing/agents/edit-hook.md) |
 | Blocking stop checks or a delivery reminder | [Stop hook](./docs/contributing/agents/stop-hook.md) |
-| Subagent responsibilities | [docs/contributing/agents/subagents.md](./docs/contributing/agents/subagents.md) |
+| Subagent responsibilities | [Claude Code](./docs/contributing/agents/subagents.md#role-boundaries) or [Codex](./docs/contributing/agents/subagents.md#codex-subagents) |
 | Installing, restoring or renaming a skill | [docs/contributing/agents/install-skills.md](./docs/contributing/agents/install-skills.md) |
 | An accepted skill departure or gap | [docs/governance/skill-departures.md](./docs/governance/skill-departures.md) |
 | Working branches, review gates and the project's change-loop values | [Deliver a change](./docs/contributing/change-delivery.md) |
