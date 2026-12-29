@@ -87,9 +87,10 @@ and absent when you start at the root.
 ### Resolve role names in each layer
 
 Check each `[agents.<name>]` entry in the layer's `.codex/config.toml`.
-Use the table key unless the entry sets `config_file`. Open the
-[referenced file](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L147-L164)
-regardless of extension. The
+Use the table key unless the entry sets `config_file`. Open the local file
+named by `config_file` regardless of extension. See
+[how Codex reads a declared role](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/loader.rs#L147-L164).
+The
 [role name parser](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/agent-roles/src/agent_role_config.rs#L73-L88)
 uses the file's trimmed `name` and falls back to the table key when
 `name` is missing or blank.
