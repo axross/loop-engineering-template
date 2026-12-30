@@ -380,6 +380,9 @@ project is named `reviewer` and you copied the template reviewer.
 After substitution, [repeat the project-wide inventory](./docs/contributing/agents/subagents.md#codex-subagents)
 and compare the existing definitions byte for byte with their originals.
 Stop if any definition changed.
+Record which reviewers are available on each launch path. For direct review,
+follow the [installed reviewer checks](./docs/contributing/agents/subagents.md#verify-the-reviewer-pair)
+even when the template copy used a different filename.
 
 Every `{{TOKEN}}` maps to a Stack Decision Record entry (Step 1). Replace ALL
 occurrences across
@@ -578,6 +581,13 @@ For each remaining marked section:
   `tokens.json`, and every inbound link. `./init.sh apply` refuses to run while
   a manifest-listed token has no value, whether or not it still occurs in the
   tree.
+
+Record the post-push route explicitly in `AGENTS.md` and the README.
+Keep the override for CI review. When CI review is disabled, remove the
+override and name the Claude Code fallback in the README. Keep the fallback
+instruction in `AGENTS.md` in both cases. If the selected reviewer is
+unavailable, report the gate unmet. Optional Codex roles leave the selected
+route in force.
 
 Then configure the two fixed pieces:
 
@@ -809,11 +819,11 @@ the `.claude/` binding. When changing the binding, update its
   its entry in the settings example above.
 - `.claude/agents/` holds `implementer.md`, `reviewer.md`, and
   `investigator.md`. They are shared definitions that carry no project-specific
-  text — the reviewer takes its marker from `AGENTS.md` and its report format
-  from `REVIEW.md` — so none needs adapting; all three are outside the skills
-  CLI, so refreshing skills never updates them — copy a newer version by hand
-  if the template changes one. Deleting any of them degrades the loop
-  gracefully rather than breaking it.
+  text. All three are outside the skills CLI. Refreshing skills never updates
+  them. For a reviewer update, follow the
+  [pair verification procedure](./docs/contributing/agents/subagents.md#verify-the-reviewer-pair)
+  before copying either definition. Keep the reviewer's model and tool limits.
+  Deleting a required reviewer leaves its review gate unmet.
 - The template ships a `.gitignore` that excludes `.claude/settings.json` and
   `.claude/settings.local.json` (a per-checkout copy of the example and a
   contributor's own overrides) and `.env.local`, which the session-start hook
@@ -830,6 +840,11 @@ Preserve local review when delivery waits. Carry refusals across sessions
 and require consent in the subscribing conversation before watching.
 Trace the [decision scenarios](./docs/contributing/verify-documentation.md#trace-delivery-decisions)
 after adapting the entry files.
+
+Keep the [direct review authority](./docs/governance/delivery-authorization.md#direct-review-authority)
+section regardless of the standing grant decision. If the project uses a
+custom marker, record direct posting as unavailable. INIT grants no trial
+or ordinary direct posting authority.
 
 The Claude Code binding is the only one to set up — there is no per-agent choice
 to make. A project that later wants to drive the same `AGENTS.md`, skills, and
@@ -881,14 +896,16 @@ human authorization, and an agent never grants it to itself.
   quick summary, getting started, the development workflow (including the
   change loop, which is fixed infrastructure), the testing strategy and its
   commands, the tech stack, and related links (when applicable).
-  In Development workflow, link to the
-  [subagent guide](./docs/contributing/agents/subagents.md) even if the
-  project omits the optional Codex roles.
+  In Development workflow, name the selected post-push route and link to
+  the [subagent guide](./docs/contributing/agents/subagents.md) even if the
+  project omits the optional Codex roles. State whether the Codex reviewer
+  is available. Keep the direct review restrictions and the link to the
+  trial requirements.
 - Run `./init.sh check` and resolve everything it reports.
-- Walk the completion checklist below **while the INIT tooling still exists** —
-  several items run `./init.sh check`, and checking them after the deletion
-  step would leave those items with no runnable command. The lockfile item is
-  the exception: it runs after the deletion step.
+- Walk the completion checklist below **while the INIT tooling still exists**.
+  Finish every check that needs `./init.sh check` before deletion. Save the
+  selected review route and role inventory for comparison. Defer the checks
+  marked for after removal, including the lockfile check.
 - Then delete the INIT tooling — all of it, unconditionally: `INIT.md`,
   `init.sh`, `tokens.json`, `init.values.json`, and
   `.github/workflows/template-checks.yaml` (the template repository's own CI).
@@ -923,6 +940,9 @@ human authorization, and an agent never grants it to itself.
   — they explain the un-adapted template's guard steps, in a workflow the
   project keeps, so they read as leftover narration once those guard steps have
   armed for good.
+- After removing the tooling, use the retained
+  [project verification guide](./docs/contributing/verify-documentation.md#check-the-adopted-project)
+  to recheck the selected review route, role bytes and links in this checkout.
 - Regenerate the workflow lockfile **last**, after the final edit to or deletion
   of any workflow, including the deletion of `template-checks.yaml` and any
   change to the toolchain setup in `merge-checks.yaml`. Initialization edits and
@@ -952,10 +972,15 @@ human authorization, and an agent never grants it to itself.
       markers nor `INIT:` fill-in comments: `grep -rn '<!-- INIT' .`
 - [ ] The documentation index title, description and opening prose identify
       the adopted project. Each subject index describes the work a reader
-      can do there and links to the pages the project kept.
+      can do there and links to the pages the project kept. After tooling
+      removal, check that `docs/index.md` links to the permanent project
+      guide from Step 5 and no longer links to `INIT.md`.
 - [ ] Run the repository-wide relative-link check. Run the skill's whole-root
       check on `docs/` with `--source-root .` and its pinned validator. Each
       living page has an appropriate type and is reachable from the root.
+- [ ] Trace the applicable [direct review scenarios](./docs/contributing/verify-documentation.md#trace-direct-review-decisions).
+      Follow [Check the adopted project](./docs/contributing/verify-documentation.md#check-the-adopted-project)
+      for this checkout's configuration before and after tooling removal.
 - [ ] `.claude/skills/` and `skills-lock.json` list exactly the same skills,
       and both are committed. A skill present in one and not the other is what
       makes drift undetectable.

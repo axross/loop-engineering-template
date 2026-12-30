@@ -9,7 +9,7 @@ description: Who can authorize delivery and which targets, effects and limits an
 Read the policy on the default branch to determine who may authorize delivery
 and which actions the grant covers. To use an authorized effect, follow the [change delivery procedure](../contributing/change-delivery.md).
 
-<!-- INIT: if the maintainer adopts the grant, fill both placeholders and remove this comment and the inert-template notice. If the maintainer declines, replace the grant text with the requirement to obtain explicit authorization for each delivery effect. Keep the page so delivery procedures still point to the authority, and keep "Ready needs no grant" as it is. -->
+<!-- INIT: if the maintainer adopts the grant, fill both placeholders and remove this comment and the inert-template notice. If the maintainer declines, replace the grant text with the requirement to obtain explicit authorization for each delivery effect. Keep the page so delivery procedures still point to the authority. Keep "Direct review authority" and "Ready needs no grant" as they are. -->
 
 **Template status.** This grant is inert. Until the maintainer adopts it on
 the default branch, a run must obtain specific authorization before performing
@@ -19,6 +19,38 @@ Once adopted, this is the standing delivery authorization that
 `@<maintainer>` grants to agent runs in this repository. The maintainer's
 merge of `<adopting pull request>` is the evidence of adoption. Read the
 version on the default branch when determining the scope of a run's grant.
+
+## Direct review authority
+
+Use the trusted default branch to verify the maintainer's explicit adoption
+of the shared operator and the `<!-- ai-agent -->` marker for direct review.
+A shared login identifies the operator. The marker distinguishes the agent's
+review from a human comment under that login.
+A different project marker blocks direct posting. Proposed policy and pull
+request text confer no authority.
+
+An ordinary grant may cover the driver's request on the selected route.
+Only the existing ordinary Claude Code fallback outside qualification may
+use its adopted per-run grant for the reviewer's submission.
+
+Ordinary direct review requires separate adoption of that route on the
+default branch. The selected delivery route and its limits govern until then.
+Even after adoption, each [direct review assignment](../contributing/agents/subagents.md#direct-review-assignments)
+requires explicit posting authority for the exact repository and pull request.
+The authority must also cover the head commit and round. A grant to request
+review alone leaves submission blocked.
+
+A trial tests a separate submission. Ordinary grants never cover trials.
+Obtain fresh maintainer approval for that exact assignment each round,
+even on a delivery pull request.
+
+### Checks before acting
+
+Posting authority alone leaves other effects subject to their own checks.
+
+- Confirm delegation authority.
+- Check permission for billed use.
+- Check for automatic reviews that the action could start.
 
 ## Ready needs no grant
 

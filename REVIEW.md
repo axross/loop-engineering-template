@@ -92,10 +92,46 @@ comment (`gh pr comment` with inline `--body`) for any of these outcomes:
 
 Post advisory comments only. Never include a review trigger phrase.
 
-Other reviewers keep the `code-review` skill's rules for posted reviews,
-including full-file reads, labels, inline findings and a single tally-led summary
-limited to the tally, coverage gaps and unanchorable findings.
+Other reviewers keep the `code-review` skill's rules for posted reviews.
+Read full files and label findings. Anchor eligible findings inline.
+The summary covers the tally and any coverage gaps. Include findings
+without anchors and the additional fields required for the assigned route.
+
+### Claude Code fallback reporting
+
 The fallback reviewer subagent posts one **COMMENT** review under the
 `github-operation` skill, never APPROVE or REQUEST_CHANGES. Open its summary with
 the agent-comment marker line, then the tally. Include the round and reviewed
 commit for assigned post-push rounds.
+
+## Direct review reporting
+
+Use this format only for an [authorized direct assignment](docs/contributing/agents/subagents.md#direct-review-assignments).
+The reviewer submits one advisory **COMMENT** review on the named PR.
+Start the summary and every inline comment with `<!-- ai-agent -->` on its
+own line. Anchor each eligible finding inline on the diff.
+
+### Direct review summary
+
+Follow the marker with the tally and the remaining fields below.
+
+- Important and Nit counts, including zeros
+- Round number and round token, combining the tracking issue number and
+  round, or the PR number and round if untracked
+- Reviewed head commit
+- Findings without an anchor and why each lacks one
+- Coverage gaps, including why each item went unchecked and whether it
+  was reachable
+
+Only full coverage with zero findings is clean.
+
+### Private return
+
+Before posting, retain the exact intended submission privately. Return
+the following evidence to the driver for [verification on the PR](docs/contributing/change-delivery.md#verify-a-direct-review).
+
+- Summary and inline bodies with their anchors
+- Review URL if known and the submission outcome
+- Assignment and actual material read, including the base and head commits
+- Exact diff and PR body criteria
+- Scope checked and any coverage gaps
