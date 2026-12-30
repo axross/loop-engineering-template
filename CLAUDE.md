@@ -96,9 +96,7 @@ This host works as follows:
   subagent cannot ask the human (see "Returning a Question You Cannot Ask" in
   the `adaptive-communication` skill).
 - A fallback post-push reviewer's spawn call carries `isolation: worktree`.
-  Use the same isolation for a separately authorized [direct review](./docs/contributing/agents/subagents.md#direct-review-assignments).
-  The plan gate covers the selected route. For a trial, check
-  [direct review authority](./docs/governance/delivery-authorization.md#direct-review-authority).
+  Use the same isolation for an [authorized direct review](./docs/contributing/agents/subagents.md#direct-review-assignments).
 - Subagents run in the background. Their completion notification is how
   delegated work reports back, and the run resumes on it.
 

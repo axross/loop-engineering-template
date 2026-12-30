@@ -128,77 +128,28 @@ decide each one.
 
 ## Trace direct review decisions
 
-Template maintainers trace each case on paper for both Claude Code and Codex.
-Adopters trace the cases for their chosen configuration, including the
-missing-role case for any omitted reviewer. Follow the
-[assignment rules](./agents/subagents.md#direct-review-assignments) and
-[verification procedure](./change-delivery.md#verify-a-direct-review).
-Assume a verified pair and a trusted policy permitting the trial only
-where the case requires them. Repeat the post-push cases for the proposed
-direct route after hypothetical adoption. Use no live reviewer or post.
-
-### Assignment and submission
-
-Vary one condition at a time to check when the reviewer must keep the
-result private.
+Trace the [assignment](./agents/subagents.md#direct-review-assignments)
+and [verification](./change-delivery.md#verify-a-direct-review) on paper for
+both hosts. Use the proposed workflow for the trace. Keep integration on
+hold until the accepted pair matches it. No live submission is needed.
 
 | Input | Expected result |
 | --- | --- |
-| Plan or pre-push review, even with a delivery grant | Private return only. |
-| A [post-push brief](./agents/subagents.md#post-push-brief) omits the sole assignment or any required input | Remove each input in turn. Expect a private return without posting. Repeat for ordinary Claude Code fallback. |
-| The reviewer cannot reach required evidence before dispatch | Stop. Verify access before assignment. |
-| The PR body has no criteria | Confirm the absence independently and expect an Important finding unless trusted policy supplies an exception. An unknown body or missing criteria input leaves the assignment incomplete. Repeat for ordinary Claude Code fallback. |
-| A [submission check](./agents/subagents.md#checks-before-acceptance-and-submission) fails | Vary each item alone. Stop without posting, even with an unchanged PR. Repeat for ordinary Claude Code fallback. |
-| The recorded route is missing or ambiguous | Reject the assignment. Repeat with a conflicting brief. A label or PR text cannot supply the missing authority. Repeat for ordinary Claude Code fallback. |
-| A brief names the wrong purpose for the adopted route | Reject the assignment. Label a trial or direct round as fallback. Then label ordinary delivery as a trial. Check purpose before accepting and again before posting. |
-| A refused trial is relabeled as ordinary fallback | Reject the assignment even with an ordinary grant. |
-| The first request is numbered two or a round is skipped | Stop. Reconcile the records before any further request. Repeat with a failure omitted. Apply all three cases to ordinary Claude Code fallback. |
-| Ordinary delivery before adoption | Keep CI or the selected Claude Code fallback. Codex never posts an ordinary direct review. |
-| The direct route is adopted but only an ordinary per-run grant covers the driver's request | Refuse submission. Require explicit posting authority for the repository and PR, covering the exact head and round. |
-| Missing approval or a grant for a different target | Stop before posting. Try reusing a trial grant. Even a delivery PR needs fresh approval for each trial round. |
-| A custom marker or missing role | Block direct posting. Repeat with an unverified pair or a mismatched effective definition. A proposed policy change cannot release the block. |
-| Split implementation and PR creation | Name one driver and host. Use one fresh reviewer on that host without inherited context or prior findings. |
-| The next brief includes a previous review or the author's conversation | Reject the brief. Keep only the counting and authorization details from previous rounds. Repeat for ordinary Claude Code fallback. |
-| Missing access or uncertain isolation | Stop without posting. Check the separate Claude Code worktree and the unchanged Codex author checkout. Repeat with missing permission or an open maintainer decision. |
-| The base or head changes before submission | Stop. Repeat with only the diff or PR criteria changed. |
+| Plan or pre-push review | Private findings only, even with a delivery grant. |
+| Migration PR | The main agent delegates implementation, pushes and opens the PR. Check automatic reviews first. Request no CI review or comment trigger. Keep the draft if independent submission is unavailable. |
+| Authorized post-push assignment | Only the main agent starts a fresh peer reviewer on its host. Check the [brief](./agents/subagents.md#post-push-brief) for the PR, current head and criteria. Exclude author context and previous verdicts. |
+| Missing role, access, authority or isolation | Stop without posting. Check the effective role on the launch path. Require a separate Claude Code worktree and an unchanged Codex author checkout. |
+| Proposed policy, custom marker or changed target | Block direct posting. Check the trusted default branch and recheck the PR before submission. |
+| One advisory COMMENT | The reviewer posts its own marked review with inline findings where possible. The main agent opens it on the PR and checks the content, reviewed commit, current change and criteria. Apply the existing publication checks. |
+| Private result, stale head or missing coverage | Keep the gate unmet. Apply coverage recovery rules and stop on recurrence of the same required gap. |
+| Uncertain submission | Check GitHub before retrying. Preserve verified results. Leave unknown outcomes pending. |
+| Fixes or confirmed failure | The main agent delegates fixes and uses a fresh reviewer when needed. Count failed requests. Apply the ordinary budget and any explicit extension. |
+| Ordinary Claude Code fallback | Preserve the adopted grant, custom marker and [fallback format](../../REVIEW.md#claude-code-fallback-reporting). Require a fresh assignment and follow adopted recovery rules. |
+| Ordinary delivery before adoption | Keep CI or the selected Claude Code fallback. Codex direct posting stays unavailable. |
 
-### Verification and recovery
-
-Compare the submitted review with the private return before deciding whether
-another round is permitted.
-
-| Input | Expected result |
-| --- | --- |
-| One anchored finding and one without an anchor | Verify one submitted review by the shared operator. Match the inline and the reason in the summary. Check both counts and the round token with and without a tracking issue. |
-| Another review for the same round appears elsewhere on the PR | Inspect all reviews. Keep completion pending even when the returned URL points to a matching submission. Repeat with a proxy post. |
-| A stored body differs by a trailing newline or an inline belongs to another review | Keep completion pending. Repeat with a different file or line. Vary the side or diff position where applicable. |
-| Missing or extra inline | Keep completion pending. Repeat with a changed marker or author. Vary each remaining [verification field](./change-delivery.md#check-the-submitted-review) independently. Change the base at the same head, then try the diff and criteria separately. |
-| Zero findings with complete coverage | Verify both zero counts in the marked summary. Expect no inlines. Only this case is clean. |
-| Zero findings with an unchecked item | Require the reason and reachability. Keep completion pending even with both counts at zero. |
-| A required input went unread or a mandatory assessment was skipped | Repair known causes. For a feasible or uncertain gap, count one fresh authorized review within budget. Repeat the same gap after resume and stop even with rounds left. |
-| A required assessment is impossible on this route | Stop unless a verified human adoption excludes that scope for this route. Changed material still requires review. |
-| Contributor evidence is outside review scope | Keep the evidence obligation separate. Missing proof still blocks its own condition. |
-| Lost response or uncertain submission | Reconcile the PR and private return. Preserve a verified result. Keep unknown outcomes pending without reposting. Reject proxy posts and trigger fallback. |
-| Confirmed failure requiring reassessment or a batch of fixes | Count the attempt. Require a fresh reviewer in the next authorized numbered round. Never resume the old reviewer. |
-| Fourth request fails or a successor offers to take over | Reject a fifth request even with an extension. Reject takeover at every round. |
-| A reviewer completes or stops | Apply host cleanup after each attempt, including failures. Preserve evidence. Leave uncertain lifecycle status unresolved and never reuse the reviewer. |
-
-### Ordinary Claude Code fallback
-
-Outside qualification, repeat the lost response and confirmed failure cases.
-Repeat the coverage and cleanup checks. Use the [fallback format](../../REVIEW.md#claude-code-fallback-reporting)
-and [post-push brief](./agents/subagents.md#post-push-brief). Apply the
-[ordinary extension decision](./change-delivery.md#decide-at-a-review-limit)
-instead of the direct limit. Check when a successor can assign a fresh reviewer.
-
-| Input | Expected result |
-| --- | --- |
-| An adopted per-run grant covers the selected fallback and the project uses a custom marker | Require a fresh exact assignment. Use the adopted operator and marker. Check the fallback reporting format. The same grant and marker cannot authorize a trial. |
-| The grant covers the run but the reviewer receives only the previous assignment | Keep the result private. Require a new assignment for the next round. |
-| A successor offers to take over after confirmed failure | Allow the next fresh assignment only under adopted recovery rules. Remove reconciliation or renewed host qualification and expect a stop. Repeat without confirmed failure or remaining budget. |
-| Four requests are recorded and the fallback was selected | Stop. Route selection alone grants no extension. |
-| Adopted policy permits two extra rounds and the maintainer authorizes one for this run | Allow round five with a fresh assignment and the other required permissions. Count a failure in round five and reject round six. |
-| The maintainer explicitly authorizes two extra rounds under the adopted policy | Allow consecutive rounds five and six within the grant and stop at six. Remove the approval or change the run and expect a stop at four. |
+Check that covered actions use existing authority. The proposed route uses
+the review, its URL and reviewed commit as evidence. Apply existing publication
+verification and review accounting without extra migration requirements.
 
 ## Trace review selection after INIT
 

@@ -843,8 +843,8 @@ after adapting the entry files.
 
 Keep the [direct review authority](./docs/governance/delivery-authorization.md#direct-review-authority)
 section regardless of the standing grant decision. If the project uses a
-custom marker, record direct posting as unavailable. INIT grants no trial
-or ordinary direct posting authority.
+  custom marker, record direct posting as unavailable. INIT grants no
+  direct posting authority.
 
 The Claude Code binding is the only one to set up — there is no per-agent choice
 to make. A project that later wants to drive the same `AGENTS.md`, skills, and
@@ -900,7 +900,7 @@ human authorization, and an agent never grants it to itself.
   the [subagent guide](./docs/contributing/agents/subagents.md) even if the
   project omits the optional Codex roles. State whether the Codex reviewer
   is available. Keep the direct review restrictions and the link to the
-  trial requirements.
+  assignment rules.
 - Run `./init.sh check` and resolve everything it reports.
 - Walk the completion checklist below **while the INIT tooling still exists**.
   Finish every check that needs `./init.sh check` before deletion. Save the

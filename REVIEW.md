@@ -108,30 +108,11 @@ commit for assigned post-push rounds.
 
 Use this format only for an [authorized direct assignment](docs/contributing/agents/subagents.md#direct-review-assignments).
 The reviewer submits one advisory **COMMENT** review on the named PR.
+Never approve, merge or post by proxy.
 Start the summary and every inline comment with `<!-- ai-agent -->` on its
 own line. Anchor each eligible finding inline on the diff.
 
-### Direct review summary
-
-Follow the marker with the tally and the remaining fields below.
-
-- Important and Nit counts, including zeros
-- Round number and round token, combining the tracking issue number and
-  round, or the PR number and round if untracked
-- Reviewed head commit
-- Findings without an anchor and why each lacks one
-- Coverage gaps, including why each item went unchecked and whether it
-  was reachable
-
+Follow the marker with the Important and Nit counts, including zeros.
+Identify the reviewed commit and any coverage gaps in the summary.
+Include findings without an anchor and explain why they lack one.
 Only full coverage with zero findings is clean.
-
-### Private return
-
-Before posting, retain the exact intended submission privately. Return
-the following evidence to the driver for [verification on the PR](docs/contributing/change-delivery.md#verify-a-direct-review).
-
-- Summary and inline bodies with their anchors
-- Review URL if known and the submission outcome
-- Assignment and actual material read, including the base and head commits
-- Exact diff and PR body criteria
-- Scope checked and any coverage gaps

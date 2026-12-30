@@ -29,6 +29,6 @@ Choose the change you are making:
 - [Install, refresh or restore skills, including recovery from a rename](./install-skills.md).
 - [Find the responsibility and fallback for each Claude Code role](./subagents.md#role-boundaries).
 - [Assign an independent Claude Code reviewer](./subagents.md#assigning-the-reviewer).
-- [Verify the reviewer pair](./subagents.md#verify-the-reviewer-pair) before
-  [assigning a direct review](./subagents.md#direct-review-assignments).
+- [Verify the reviewer pair](./subagents.md#verify-the-reviewer-pair) and
+  check the [proposed direct review rules](./subagents.md#direct-review-assignments).
 - [Use optional Codex subagents](./subagents.md#codex-subagents).

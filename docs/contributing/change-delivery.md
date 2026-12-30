@@ -7,10 +7,8 @@ description: Take an approved change from its working branch through review to a
 # Deliver a change
 
 Use this procedure when contributing a code or documentation change through
-Claude Code. For a separately authorized trial on either host, follow the
-[direct assignment](./agents/subagents.md#direct-review-assignments) and
-[verification procedure](#verify-a-direct-review). Before publishing, check
-which effects the run's [delivery authorization](../governance/delivery-authorization.md)
+Claude Code. Before publishing, check which effects the run's
+[delivery authorization](../governance/delivery-authorization.md)
 covers.
 Independent reviewers apply [the repository's review policy](../../REVIEW.md).
 
@@ -35,7 +33,7 @@ does not change how a change is planned, reviewed and delivered:
 
 | Subject | Value |
 | --- | --- |
-| Review rounds | 3 for each plan deliverable, 3 before the first push and 4 after the pull request opens. At an ordinary limit, the human can grant up to 2 more. [Direct review](#verify-a-direct-review) and its trials stop at 4, including failed requests, without extension. |
+| Review rounds | 3 for each plan deliverable, 3 before the first push and 4 after the pull request opens. At a limit, the human can grant up to 2 more. |
 | Minor or Nit fix when pre-push review is at its limit | Once the fix is verified and recorded, the review finishes without another round. |
 | Dismissing a pre-push finding | The agent driving the change may dismiss a Minor or Nit finding with a recorded reason. A human decides for a Critical or Major one. |
 | Dismissing a posted finding | A human decides, whatever its severity. |
@@ -85,9 +83,6 @@ a pushed change that has no open pull request.
 
 ## Decide at a review limit
 
-For a direct review or trial, follow the [direct review limit](#verify-a-direct-review).
-The extension procedure below applies to ordinary delivery.
-
 Use the round count and the run's records, as "Count requests, preserve
 decisions" in the `goal-driven-development` skill says, to distinguish an
 unresolved limit from a pending result or missing evidence. At each verified
@@ -98,7 +93,7 @@ in the same skill describes. Include the prescribed evidence and missing
 permissions in the applicable options. Keep a local-only decision or watch
 refusal in force.
 
-For each ordinary review stage, pair the extension option with the corresponding
+For each review stage, pair the extension option with the corresponding
 action in the table.
 
 | Stage | Action for this project |
@@ -117,10 +112,10 @@ operator authorized publication at the plan gate. When the exception applies,
 follow these steps:
 
 1. Record the unmet pre-push gate under risks in the draft pull request.
-2. Request the selected post-push review if available and authorized. The CI
-   reviewer can run without a subagent. Address its findings in the main
-   session. If the selected fallback reviewer needs an unavailable subagent,
-   report the post-push gate unmet too.
+2. Follow the [post-push request procedure](#request-post-push-review).
+   For ordinary delivery, CI can run without a subagent. Address its findings
+   in the main session. If the selected fallback reviewer needs an unavailable
+   subagent, report the post-push gate unmet too.
 3. Leave the pull request in draft. Only the maintainer can mark it ready under
    this exception.
 
@@ -144,7 +139,13 @@ the ledger in the permitted internal handoff and report delivery incomplete.
 
 ## Request post-push review
 
-After opening the authorized draft, check the route selected in
+For a PR preparing the direct review migration, do not request CI review or use a comment
+trigger. Check automatic reviews before any action that could start one.
+Use the [direct assignment rules](./agents/subagents.md#direct-review-assignments)
+only where trusted policy permits. If the required independent submission
+cannot run, keep the PR in draft and report the gate unmet.
+
+For ordinary delivery, after opening the authorized draft, check the route in
 [AGENTS.md](../../AGENTS.md). The override selects the continuous integration
 (CI) reviewer. Without the override, use the Claude Code fallback reviewer, a fresh
 subagent that posts its own review, as "Fallback Child Assignment" in the
@@ -160,11 +161,10 @@ rules permit it. Confirm failure and reconcile the prior round. Qualify the
 host again before reassigning within the applicable limit.
 
 For post-push reviewer subagents, number requests consecutively from one
-and count failures. Check the recorded rounds before dispatch. Only the existing
-ordinary Claude Code fallback outside qualification can exceed four.
+and count failures. Check the recorded rounds before dispatch.
 Require adopted policy permitting the extension and explicit maintainer
 authorization for a bounded number of extra rounds for this run. Check
-the [ordinary limit decision](#decide-at-a-review-limit) and the remaining
+the [review limit decision](#decide-at-a-review-limit) and the remaining
 budget. Route selection alone grants no extension.
 
 For the CI route, [record the target and criteria](../operations/review-automation.md#verify-a-posted-review)
@@ -180,60 +180,26 @@ before interpreting its silence.
 
 ## Verify a direct review
 
-For a [direct assignment](./agents/subagents.md#direct-review-assignments),
-the driver records the assignment privately and counts each request before
-dispatch, including failed requests. Stop at four requests without extension
-to bound repeated attempts. A successor may never take over a trial or direct
-round.
+The main agent opens the review at its URL on the intended PR. Confirm
+one submitted advisory COMMENT from the assigned reviewer. Compare the
+reviewed commit with the current head and check the content against the
+change and review criteria. Follow "Verify New Review Publication" in
+`github-operation` for stored content and inline findings. Use the review,
+its URL and the reviewed commit as evidence.
 
-### Check the submitted review
+A private result, stale target or incomplete review leaves the gate unmet.
+Follow "When the result comes back" in `goal-driven-development` for missing
+coverage. If the same required gap recurs, stop even with rounds left.
 
-Follow "Verify New Review Publication" in `github-operation`. Use separate
-permitted reads for the PR and the submitted review. Read the review's
-comments independently. Keep completion pending for any mismatch or
-missing evidence. Preserve verified results.
+Check GitHub before any retry after an uncertain submission. Preserve verified
+results and leave unresolved outcomes pending. Never repost by proxy.
+Apply "Review Session and Thread Cleanup" in `multiagent-orchestration`
+after each attempt.
 
-1. Read all reviews on the PR and check for duplicates. Open the review
-   at the URL in the private return. Confirm that exactly one review
-   belongs to the round and that the shared operator submitted it in
-   `COMMENTED` state.
-2. Match the private return to the assignment. Verify the reviewed commit
-   separately from the current head. Compare both records with the current
-   base and head, then check the diff and PR body criteria. A matching head
-   alone cannot establish that the other inputs stayed current.
-3. Independently read the stored summary and each inline body. Compare
-   each full body byte for byte with the intended text in the private
-   return. Check the [required reporting fields](../../REVIEW.md#direct-review-reporting)
-   against the assignment and return.
-4. Verify each inline's author and membership in that review. Match the
-   intended anchor to the stored file path. Check the line and side or the
-   diff position. Account for every finding.
-5. Match the reported scope and gaps to the required coverage. Incomplete
-   coverage keeps completion pending.
-
-### Handle missing coverage
-
-Classify each omission and follow the recovery rules under "When the result
-comes back" in `goal-driven-development`. Record the reason and keep
-incomplete review pending.
-
-When those rules allow one fresh review for a required gap, count the
-request against the four-round limit. If the same gap recurs, stop even
-after resuming with rounds left.
-
-### Recover a round
-
-If a response is lost or submission is uncertain, reconcile the PR and
-private return before deciding what happened. Leave unknown outcomes pending.
-Never repost or submit by proxy. Do not approve or fall back to a trigger.
-Apply "Review Session and Thread Cleanup" in
-`multiagent-orchestration` after every attempt, including failures.
-
-After a confirmed failure requiring another assessment or a batch of fixes,
-the original driver uses a fresh reviewer in the next authorized numbered
-round only if the coverage rules permit it. Check the
-[posting authority](../governance/delivery-authorization.md#direct-review-authority)
-again. A trial cannot satisfy the ordinary review gate.
+The main agent handles findings and delegates fixes to an implementer.
+For a further assessment, use a fresh reviewer within the [review budget](#values-this-project-sets)
+and any [authorized extension](#decide-at-a-review-limit). Count failed
+requests. Keep the PR in draft while the review gate remains unmet.
 
 ## Wait for review and mark ready
 

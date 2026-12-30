@@ -118,8 +118,8 @@ The template selects CI review. If INIT disables CI review, the project
 uses the [Claude Code fallback reviewer](./docs/contributing/change-delivery.md#request-post-push-review).
 Optional Codex roles support private review. Preparing the
 [direct review pair](./docs/contributing/agents/subagents.md#verify-the-reviewer-pair)
-leaves the selected route in force. A trial requires
-[separate approval for each round](./docs/governance/delivery-authorization.md#direct-review-authority).
+leaves the selected route in force. See the
+[conditions for direct posting](./docs/governance/delivery-authorization.md#direct-review-authority).
 
 Three things keep it from collapsing into self-approval:
 

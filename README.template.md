@@ -89,10 +89,10 @@ after opening the pull request. Write and check each commit message and title as
 [Commit messages and titles](./docs/contributing/commit-messages.md) says.
 
 <!-- INIT: Name the selected post-push route and state whether the Codex reviewer
-is available on each launch path. Keep the trial restrictions below. -->
+is available on each launch path. Keep the direct review restrictions below. -->
 Use the route selected in `AGENTS.md` for ordinary delivery. The
 [subagent guide](./docs/contributing/agents/subagents.md#direct-review-assignments)
-explains when a reviewer is available for a separately approved trial.
+explains the proposed direct route and its limits.
 The template's Codex reviewer returns private findings for ordinary reviews.
 Before relying on a retained role of the same name, [verify the effective reviewer](./docs/contributing/agents/subagents.md#verify-the-reviewer-pair)
 on the launch path. Without a Codex reviewer, direct review on Codex is unavailable.
