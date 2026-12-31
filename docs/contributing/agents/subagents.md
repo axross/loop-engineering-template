@@ -116,8 +116,9 @@ public evidence.
 
 Stop integration if either comparison fails or evidence is missing. Request
 a corrected reference and repeat both comparisons. Never patch a copy locally.
-Escalate conflicts with local instructions to the migration lead before
-changing behavior.
+If local instructions conflict, consult the person coordinating the template
+reviewer migration before changing behavior. In an initialized project,
+consult that project's maintainer instead.
 
 For an initialized project, verify the template pair at its source. Apply
 the same blob and checkout comparisons to each installed reviewer at its
@@ -137,7 +138,8 @@ for ordinary delivery until separate adoption. A direct assignment requires
 [trusted authority](../../governance/delivery-authorization.md#direct-review-authority).
 Ordinary delivery cannot authorize a trial.
 
-The main agent delegates implementation and tests to an implementer.
+The main agent applies "Delegation Matrix" in `multiagent-orchestration`
+to assign implementation and tests to an eligible implementer.
 The [limited exception](../../governance/skill-departures.md#deviation--delegate-short-direct-review-fixes)
 assigns direct review fixes to that role even when the brief exceeds the diff.
 The implementer returns local work for the main agent to verify.
