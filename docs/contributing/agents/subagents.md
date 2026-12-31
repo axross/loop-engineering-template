@@ -72,10 +72,10 @@ to record the round and distinguish stopping an instance from closing it.
 The reviewer reports coverage and gaps privately to the main agent.
 Explain any failure or uncertainty. For a submission, include the review
 URL and reviewed commit. Identify the actual publishing account.
+Distinguish host-enforced limits from instruction-only limits.
+Identify any remaining write paths.
 
 For ordinary Claude Code fallback, also report the working directory.
-Distinguish enforced limits from instructions and identify remaining
-write paths.
 
 ### Post-push brief
 
@@ -93,7 +93,7 @@ Omit prior findings.
 
 For ordinary Claude Code fallback, include the author's checkout and all
 inputs required by the [loaded reviewer](../../../.claude/agents/reviewer.md).
-Check consecutive round numbers and count failures. Verify any extension.
+Apply the [post-push counting rules](../change-delivery.md#request-post-push-review).
 The reviewer confirms the purpose and target before accepting and again
 before posting. Check authority at both points. Stop on a mismatch or
 unresolved submission.
@@ -103,11 +103,8 @@ unresolved submission.
 The template's two reviewers must come from one immutable reference commit
 that passed review and the maintainer accepted. Before importing either file,
 confirm access to that commit and permission to record the comparison outcome.
-Copy both reviewer definitions verbatim from that commit. Use the same
-paths in the template checkout.
-
-- `.claude/agents/reviewer.md`
-- `.codex/agents/reviewer.toml`
+Copy `.claude/agents/reviewer.md` and `.codex/agents/reviewer.toml` verbatim
+from that commit to the same paths in the template checkout.
 
 Check both files before delivery and at every pull request head for the
 preparation and later route changes. Repeat on each default branch after

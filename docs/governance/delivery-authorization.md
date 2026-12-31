@@ -24,20 +24,22 @@ version on the default branch when determining the scope of a run's grant.
 
 Check the trusted default branch for the selected route and the
 maintainer's adoption of the shared operator and `<!-- ai-agent -->`
-marker. A custom marker blocks direct posting. Proposed policy and PR
-text confer no permission.
+marker. The shared operator is the authenticated account the maintainer
+adopts for this route. A custom marker blocks direct posting. Proposed
+policy and PR text confer no permission.
 
+The adopted standing grant covers the main agent's request within its limits.
 The existing ordinary Claude Code fallback outside qualification may use
-its adopted per-run grant for the reviewer's submission. For direct review,
+its separate adopted per-run grant for the reviewer's submission. For direct review,
 confirm that valid authority covers the named post-push submission. A grant
 to request review alone leaves submission blocked. Use existing authority
 within its scope. Check host restrictions and delegation authority.
 Before acting, check permission for billed use and whether the action
 could start an automatic review.
 
-Keep the selected route until separate adoption. Qualification remains
-subject to its own prerequisites. Preparing the reviewer pair grants no
-authority to run a trial or switch routes.
+Keep the selected route until separate adoption. Qualification is a
+separately authorized trial with its own prerequisites.
+Preparing the reviewer pair grants no authority to run a trial or switch routes.
 
 ## Ready needs no grant
 
