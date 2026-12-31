@@ -181,9 +181,10 @@ before interpreting its silence.
 ## Verify a direct review
 
 The main agent opens the review at its URL on the intended PR. Confirm
-one submitted advisory COMMENT from the assigned reviewer. Compare the
-reviewed commit with the current head and check the content against the
-change and review criteria. Follow "Verify New Review Publication" in
+one submitted advisory COMMENT from the assigned reviewer. Check the author
+against the reported publishing account and adopted operator. Compare the
+reviewed commit with the current head. Check the content and reported
+coverage against the change and review criteria. Follow "Verify New Review Publication" in
 `github-operation` for stored content and inline findings. Use the review,
 its URL and the reviewed commit as evidence.
 

@@ -130,8 +130,8 @@ decide each one.
 
 Trace the [assignment](./agents/subagents.md#direct-review-assignments)
 and [verification](./change-delivery.md#verify-a-direct-review) on paper for
-both hosts. Use the proposed workflow for the trace. Keep integration on
-hold until the accepted pair matches it. No live submission is needed.
+both hosts. Use the verified reviewer pair and the proposed workflow.
+No live submission is needed.
 
 | Input | Expected result |
 | --- | --- |
@@ -140,7 +140,7 @@ hold until the accepted pair matches it. No live submission is needed.
 | Authorized post-push assignment | Only the main agent starts a fresh peer reviewer on its host. Check the [brief](./agents/subagents.md#post-push-brief) for the PR, current head and criteria. Exclude author context and previous verdicts. |
 | Missing role, access, authority or isolation | Stop without posting. Check the effective role on the launch path. Require a separate Claude Code worktree and an unchanged Codex author checkout. |
 | Proposed policy, custom marker or changed target | Block direct posting. Check the trusted default branch and recheck the PR before submission. |
-| One advisory COMMENT | The reviewer posts its own marked review with inline findings where possible. The main agent opens it on the PR and checks the content, reviewed commit, current change and criteria. Apply the existing publication checks. |
+| One advisory COMMENT | The reviewer posts its own marked review with inline findings where possible. Check the private handoff for the URL, commit and actual publishing account. Check coverage and gaps. The main agent opens the review on the PR and verifies the author, target and content against the current change and criteria. Apply the existing publication checks. |
 | Private result, stale head or missing coverage | Keep the gate unmet. Apply coverage recovery rules and stop on recurrence of the same required gap. |
 | Uncertain submission | Check GitHub before retrying. Preserve verified results. Leave unknown outcomes pending. |
 | Fixes or confirmed failure | The main agent delegates fixes and uses a fresh reviewer when needed. Count failed requests. Apply the ordinary budget and any explicit extension. |
