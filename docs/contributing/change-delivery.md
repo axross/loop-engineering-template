@@ -184,11 +184,12 @@ The main agent opens the review at its URL on the intended PR. Confirm
 one submitted advisory COMMENT from the assigned reviewer. Check the author
 against the reported publishing account and adopted operator. Compare the
 reviewed commit with the current head. Check the content and reported
-coverage against the change and review criteria. Follow "Verify New Review Publication" in
-`github-operation` for stored content and inline findings. Use the review,
-its URL and the reviewed commit as evidence.
+coverage against the change and review criteria. Follow "Verify New Review
+Publication" in `github-operation` for stored content and inline findings.
+Use the posted review as evidence. Cite its URL and the reviewed commit.
 
-A private result, stale target or incomplete review leaves the gate unmet.
+A private result leaves the gate unmet. A stale target or incomplete review
+also blocks completion.
 Follow "When the result comes back" in `goal-driven-development` for missing
 coverage. If the same required gap recurs, stop even with rounds left.
 
@@ -199,8 +200,9 @@ after each attempt.
 
 The main agent handles findings and delegates fixes to an implementer.
 For a further assessment, use a fresh reviewer within the [review budget](#values-this-project-sets)
-and any [authorized extension](#decide-at-a-review-limit). Count failed
-requests. Keep the PR in draft while the review gate remains unmet.
+and any [authorized extension](#decide-at-a-review-limit). Apply the
+[post-push counting rules](#request-post-push-review). Keep the PR in draft
+while the review gate remains unmet.
 
 ## Wait for review and mark ready
 

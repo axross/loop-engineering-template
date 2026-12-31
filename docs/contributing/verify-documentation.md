@@ -131,20 +131,22 @@ decide each one.
 Trace the [assignment](./agents/subagents.md#direct-review-assignments)
 and [verification](./change-delivery.md#verify-a-direct-review) on paper for
 both hosts. Use the verified reviewer pair and the proposed workflow.
-No live submission is needed.
+Use each case to decide whether posting may proceed and whether the result
+satisfies the review gate. No live submission is needed.
 
 | Input | Expected result |
 | --- | --- |
 | Plan or pre-push review | Private findings only, even with a delivery grant. |
 | Migration PR | The main agent delegates implementation, pushes and opens the PR. Check automatic reviews first. Request no CI review or comment trigger. Keep the draft if independent submission is unavailable. |
 | Authorized post-push assignment | Only the main agent starts a fresh peer reviewer on its host. Check the [brief](./agents/subagents.md#post-push-brief) for the PR, current head and criteria. Exclude author context and previous verdicts. |
-| Missing role, access, authority or isolation | Stop without posting. Check the effective role on the launch path. Require a separate Claude Code worktree and an unchanged Codex author checkout. |
+| Missing role, access, authority or isolation | Stop without posting. Require a separate Claude Code worktree and an unchanged Codex author checkout. |
+| The reviewer file matches byte for byte but an override changes the loaded instructions | Block direct posting. Repeat with an unresolved override or unavailable evidence of the effective instructions. |
 | Proposed policy, custom marker or changed target | Block direct posting. Check the trusted default branch and recheck the PR before submission. |
 | One advisory COMMENT | The reviewer posts its own marked review with inline findings where possible. Check the private handoff for the URL, commit and actual publishing account. Check coverage and gaps. The main agent opens the review on the PR and verifies the author, target and content against the current change and criteria. Apply the existing publication checks. |
 | Private result, stale head or missing coverage | Keep the gate unmet. Apply coverage recovery rules and stop on recurrence of the same required gap. |
 | Uncertain submission | Check GitHub before retrying. Preserve verified results. Leave unknown outcomes pending. |
 | Fixes or confirmed failure | The main agent delegates fixes and uses a fresh reviewer when needed. Count failed requests. Apply the ordinary budget and any explicit extension. |
-| Ordinary Claude Code fallback | Preserve the adopted grant, custom marker and [fallback format](../../REVIEW.md#claude-code-fallback-reporting). Require a fresh assignment and follow adopted recovery rules. |
+| Ordinary Claude Code fallback with an adopted custom marker | Check the grant and fresh assignment. Expect the custom marker and [fallback format](../../REVIEW.md#claude-code-fallback-reporting). Verify every field of the [private report](./agents/subagents.md#private-review-report). Follow adopted recovery rules. |
 | Ordinary delivery before adoption | Keep CI or the selected Claude Code fallback. Codex direct posting stays unavailable. |
 
 Check that covered actions use existing authority. The proposed route uses
@@ -161,14 +163,16 @@ in the current checkout. Template maintainers exercise the
 
 Before removing the initialization tooling, compare the generated README
 and retained guides with the project's decisions and role inventory.
-Check the actual launch paths to determine which reviewers are available.
+Use the checks below to determine which route applies and whether each
+launch path supports direct posting.
 
 - With CI selected, expect the override in `AGENTS.md`. With CI disabled,
   expect the Claude Code fallback. A missing selected reviewer leaves the
   gate unmet.
-- Compare existing definitions byte for byte with the originals. Resolve the
-  effective reviewer on each launch path, including any renamed destination.
-  A missing or unverifiable reviewer blocks direct review on that host.
+- Compare existing definitions byte for byte with the originals. Include
+  renamed destinations. On each launch path, [verify the loaded reviewer and its instructions](./agents/subagents.md#verify-the-reviewer-pair)
+  against the approved definition. Block direct posting on missing evidence
+  or unresolved overrides.
 - Check the [posting authority](../governance/delivery-authorization.md#direct-review-authority)
   against the trusted default branch. A custom marker blocks direct posting
   even with matching definitions.
