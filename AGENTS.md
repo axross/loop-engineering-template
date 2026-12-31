@@ -59,6 +59,7 @@ distinguishes, so a session does not have to open the index for one of these.
 | Formatting or autofix after an edit | [Edit hook](./docs/contributing/agents/edit-hook.md) |
 | Blocking stop checks or a delivery reminder | [Stop hook](./docs/contributing/agents/stop-hook.md) |
 | Subagent responsibilities | [Claude Code](./docs/contributing/agents/subagents.md#role-boundaries) or [Codex](./docs/contributing/agents/subagents.md#codex-subagents) |
+| Proposed direct PR review | [Verify the reviewer pair](./docs/contributing/agents/subagents.md#verify-the-reviewer-pair) and [check assignment rules](./docs/contributing/agents/subagents.md#direct-review-assignments) |
 | Installing, restoring or renaming a skill | [docs/contributing/agents/install-skills.md](./docs/contributing/agents/install-skills.md) |
 | An accepted skill departure or gap | [docs/governance/skill-departures.md](./docs/governance/skill-departures.md) |
 | Working branches, review gates and the project's change-loop values | [Deliver a change](./docs/contributing/change-delivery.md) |
@@ -99,6 +100,15 @@ Choose guidance from the actual session and the changed surface:
 - **GitHub:** load the `github-operation` skill for every read and write. Follow
   [Deliver a change](./docs/contributing/change-delivery.md) for the branch and
   review procedure. Check [delivery authorization](./docs/governance/delivery-authorization.md) before publishing.
+- **Direct PR review:** keep ordinary delivery on the selected route.
+  [Direct posting](./docs/governance/delivery-authorization.md#direct-review-authority)
+  requires trusted policy and a verified reviewer. The template's Codex
+  reviewer returns private findings for ordinary review.
+  For the [direct review migration](./docs/contributing/change-delivery.md#request-post-push-review),
+  skip CI review and its comment trigger.
+- **Post-push review without the CI override:** use the
+  [Claude Code fallback reviewer](./docs/contributing/agents/subagents.md#assigning-the-reviewer).
+  If unavailable, report the gate unmet.
 
 <!-- INIT:OPTIONAL key=POST_PUSH_OVERRIDE — Keep the bullet below while the project's CI reviewer (.github/workflows/claude-review.yaml) stays enabled, then delete this comment. To disable that reviewer's triggers, delete this comment and the bullet: the fallback reviewer subagent then becomes the post-push review route. -->
 - **Post-push review override, Claude Code sessions:** use the review trigger

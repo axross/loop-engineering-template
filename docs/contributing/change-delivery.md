@@ -8,7 +8,8 @@ description: Take an approved change from its working branch through review to a
 
 Use this procedure when contributing a code or documentation change through
 Claude Code. Before publishing, check which effects the run's
-[delivery authorization](../governance/delivery-authorization.md) covers.
+[delivery authorization](../governance/delivery-authorization.md)
+covers.
 Independent reviewers apply [the repository's review policy](../../REVIEW.md).
 
 This page is not a change loop of its own. The installed `goal-driven-development`
@@ -111,10 +112,10 @@ operator authorized publication at the plan gate. When the exception applies,
 follow these steps:
 
 1. Record the unmet pre-push gate under risks in the draft pull request.
-2. Request the selected post-push review if available and authorized. The CI
-   reviewer can run without a subagent. Address its findings in the main
-   session. If the selected fallback reviewer needs an unavailable subagent,
-   report the post-push gate unmet too.
+2. Follow the [post-push request procedure](#request-post-push-review).
+   For ordinary delivery, CI can run without a subagent. Address its findings
+   in the main session. If the selected fallback reviewer needs an unavailable
+   subagent, report the post-push gate unmet too.
 3. Leave the pull request in draft. Only the maintainer can mark it ready under
    this exception.
 
@@ -138,14 +139,34 @@ the ledger in the permitted internal handoff and report delivery incomplete.
 
 ## Request post-push review
 
-After opening the authorized draft, check the route selected in
-[AGENTS.md](../../AGENTS.md). The template selects the continuous integration
-(CI) reviewer. If the override is removed, use the fallback reviewer: a fresh
+For a PR preparing the direct review migration, do not request CI review or use a comment
+trigger. Check automatic reviews before any action that could start one.
+Use the [direct assignment rules](./agents/subagents.md#direct-review-assignments)
+only where trusted policy permits. If the required independent submission
+cannot run, keep the PR in draft and report the gate unmet.
+
+For ordinary delivery, after opening the authorized draft, check the route in
+[AGENTS.md](../../AGENTS.md). The override selects the continuous integration
+(CI) reviewer. Without the override, use the Claude Code fallback reviewer, a fresh
 subagent that posts its own review, as "Fallback Child Assignment" in the
 `multiagent-orchestration` skill describes. If the standing grant is inert or
 excludes the request, obtain specific authorization before posting. Check billed
 use separately. A declined or blocked route leaves the draft with post-push
 review unmet. Never switch routes to bypass that decision.
+
+For ordinary Claude Code fallback review, use a fresh
+[post-push brief](./agents/subagents.md#post-push-brief) each round. A
+successor may assign the next fresh reviewer only if the adopted recovery
+rules permit it. Confirm failure and reconcile the prior round. Qualify the
+host again before reassigning within the applicable limit.
+
+For post-push reviewer subagents, number requests consecutively from one
+and count failures. Check the recorded rounds before dispatch.
+For requests beyond the initial four rounds, require adopted policy
+permitting the extension and explicit maintainer authorization for a
+bounded number of extra rounds for this run. Check the
+[review limit decision](#decide-at-a-review-limit) and the remaining budget.
+Route selection alone grants no extension.
 
 For the CI route, [record the target and criteria](../operations/review-automation.md#verify-a-posted-review)
 before requesting review of an open PR targeting the default branch.
@@ -157,6 +178,34 @@ comment is reviewed content. A re-request uses the same trigger, and naming
 files in the comment covers nothing. If no review arrives, the run
 MUST [check the CI reviewer setup](../operations/review-automation.md#diagnose-a-missing-review)
 before interpreting its silence.
+
+## Verify a direct review
+
+The main agent opens the review at its URL on the intended PR. Confirm
+one submitted advisory COMMENT from the assigned reviewer. Check the author
+against the reported publishing account and adopted operator. Compare the
+reviewed commit with the current head. Check the content and reported
+coverage against the change and review criteria. Follow "Verify New Review
+Publication" in `github-operation` for stored content and inline findings.
+Use the posted review as evidence. Cite its URL and the reviewed commit.
+
+A private result leaves the gate unmet. A stale target or incomplete review
+also blocks completion.
+Follow "When the result comes back" in `goal-driven-development` for missing
+coverage. If the same required gap recurs, stop even with rounds left.
+
+Check GitHub before any retry after an uncertain submission. Preserve verified
+results and leave unresolved outcomes pending. Never repost by proxy.
+Apply "Review Session and Thread Cleanup" in `multiagent-orchestration`
+after each attempt.
+
+The main agent handles findings and verifies each fix.
+Under the [limited exception](../governance/skill-departures.md#deviation--delegate-short-direct-review-fixes),
+delegate fixes to an implementer even when the brief exceeds the diff.
+For a further assessment, use a fresh reviewer within the [review budget](#values-this-project-sets)
+and any [authorized extension](#decide-at-a-review-limit). Apply the
+[post-push counting rules](#request-post-push-review). Keep the PR in draft
+while the review gate remains unmet.
 
 ## Wait for review and mark ready
 

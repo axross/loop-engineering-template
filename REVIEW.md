@@ -92,10 +92,27 @@ comment (`gh pr comment` with inline `--body`) for any of these outcomes:
 
 Post advisory comments only. Never include a review trigger phrase.
 
-Other reviewers keep the `code-review` skill's rules for posted reviews,
-including full-file reads, labels, inline findings and a single tally-led summary
-limited to the tally, coverage gaps and unanchorable findings.
+Other reviewers keep the `code-review` skill's rules for posted reviews.
+Read full files and label findings. Anchor eligible findings inline.
+The summary covers the tally and any coverage gaps. Include findings
+without anchors and the additional fields required for the assigned route.
+
+### Claude Code fallback reporting
+
 The fallback reviewer subagent posts one **COMMENT** review under the
 `github-operation` skill, never APPROVE or REQUEST_CHANGES. Open its summary with
 the agent-comment marker line, then the tally. Include the round and reviewed
 commit for assigned post-push rounds.
+
+## Direct review reporting
+
+Use this format only for an [authorized direct assignment](docs/contributing/agents/subagents.md#direct-review-assignments).
+The reviewer submits one advisory **COMMENT** review on the named PR.
+Never approve, merge or post by proxy.
+Start the summary and every inline comment with `<!-- ai-agent -->` on its
+own line. Anchor each eligible finding inline on the diff.
+
+Follow the marker with the Important and Nit counts, including zeros.
+Identify the reviewed commit and any coverage gaps in the summary.
+Include findings without an anchor and explain why they lack one.
+Only full coverage with zero findings is clean.

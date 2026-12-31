@@ -65,6 +65,7 @@ status changed, and leaves this index.
 - [Deviation — Claude CI reads the full diff and necessary context](#deviation--claude-ci-reads-the-full-diff-and-necessary-context)
 - [Deviation — the CI reviewer runs with the Claude App token](#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
 - [Deviation — links between repository files stay relative](#deviation--links-between-repository-files-stay-relative)
+- [Deviation — delegate short direct review fixes](#deviation--delegate-short-direct-review-fixes)
 - [Gap — `application-security` is silent on authentication lockout and session-cookie ownership](#gap--application-security-is-silent-on-authentication-lockout-and-session-cookie-ownership)
 
 ### Deviation — combined plan-gate confirmation
@@ -352,6 +353,33 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
   - `docs/` is distributed apart from the repository;
   - a check stops resolving these links.
 - **Status:** Active.
+
+### Deviation — delegate short direct review fixes
+
+The length of a delegation brief does not change who edits a direct
+review fix. The register records the following fields for this exception:
+
+- **Installed rule** — `multiagent-orchestration` › Selecting and Qualifying
+  Actors › Delegation Matrix, checked at `a21105e45d351b8bbbc16a247b321a5d933fd146`.
+  The driver makes an edit when the delegation brief would exceed the diff.
+- **Counterexample** — The direct review of PR #133 flagged the missing
+  round number in the fallback brief. Identifying the finding and the
+  permitted file takes more text than adding the words “round number”.
+- **Local rule** — The main agent delegates even that correction to an
+  eligible implementer and verifies the returned work.
+- **Why** — Keeping edits with the implementer lets the main agent check
+  each fix against the posted finding without making the edit itself.
+- **Scope** — Only fixes from direct post-push review. Ordinary Claude Code
+  fallback and other work follow the installed rule. Host restrictions and
+  existing authorization requirements still apply.
+- **Adopted by** — The maintainer approved this limited exception in
+  direct conversation on 2026-12-31 about
+  [PR #133 discussion_r5106568333](https://github.com/axross/loop-engineering-template/pull/133#discussion_r5106568333).
+  The linked agent comment identifies the finding. The maintainer's
+  decision in conversation is the adoption evidence.
+- **Reassess when** — The installed delegation rule or the direct review
+  workflow changes.
+- **Status** — Active.
 
 ### Gap — `application-security` is silent on authentication lockout and session-cookie ownership
 

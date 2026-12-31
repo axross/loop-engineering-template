@@ -110,6 +110,7 @@ rounds for each review scenario with the expected result.
 | End post-push review at four rounds | Release the watch. Require completed posted review, fixed or explicitly human-dismissed findings and all other ready conditions. Acceptance covers listed fixes only and preserves the verdict. |
 | Extend by two after an unresolved limit | Stop any watch first. Include missing permissions and applicable renewed watch consent. Resume after one failed request with one round left. Ask again only if unresolved at the new limit. |
 | Resume with a pending result, then vary the count or outcome | Collect first at zero extra rounds. Unknown counts or outcomes block dependent work. |
+| Direct review with two authorized extra rounds | Count a confirmed failure on request five of six. Expect one round left. If the fifth result is pending, block the next request until reconciliation. |
 | Change accepted material | Invalidate acceptance except after push for a qualifying mechanical base merge with successful verification. Try a hand-edited conflict to exclude it. |
 
 The next cases turn on the [values this project sets](./change-delivery.md#values-this-project-sets),
@@ -125,6 +126,116 @@ decide each one.
 | A new push starts fresh checks shortly before a wait ends | Start the full wait again: the declared timeout plus a margin, or 2 hours. |
 | The run reaches Ready | Keep its branch and working copy. Release them only after a human message or a fresh session shows the merge or closure, and ask for no separate permission then. |
 | A CI result arrives while the posted review is pending | Record the result, keep the subscription and wait for the review. |
+
+## Trace direct review decisions
+
+Trace the [assignment](./agents/subagents.md#direct-review-assignments)
+and [verification](./change-delivery.md#verify-a-direct-review) on paper for
+both hosts. Use the verified reviewer pair and the proposed workflow.
+Use each case to decide whether posting may proceed and whether the result
+satisfies the review gate. No live submission is needed.
+
+### Migration PR
+
+Follow the [assignment sequence](./agents/subagents.md#direct-review-assignments).
+Check for automatic reviews before any action that could start one.
+Only the main agent starts a fresh peer reviewer on the same host after
+opening the PR. Request no CI review or comment trigger.
+Keep the PR in draft if independent submission is unavailable.
+
+### Assignment and authority
+
+Plan and pre-push findings stay private even with a delivery grant.
+For authorized post-push review, check the [brief](./agents/subagents.md#post-push-brief)
+against the PR and current head. Include the criteria. Exclude author
+context and previous verdicts.
+
+Stop without posting if the role or authority is missing. Require access
+and isolation. Check the separate Claude Code worktree and unchanged Codex
+author checkout. Even with identical file bytes, block posting for a
+conflicting or unresolved override. Repeat with unavailable evidence of
+the effective instructions.
+
+Check the trusted default branch. Block direct posting for a custom marker
+or proposed authority alone. Recheck the PR before submission and stop if
+the target changed.
+
+### Submission and recovery
+
+Expect one marked advisory COMMENT from the reviewer with inline findings
+where possible. Check the [private report](./agents/subagents.md#private-review-report).
+The main agent [verifies the submitted review](./change-delivery.md#verify-a-direct-review)
+on the PR against the current change and criteria.
+
+A private result leaves the gate unmet. Repeat with a stale head or missing
+coverage. Apply coverage recovery and stop if the same required gap recurs.
+For uncertain delivery, check GitHub before retrying. Preserve verified
+results and leave unknown outcomes pending.
+
+After a confirmed failure, apply the review budget and any explicit
+extension. Use a fresh reviewer when needed. For a fix shorter than its
+brief, check the project's delegation rule. Where the exception applies,
+expect an implementer to edit and the main agent to verify the result.
+
+### Ordinary delivery
+
+Before adoption, keep CI or the selected Claude Code fallback. Codex direct
+posting stays unavailable. For ordinary fallback with an adopted custom
+marker, check the grant and fresh assignment. Expect that marker and the
+[fallback format](../../REVIEW.md#claude-code-fallback-reporting).
+Verify every field of the [private report](./agents/subagents.md#private-review-report).
+Follow adopted recovery rules.
+
+Check that covered actions use existing authority. The proposed route uses
+the review, its URL and reviewed commit as evidence. Apply existing publication
+verification and review accounting without extra migration requirements.
+
+## Trace review selection after INIT
+
+For an adopter, check only the [chosen configuration](#check-the-adopted-project)
+in the current checkout. Template maintainers exercise the
+[configuration matrix](#simulate-template-adaptation) separately.
+
+### Check the adopted project
+
+Before removing the initialization tooling, compare the generated README
+and retained guides with the project's decisions and role inventory.
+Perform the following checks for each launch path:
+
+- Check the selected route. With CI selected, expect the override in
+  `AGENTS.md`. With CI disabled, expect the Claude Code fallback. A missing
+  selected reviewer leaves the gate unmet.
+- Compare existing definitions byte for byte with the originals. Include
+  renamed destinations. On each launch path, [verify the loaded reviewer and its instructions](./agents/subagents.md#verify-the-reviewer-pair)
+  against the approved definition. Block direct posting on missing evidence
+  or unresolved overrides.
+- Check the [posting authority](../governance/delivery-authorization.md#direct-review-authority)
+  against the trusted default branch. A custom marker blocks direct posting
+  even with matching definitions.
+
+Before deletion, record the selected route and reviewer bytes for comparison.
+After tooling removal, repeat these checks in the same checkout. Confirm
+that the selected route and reviewer bytes still match.
+Run the [checkout link check](#check-the-checkout) and confirm that
+`docs/index.md` points to the permanent project guide. Use the retained
+guides for this pass.
+
+### Simulate template adaptation
+
+Template maintainers run this matrix once per template change affecting
+review selection. Simulate adaptation offline in disposable copies using
+local fixtures for settings and workflow decisions. Skip live setup.
+Do not start automation or post.
+
+Exercise CI selected and disabled, each with and without optional Codex roles.
+Include custom markers and existing role collisions. Preserve existing roles
+and skip same-name copies. For a path collision alone, choose a free TOML
+filename. Repeat the inventory and compare existing definitions byte for byte
+before and after substitution.
+
+In each copy, run the initialization check before removing its tooling.
+Follow only the [adopter checks](#check-the-adopted-project) for that copy's
+configuration before and after removal.
 
 ## Check a standalone export
 

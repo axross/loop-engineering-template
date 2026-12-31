@@ -96,6 +96,7 @@ This host works as follows:
   subagent cannot ask the human (see "Returning a Question You Cannot Ask" in
   the `adaptive-communication` skill).
 - A fallback post-push reviewer's spawn call carries `isolation: worktree`.
+  Use the same isolation for an [authorized direct review](./docs/contributing/agents/subagents.md#direct-review-assignments).
 - Subagents run in the background. Their completion notification is how
   delegated work reports back, and the run resumes on it.
 
@@ -125,7 +126,7 @@ that child. The rest of this section records how:
 - **Recording.** The spawn description names the role and round. Run state
   records each review attempt by role, round and reviewed commit, as a label
   only, which does not identify the instance, alongside what that section
-  requires recording. For a fallback post-push reviewer it also records the
+  requires recording. For a fallback or direct post-push reviewer it also records the
   locator of its posted review.
 - **No identifier recorded.** Run state is posted where anyone who can read the
   repository can read it, so no handle goes in it. In cloud sessions the host's

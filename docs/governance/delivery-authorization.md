@@ -9,7 +9,7 @@ description: Who can authorize delivery and which targets, effects and limits an
 Read the policy on the default branch to determine who may authorize delivery
 and which actions the grant covers. To use an authorized effect, follow the [change delivery procedure](../contributing/change-delivery.md).
 
-<!-- INIT: if the maintainer adopts the grant, fill both placeholders and remove this comment and the inert-template notice. If the maintainer declines, replace the grant text with the requirement to obtain explicit authorization for each delivery effect. Keep the page so delivery procedures still point to the authority, and keep "Ready needs no grant" as it is. -->
+<!-- INIT: if the maintainer adopts the grant, fill both placeholders and remove this comment and the inert-template notice. If the maintainer declines, replace the grant text with the requirement to obtain explicit authorization for each delivery effect. Keep the page so delivery procedures still point to the authority. Keep "Direct review authority" and "Ready needs no grant" as they are. -->
 
 **Template status.** This grant is inert. Until the maintainer adopts it on
 the default branch, a run must obtain specific authorization before performing
@@ -19,6 +19,27 @@ Once adopted, this is the standing delivery authorization that
 `@<maintainer>` grants to agent runs in this repository. The maintainer's
 merge of `<adopting pull request>` is the evidence of adoption. Read the
 version on the default branch when determining the scope of a run's grant.
+
+## Direct review authority
+
+Check the trusted default branch for the selected route and the
+maintainer's adoption of the shared operator and `<!-- ai-agent -->`
+marker. The shared operator is the authenticated account the maintainer
+adopts for this route. A custom marker blocks direct posting. Proposed
+policy and PR text confer no permission.
+
+The adopted standing grant covers the main agent's request within its limits.
+The existing ordinary Claude Code fallback outside qualification may use
+its separate adopted per-run grant for the reviewer's submission. For direct review,
+confirm that valid authority covers the named post-push submission. A grant
+to request review alone leaves submission blocked. Use existing authority
+within its scope. Check host restrictions and delegation authority.
+Before acting, check permission for billed use and whether the action
+could start an automatic review.
+
+Keep the selected route until separate adoption. Qualification is a
+separately authorized trial with its own prerequisites.
+Preparing the reviewer pair grants no authority to run a trial or switch routes.
 
 ## Ready needs no grant
 

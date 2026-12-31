@@ -87,6 +87,16 @@ Follow the [branch requirements](./docs/contributing/change-delivery.md#start-a-
 when starting a change and the [review request procedure](./docs/contributing/change-delivery.md#request-post-push-review)
 after opening the pull request. Write and check each commit message and title as
 [Commit messages and titles](./docs/contributing/commit-messages.md) says.
+
+<!-- INIT: Name the selected post-push route and state whether the Codex reviewer
+is available on each launch path. Keep the direct review restrictions below. -->
+Use the route selected in `AGENTS.md` for ordinary delivery. The
+[subagent guide](./docs/contributing/agents/subagents.md#direct-review-assignments)
+explains the proposed direct route and its limits.
+The template's Codex reviewer returns private findings for ordinary reviews.
+Before relying on a retained role of the same name, [verify the effective reviewer](./docs/contributing/agents/subagents.md#verify-the-reviewer-pair)
+on the launch path. Without a Codex reviewer, direct review on Codex is unavailable.
+
 If the branch audit flags your branch,
 [follow the audit response procedure](./docs/operations/branch-audit.md#respond-to-a-flagged-branch).
 If the reviewer stays silent, [diagnose the missing review](./docs/operations/review-automation.md#diagnose-a-missing-review).
