@@ -357,7 +357,7 @@ exception. It now follows the [installed rule](../../CLAUDE.md#reviewer-instance
 ### Deviation — delegate short direct review fixes
 
 The length of a delegation brief does not change who edits a direct
-review fix.
+review fix. The register records the following fields for this exception:
 
 - **Installed rule** — `multiagent-orchestration` › Selecting and Qualifying
   Actors › Delegation Matrix, checked at `a21105e45d351b8bbbc16a247b321a5d933fd146`.

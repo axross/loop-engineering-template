@@ -200,12 +200,11 @@ in the current checkout. Template maintainers exercise the
 
 Before removing the initialization tooling, compare the generated README
 and retained guides with the project's decisions and role inventory.
-Use the checks below to determine which route applies and whether each
-launch path supports direct posting.
+Perform the following checks for each launch path:
 
-- With CI selected, expect the override in `AGENTS.md`. With CI disabled,
-  expect the Claude Code fallback. A missing selected reviewer leaves the
-  gate unmet.
+- Check the selected route. With CI selected, expect the override in
+  `AGENTS.md`. With CI disabled, expect the Claude Code fallback. A missing
+  selected reviewer leaves the gate unmet.
 - Compare existing definitions byte for byte with the originals. Include
   renamed destinations. On each launch path, [verify the loaded reviewer and its instructions](./agents/subagents.md#verify-the-reviewer-pair)
   against the approved definition. Block direct posting on missing evidence
