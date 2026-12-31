@@ -96,7 +96,7 @@ each combination of requests and host conditions with the expected result.
 | Resume after a watch refusal with only permission for a billed review pending | Release any existing watch. Ask only about billed use. Do not ask about watching until the operator changes the refusal. |
 | Resume with only earlier consent on an open pull request | Release the old subscription. Where eligible, ask in this conversation and wait for consent before subscribing. |
 
-For each ordinary [review stage](./change-delivery.md#decide-at-a-review-limit),
+For each [review stage](./change-delivery.md#decide-at-a-review-limit),
 compare convergence on the last round with a verified unresolved limit.
 Expect a choice only in the second case. Check that it shows the evidence,
 risks, proposed dispositions and remaining blockers before offering the
@@ -110,6 +110,7 @@ rounds for each review scenario with the expected result.
 | End post-push review at four rounds | Release the watch. Require completed posted review, fixed or explicitly human-dismissed findings and all other ready conditions. Acceptance covers listed fixes only and preserves the verdict. |
 | Extend by two after an unresolved limit | Stop any watch first. Include missing permissions and applicable renewed watch consent. Resume after one failed request with one round left. Ask again only if unresolved at the new limit. |
 | Resume with a pending result, then vary the count or outcome | Collect first at zero extra rounds. Unknown counts or outcomes block dependent work. |
+| Direct review with two authorized extra rounds | Count a confirmed failure on request five of six. Expect one round left. If the fifth result is pending, block the next request until reconciliation. |
 | Change accepted material | Invalidate acceptance except after push for a qualifying mechanical base merge with successful verification. Try a hand-edited conflict to exclude it. |
 
 The next cases turn on the [values this project sets](./change-delivery.md#values-this-project-sets),
@@ -134,20 +135,56 @@ both hosts. Use the verified reviewer pair and the proposed workflow.
 Use each case to decide whether posting may proceed and whether the result
 satisfies the review gate. No live submission is needed.
 
-| Input | Expected result |
-| --- | --- |
-| Plan or pre-push review | Private findings only, even with a delivery grant. |
-| Migration PR | The main agent delegates implementation, pushes and opens the PR. Check automatic reviews first. Request no CI review or comment trigger. Keep the draft if independent submission is unavailable. |
-| Authorized post-push assignment | Only the main agent starts a fresh peer reviewer on its host. Check the [brief](./agents/subagents.md#post-push-brief) for the PR, current head and criteria. Exclude author context and previous verdicts. |
-| Missing role, access, authority or isolation | Stop without posting. Require a separate Claude Code worktree and an unchanged Codex author checkout. |
-| The reviewer file matches byte for byte but an override changes the loaded instructions | Block direct posting. Repeat with an unresolved override or unavailable evidence of the effective instructions. |
-| Proposed policy, custom marker or changed target | Block direct posting. Check the trusted default branch and recheck the PR before submission. |
-| One advisory COMMENT | The reviewer posts its own marked review with inline findings where possible. Check the private handoff for the URL, commit and actual publishing account. Check coverage and gaps. The main agent opens the review on the PR and verifies the author, target and content against the current change and criteria. Apply the existing publication checks. |
-| Private result, stale head or missing coverage | Keep the gate unmet. Apply coverage recovery rules and stop on recurrence of the same required gap. |
-| Uncertain submission | Check GitHub before retrying. Preserve verified results. Leave unknown outcomes pending. |
-| Fixes or confirmed failure | The main agent delegates fixes and uses a fresh reviewer when needed. Count failed requests. Apply the ordinary budget and any explicit extension. |
-| Ordinary Claude Code fallback with an adopted custom marker | Check the grant and fresh assignment. Expect the custom marker and [fallback format](../../REVIEW.md#claude-code-fallback-reporting). Verify every field of the [private report](./agents/subagents.md#private-review-report). Follow adopted recovery rules. |
-| Ordinary delivery before adoption | Keep CI or the selected Claude Code fallback. Codex direct posting stays unavailable. |
+### Migration PR
+
+Follow the [assignment sequence](./agents/subagents.md#direct-review-assignments).
+Check for automatic reviews before any action that could start one.
+Only the main agent starts a fresh peer reviewer on the same host after
+opening the PR. Request no CI review or comment trigger.
+Keep the PR in draft if independent submission is unavailable.
+
+### Assignment and authority
+
+Plan and pre-push findings stay private even with a delivery grant.
+For authorized post-push review, check the [brief](./agents/subagents.md#post-push-brief)
+against the PR and current head. Include the criteria. Exclude author
+context and previous verdicts.
+
+Stop without posting if the role or authority is missing. Require access
+and isolation. Check the separate Claude Code worktree and unchanged Codex
+author checkout. Even with identical file bytes, block posting for a
+conflicting or unresolved override. Repeat with unavailable evidence of
+the effective instructions.
+
+Check the trusted default branch. Block direct posting for a custom marker
+or proposed authority alone. Recheck the PR before submission and stop if
+the target changed.
+
+### Submission and recovery
+
+Expect one marked advisory COMMENT from the reviewer with inline findings
+where possible. Check the [private report](./agents/subagents.md#private-review-report).
+The main agent [verifies the submitted review](./change-delivery.md#verify-a-direct-review)
+on the PR against the current change and criteria.
+
+A private result leaves the gate unmet. Repeat with a stale head or missing
+coverage. Apply coverage recovery and stop if the same required gap recurs.
+For uncertain delivery, check GitHub before retrying. Preserve verified
+results and leave unknown outcomes pending.
+
+After a confirmed failure, apply the review budget and any explicit
+extension. Use a fresh reviewer when needed. For a fix shorter than its
+brief, check the project's delegation rule. Where the exception applies,
+expect an implementer to edit and the main agent to verify the result.
+
+### Ordinary delivery
+
+Before adoption, keep CI or the selected Claude Code fallback. Codex direct
+posting stays unavailable. For ordinary fallback with an adopted custom
+marker, check the grant and fresh assignment. Expect that marker and the
+[fallback format](../../REVIEW.md#claude-code-fallback-reporting).
+Verify every field of the [private report](./agents/subagents.md#private-review-report).
+Follow adopted recovery rules.
 
 Check that covered actions use existing authority. The proposed route uses
 the review, its URL and reviewed commit as evidence. Apply existing publication

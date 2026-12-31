@@ -91,8 +91,8 @@ applicable delivery authority. Include only counting and authorization
 details from earlier rounds. Exclude the author's conversation and conclusions.
 Omit prior findings.
 
-For ordinary Claude Code fallback, include the author's checkout and all
-inputs required by the [loaded reviewer](../../../.claude/agents/reviewer.md).
+For ordinary Claude Code fallback, include the round number and author's
+checkout. Supply all inputs required by the [loaded reviewer](../../../.claude/agents/reviewer.md).
 Apply the [post-push counting rules](../change-delivery.md#request-post-push-review).
 The reviewer confirms the purpose and target before accepting and again
 before posting. Check authority at both points. Stop on a mismatch or
@@ -138,7 +138,9 @@ for ordinary delivery until separate adoption. A direct assignment requires
 Ordinary delivery cannot authorize a trial.
 
 The main agent delegates implementation and tests to an implementer.
-Delegate fixes to that role too. The implementer returns local work.
+The [limited exception](../../governance/skill-departures.md#deviation--delegate-short-direct-review-fixes)
+assigns direct review fixes to that role even when the brief exceeds the diff.
+The implementer returns local work for the main agent to verify.
 The main agent pushes and opens the PR.
 Only the main agent starts a fresh, independent reviewer on the same host.
 The reviewer and implementer are peers.

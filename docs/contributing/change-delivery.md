@@ -162,10 +162,11 @@ host again before reassigning within the applicable limit.
 
 For post-push reviewer subagents, number requests consecutively from one
 and count failures. Check the recorded rounds before dispatch.
-Require adopted policy permitting the extension and explicit maintainer
-authorization for a bounded number of extra rounds for this run. Check
-the [review limit decision](#decide-at-a-review-limit) and the remaining
-budget. Route selection alone grants no extension.
+For requests beyond the initial four rounds, require adopted policy
+permitting the extension and explicit maintainer authorization for a
+bounded number of extra rounds for this run. Check the
+[review limit decision](#decide-at-a-review-limit) and the remaining budget.
+Route selection alone grants no extension.
 
 For the CI route, [record the target and criteria](../operations/review-automation.md#verify-a-posted-review)
 before requesting review of an open PR targeting the default branch.
@@ -198,7 +199,9 @@ results and leave unresolved outcomes pending. Never repost by proxy.
 Apply "Review Session and Thread Cleanup" in `multiagent-orchestration`
 after each attempt.
 
-The main agent handles findings and delegates fixes to an implementer.
+The main agent handles findings and verifies each fix.
+Under the [limited exception](../governance/skill-departures.md#deviation--delegate-short-direct-review-fixes),
+delegate fixes to an implementer even when the brief exceeds the diff.
 For a further assessment, use a fresh reviewer within the [review budget](#values-this-project-sets)
 and any [authorized extension](#decide-at-a-review-limit). Apply the
 [post-push counting rules](#request-post-push-review). Keep the PR in draft

@@ -545,6 +545,16 @@ for refreshes. Review the [departures register](./docs/governance/skill-departur
 when an installed rule conflicts with the adopted working agreement. If an entry
 does not apply after adaptation, remove it and the corresponding compatibility
 link in `docs/operations/agent-skills.md`. Update any other readers of that entry.
+
+For the [short direct review fix exception](./docs/governance/skill-departures.md#deviation--delegate-short-direct-review-fixes),
+obtain the project's own maintainer decision. If adopted, replace the
+template evidence with the project's adoption locator. Otherwise remove
+the entry and its index line. Replace the exception references in
+[direct review assignments](./docs/contributing/agents/subagents.md#direct-review-assignments)
+and [direct review verification](./docs/contributing/change-delivery.md#verify-a-direct-review)
+with the installed delegation rule. The main agent makes a fix when its
+brief would exceed the diff. Other eligible fixes go to the implementer.
+
 For the [relative-link entry](./docs/governance/skill-departures.md#deviation--links-between-repository-files-stay-relative),
 have your maintainer decide: replace its adoption with their own, or decline it.
 To decline:
@@ -940,9 +950,8 @@ human authorization, and an agent never grants it to itself.
   — they explain the un-adapted template's guard steps, in a workflow the
   project keeps, so they read as leftover narration once those guard steps have
   armed for good.
-- After removing the tooling, use the retained
-  [project verification guide](./docs/contributing/verify-documentation.md#check-the-adopted-project)
-  to recheck the selected review route, role bytes and links in this checkout.
+- After removing the tooling, repeat the
+  [adopted project checks](./docs/contributing/verify-documentation.md#check-the-adopted-project).
 - Regenerate the workflow lockfile **last**, after the final edit to or deletion
   of any workflow, including the deletion of `template-checks.yaml` and any
   change to the toolchain setup in `merge-checks.yaml`. Initialization edits and
